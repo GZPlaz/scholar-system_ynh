@@ -72,6 +72,30 @@ Tips for instructors:
 - A photo is stored after it is straightened (about 200 KB), so you can always see what a recorded answer was based on.
 - Uploads are limited to 25 MB per photo; the scan page shrinks photos in the browser before sending them.
 
+### Rubrics, media and new question types
+
+- **Rubrics** (top menu): name the performance levels and their points once (for example Exemplary 4 … Beginning 1), then add a row per criterion, describe each level, and optionally align the criterion to a standard. Shared rubrics can be used and copied by every instructor; only the owner (or an administrator) edits one. On an essay question, choose **Score with a rubric**. When grading, pick a level per criterion and leave feedback on each; the points are scaled to the question's points (type a number in the points box only to override). Each criterion's points count toward its standard in mastery reports. Changing a rubric's points re-scores what was scored with it. **Print** gives a blank rubric; an assessment with rubric questions offers **Rubric score sheets**, one page per student and question, for scoring on paper (enter the scores afterwards; scanning rubric sheets is not supported).
+- **Images, sound and video**: on the question form, add PNG, JPEG, GIF or WebP images, MP3/M4A/WAV/OGG sound or MP4/WebM video (15 MB each, 6 per question), with a description for screen readers. Files are kept in the database, checked by their content (SVG and HTML are refused), and shown to students only while they take a test that contains the question, or review it once results are visible.
+- **Matching** (one pair per line, `item = its match`; students pick each match from a list) and **ordering** (items in the correct order; students see them shuffled and give each its place). Both can give partial credit. On paper answer sheets they are scored by hand, like essays.
+
+### Importing questions from other programs
+
+**Question bank → Import** accepts, besides CSV: ExamView files exported with *File → Export → Blackboard 6.0–9.x* or *QTI*, any QTI 1.2 or 2.x file or zip package (Blackboard, Canvas, many publishers), Moodle GIFT and Aiken text files. Multiple choice, multiple select, true/false, short answer, numeric, essay, matching and ordering questions come in with their keys and points; pictures inside the original are not carried over. You can give all imported questions a topic and standards in one go. Quia has no standard export format, so Quia tests can't be imported directly.
+
+### Cut scores per standard
+
+A standard's edit page has **“Mastered” at or above** and **“Approaching” at or above**. Leave them empty to use the school-wide thresholds (Administration → Settings). The standards CSV import accepts `mastery_cut` and `approaching_cut` columns.
+
+### Student growth (student learning objectives)
+
+On a course's **Student growth** tab, create a plan: choose the pre-test and post-test, how targets are set (pre-test score plus some points; closing a share of the gap to 100%; score bands such as `0 40 60` meaning pre-test 0–40% → target 60%; or by hand) and write the rationale. Saving works out each student's target from their fully graded pre-test score; you can type over any target. **Submit for approval** sends it to administrators (**Administration → Student growth**), who approve it or return it with a comment. After the post-test the plan shows each student's growth and whether they met their target, the share who did and the teacher rating (Exceeds from 90%, Meets from 75%, Partially from 50%), and takes the teacher's reflection. Administrators get a **teacher proficiency report** across approved plans (also as CSV).
+
+### Groups, trends and student goals
+
+- **Groups** (course tab): choose a standard and “who haven't mastered it” (or “who have”) to pre-select those students, name the intervention or enrichment group and write the plan. A group page follows its members test by test, on the group's standard or overall, with the change per test.
+- **Trends** (course tab): every student's score on each test in order, the change per test, and whether they are rising, steady or falling (3 points or more per test). Filter to “falling” to see who needs attention; CSV available.
+- **My progress** (test portal): students see their standards levels and test scores in the course (only from tests whose results they may already see) and set goals (“reach 85% on ALG.2”). Teachers see the goals on the student report and the trends page.
+
 ### Retakes after the test
 
 Under an assessment's **Settings → Retakes**, choose:
@@ -82,6 +106,18 @@ Under an assessment's **Settings → Retakes**, choose:
 - **Show the correct answers while retakes are open.** Whatever you choose, while retakes are open students can sign in again and see their score and which of their answers were right or wrong, even if results are otherwise hidden. Off, they do not see the answer key.
 
 Students use the same test portal: after the test closes they sign in with the test code and student ID as before, and the page offers the retake and links their earlier attempts for review. All the test's security settings (PIN, password, full screen, Safe Exam Browser, network limits) still apply to a retake. A retake that counts is sent to RosarioSIS like any other new grade; a practice retake is marked *retake, practice* in the results and never reaches the gradebook.
+
+### Test security compared with Pear Assessment
+
+Everything Pear Assessment lists in its anti-cheating settings is in Scholar's assessment settings: shuffle questions and answer choices, a password to start (fixed, or rotating every few minutes like Pear's dynamic passwords), a proctor override password (Pear's bypass password), complete in one sitting (a proctor resumes a paused test), restricted question navigation, Safe Exam Browser required (with its settings file made for you and a quit password), full screen required with alerts and a pause after a set number of exits (with a grace period like Pear's 5 seconds), network (IP) limits, time limits with auto-submit, and a live proctor page. Scholar adds: per-student extra time and attempts, PIN identity checks, one device per attempt, a name watermark, copy/paste/print blocking, an integrity timeline per attempt, similarity and rapid-finish flags, and:
+
+- **iPads**: Pear says its *Restrict Navigation Out of Test* doesn't work on iPads; Scholar's full-screen and leave-the-test rules do (tested in iPad emulation; we have no physical iPad, so try one before a high-stakes test). With **Hide the test while another app is open beside it** (on by default), opening Split View, Stage Manager or a second window beside the test hides the questions and counts as leaving. Look Up, Translate, Search Web and Share (from long-pressing question text), dragging text or pictures in or out, and pasting with the iPad keyboard's paste key are blocked.
+- **Spell check, autocorrect and word suggestions off** for spelling and language tests (the browser follows this for spell check and autocorrect; the iPad keyboard's word suggestions may still show outside Safe Exam Browser).
+- **Pause when the device changes networks**, for example an iPad switching from school Wi-Fi to a phone's hotspot.
+- **Safe Exam Browser on iPad**: SEB only locks an iPad into Apple's Automatic Assessment Configuration (no other apps, no dictionary, autocorrect, predictive text or screenshots) when the test has a quit password. Scholar therefore always gives SEB tests one: yours, or one it chooses and shows on the settings and Proctor pages. Upgrading gives existing SEB tests one, which changes their settings file: students download it again.
+- Chromebooks: Pear has its own kiosk app; Scholar has none. On Chromebooks use full screen with a pause after leaving, or a managed kiosk set up by your Google administrator.
+
+For the strongest lock on iPads, Macs and Windows, require Safe Exam Browser.
 
 ### Security of the staff site
 

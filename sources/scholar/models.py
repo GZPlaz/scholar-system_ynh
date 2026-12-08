@@ -28,8 +28,14 @@ QTYPES = {
     "short": "Short answer",
     "numeric": "Numeric",
     "essay": "Essay / constructed response",
+    "match": "Matching",
+    "order": "Ordering",
 }
 CHOICE_TYPES = ("mc", "ms", "tf")
+# Technology-enhanced types: their options are Choice rows too, but they are not bubbled on paper.
+TEI_TYPES = ("match", "order")
+# Scored by hand when the test is taken on paper (no bubbles for them on the answer sheet).
+HAND_SCORED_ON_PAPER = ("essay", "match", "order")
 
 SHOW_RESULTS = {
     "immediately": "Immediately after submission",
@@ -191,6 +197,9 @@ class Standard(db.Model):
     subject = db.Column(db.String(120), nullable=False, default="")
     active = db.Column(db.Boolean, nullable=False, default=True)
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
+    # Local cut scores (percent); None = the platform-wide thresholds.
+    mastery_cut = db.Column(db.Float)
+    approaching_cut = db.Column(db.Float)
 
     questions = db.relationship("Question", secondary=question_standards, back_populates="standards")
 
@@ -213,8 +222,11 @@ class Question(db.Model):
     archived = db.Column(db.Boolean, nullable=False, default=False)
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
     updated_at = db.Column(db.DateTime, nullable=False, default=utcnow, onupdate=utcnow)
+    rubric_id = db.Column(db.Integer, db.ForeignKey("rubrics.id", ondelete="SET NULL"))  # essays scored with a rubric
 
     owner = db.relationship("User")
+    rubric = db.relationship("Rubric")
+    media = db.relationship("QuestionMedia", back_populates="question", cascade="all, delete-orphan", order_by="QuestionMedia.position")
     choices = db.relationship(
         "Choice", back_populates="question", cascade="all, delete-orphan", order_by="Choice.position"
     )
@@ -248,7 +260,8 @@ class Choice(db.Model):
     question_id = db.Column(db.Integer, db.ForeignKey("questions.id", ondelete="CASCADE"), nullable=False)
     text = db.Column(db.Text, nullable=False)
     is_correct = db.Column(db.Boolean, nullable=False, default=False)
-    position = db.Column(db.Integer, nullable=False, default=0)
+    position = db.Column(db.Integer, nullable=False, default=0)  # for ordering questions: the correct place
+    match_text = db.Column(db.Text, nullable=False, default="")  # matching questions: the right-hand side of the pair
 
     question = db.relationship("Question", back_populates="choices")
 
@@ -293,6 +306,9 @@ class Assessment(db.Model):
     # lockdown browser: "" (any browser) or "seb" (Safe Exam Browser, verified by its Config Key)
     lockdown_browser = db.Column(db.String(20), nullable=False, default="")
     seb_quit_password_hash = db.Column(db.String(64), nullable=False, default="")  # SHA-256 hex, as SEB wants it
+    # A quit password Scholar chose itself (proctors need to read it): SEB on an iPad only locks the
+    # device (Apple's Automatic Assessment Configuration) when a quit password is set.
+    seb_quit_password_generated = db.Column(db.String(32), nullable=False, default="")
     seb_extra_keys = db.Column(db.Text, nullable=False, default="")  # more Config Keys / Browser Exam Keys
     seb_only_listed_keys = db.Column(db.Boolean, nullable=False, default=False)  # don't accept the generated key
     # password to start: "" (none), "static" (teacher's word) or "rotating" (changes every few minutes)
@@ -312,6 +328,10 @@ class Assessment(db.Model):
     retake_max_attempts = db.Column(db.Integer, nullable=False, default=1)  # retakes per student; 0 = unlimited
     retake_prefill = db.Column(db.Boolean, nullable=False, default=True)  # start with the student's earlier answers
     retake_show_correct = db.Column(db.Boolean, nullable=False, default=False)  # reveal correct answers while retaking
+    # --- more integrity rules ---
+    no_writing_aids = db.Column(db.Boolean, nullable=False, default=False)  # spell check, autocorrect, predictive text off
+    pause_on_network_change = db.Column(db.Boolean, nullable=False, default=False)  # e.g. an iPad switching to a phone hotspot
+    block_split_screen = db.Column(db.Boolean, nullable=False, default=True)  # tablets: hide the test beside another app
 
     course = db.relationship("Course", back_populates="assessments")
     owner = db.relationship("User")
@@ -493,6 +513,8 @@ class Response(db.Model):
     needs_grading = db.Column(db.Boolean, nullable=False, default=False)
     manually_graded = db.Column(db.Boolean, nullable=False, default=False)
     feedback = db.Column(db.Text, nullable=False, default="")
+    # Rubric scoring: {"<criterion id>": {"level": index, "points": n, "feedback": "..."}} (JSON)
+    rubric_scores = db.Column(db.Text, nullable=False, default="")
     graded_by_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"))
     graded_at = db.Column(db.DateTime)
     updated_at = db.Column(db.DateTime, nullable=False, default=utcnow, onupdate=utcnow)
@@ -511,6 +533,16 @@ class Response(db.Model):
 
     def set_answer(self, value):
         self.answer = None if value is None else json.dumps(value)
+
+    def get_rubric_scores(self):
+        try:
+            data = json.loads(self.rubric_scores) if self.rubric_scores else {}
+        except (ValueError, TypeError):
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    def set_rubric_scores(self, data):
+        self.rubric_scores = json.dumps(data) if data else ""
 
 
 # --------------------------------------------------------------------------- misc
@@ -695,6 +727,7 @@ EVENT_LABELS = {
     "submitted": "Submitted",
     "focus_lost": "Left the test page",
     "fullscreen_exit": "Left full screen",
+    "split_screen": "Put another app beside the test",
     "fullscreen_unsupported": "Browser can't do full screen",
     "copy_blocked": "Tried to copy",
     "paste_blocked": "Tried to paste",
@@ -797,3 +830,203 @@ class PortalFailure(db.Model):
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow, index=True)
     ip = db.Column(db.String(64), nullable=False, index=True)
     scope = db.Column(db.String(120), nullable=False, default="", index=True)  # e.g. "pin:12:34"
+
+
+# --------------------------------------------------------------------------- rubrics
+
+
+class Rubric(db.Model):
+    """A scoring rubric: criteria (rows), each with performance levels worth points."""
+
+    __tablename__ = "rubrics"
+
+    id = db.Column(db.Integer, primary_key=True)
+    owner_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"))
+    title = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.Text, nullable=False, default="")
+    shared = db.Column(db.Boolean, nullable=False, default=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
+    updated_at = db.Column(db.DateTime, nullable=False, default=utcnow, onupdate=utcnow)
+
+    owner = db.relationship("User")
+    criteria = db.relationship("RubricCriterion", back_populates="rubric", cascade="all, delete-orphan", order_by="RubricCriterion.position")
+
+    @property
+    def max_points(self):
+        return sum(c.max_points for c in self.criteria)
+
+    @property
+    def level_count(self):
+        return max((len(c.get_levels()) for c in self.criteria), default=0)
+
+
+class RubricCriterion(db.Model):
+    __tablename__ = "rubric_criteria"
+
+    id = db.Column(db.Integer, primary_key=True)
+    rubric_id = db.Column(db.Integer, db.ForeignKey("rubrics.id", ondelete="CASCADE"), nullable=False)
+    position = db.Column(db.Integer, nullable=False, default=0)
+    title = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.Text, nullable=False, default="")
+    standard_id = db.Column(db.Integer, db.ForeignKey("standards.id", ondelete="SET NULL"))
+    # Performance levels, best first: [{"label": "Exemplary", "points": 4, "descriptor": "..."}, ...]
+    levels = db.Column(db.Text, nullable=False, default="[]")
+
+    rubric = db.relationship("Rubric", back_populates="criteria")
+    standard = db.relationship("Standard")
+
+    def get_levels(self):
+        try:
+            data = json.loads(self.levels or "[]")
+        except (ValueError, TypeError):
+            return []
+        return data if isinstance(data, list) else []
+
+    def set_levels(self, levels):
+        self.levels = json.dumps(levels)
+
+    @property
+    def max_points(self):
+        return max((float(level.get("points") or 0) for level in self.get_levels()), default=0.0)
+
+
+# --------------------------------------------------------------------------- question media
+
+
+MEDIA_KINDS = {"image": "Image", "audio": "Audio", "video": "Video"}
+
+
+class QuestionMedia(db.Model):
+    """An image, sound or video shown with a question (stored in the database, never as a public file)."""
+
+    __tablename__ = "question_media"
+
+    id = db.Column(db.Integer, primary_key=True)
+    question_id = db.Column(db.Integer, db.ForeignKey("questions.id", ondelete="CASCADE"), nullable=False, index=True)
+    position = db.Column(db.Integer, nullable=False, default=0)
+    kind = db.Column(db.String(10), nullable=False)  # image | audio | video
+    mimetype = db.Column(db.String(60), nullable=False)
+    filename = db.Column(db.String(255), nullable=False, default="")
+    alt_text = db.Column(db.String(500), nullable=False, default="")
+    size = db.Column(db.Integer, nullable=False, default=0)
+    data = db.Column(db.LargeBinary, nullable=False)
+    created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
+
+    question = db.relationship("Question", back_populates="media")
+
+
+# --------------------------------------------------------------------------- student growth (SLO)
+
+
+GROWTH_METHODS = {
+    "points": "Pre-test score plus a fixed number of percentage points",
+    "gap": "Close a share of the gap between the pre-test score and 100%",
+    "bands": "Targets by pre-test score band (clusters of students)",
+    "manual": "Set each student's target by hand",
+}
+GROWTH_STATUSES = {"draft": "Draft", "submitted": "Waiting for approval", "approved": "Approved", "returned": "Returned for changes"}
+
+
+class GrowthPlan(db.Model):
+    """A student learning objective: pre-test, post-test and a growth target for each student."""
+
+    __tablename__ = "growth_plans"
+
+    id = db.Column(db.Integer, primary_key=True)
+    course_id = db.Column(db.Integer, db.ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"))
+    title = db.Column(db.String(200), nullable=False)
+    pre_assessment_id = db.Column(db.Integer, db.ForeignKey("assessments.id", ondelete="SET NULL"))
+    post_assessment_id = db.Column(db.Integer, db.ForeignKey("assessments.id", ondelete="SET NULL"))
+    method = db.Column(db.String(10), nullable=False, default="gap")
+    method_value = db.Column(db.Float, nullable=False, default=50.0)  # points, or percent of the gap
+    bands = db.Column(db.Text, nullable=False, default="[]")  # [[low, high, target], ...] in percent
+    rationale = db.Column(db.Text, nullable=False, default="")
+    reflection = db.Column(db.Text, nullable=False, default="")
+    status = db.Column(db.String(10), nullable=False, default="draft")
+    reviewer_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"))
+    review_comment = db.Column(db.Text, nullable=False, default="")
+    reviewed_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
+    updated_at = db.Column(db.DateTime, nullable=False, default=utcnow, onupdate=utcnow)
+
+    course = db.relationship("Course")
+    owner = db.relationship("User", foreign_keys=[owner_id])
+    reviewer = db.relationship("User", foreign_keys=[reviewer_id])
+    pre_assessment = db.relationship("Assessment", foreign_keys=[pre_assessment_id])
+    post_assessment = db.relationship("Assessment", foreign_keys=[post_assessment_id])
+    targets = db.relationship("GrowthTarget", back_populates="plan", cascade="all, delete-orphan")
+
+    def get_bands(self):
+        try:
+            data = json.loads(self.bands or "[]")
+        except (ValueError, TypeError):
+            return []
+        return [b for b in data if isinstance(b, list) and len(b) == 3]
+
+    @property
+    def editable(self):
+        return self.status in ("draft", "returned")
+
+
+class GrowthTarget(db.Model):
+    __tablename__ = "growth_targets"
+    __table_args__ = (db.UniqueConstraint("plan_id", "user_id"),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    plan_id = db.Column(db.Integer, db.ForeignKey("growth_plans.id", ondelete="CASCADE"), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    target = db.Column(db.Float, nullable=False)  # percent on the post-test
+    manual = db.Column(db.Boolean, nullable=False, default=False)  # set by hand: not recalculated
+
+    plan = db.relationship("GrowthPlan", back_populates="targets")
+    user = db.relationship("User")
+
+
+# --------------------------------------------------------------------------- intervention groups and goals
+
+group_members = db.Table(
+    "student_group_members",
+    db.Column("group_id", db.Integer, db.ForeignKey("student_groups.id", ondelete="CASCADE"), primary_key=True),
+    db.Column("user_id", db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), primary_key=True),
+)
+
+GROUP_KINDS = {"intervention": "Intervention", "enrichment": "Enrichment", "other": "Other"}
+
+
+class StudentGroup(db.Model):
+    """Students in a course grouped for intervention or enrichment (PLC: who needs what next)."""
+
+    __tablename__ = "student_groups"
+
+    id = db.Column(db.Integer, primary_key=True)
+    course_id = db.Column(db.Integer, db.ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    name = db.Column(db.String(120), nullable=False)
+    kind = db.Column(db.String(20), nullable=False, default="intervention")
+    standard_id = db.Column(db.Integer, db.ForeignKey("standards.id", ondelete="SET NULL"))
+    notes = db.Column(db.Text, nullable=False, default="")
+    created_by_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"))
+    created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
+
+    course = db.relationship("Course")
+    standard = db.relationship("Standard")
+    created_by = db.relationship("User", foreign_keys=[created_by_id])
+    members = db.relationship("User", secondary=group_members)
+
+
+class StudentGoal(db.Model):
+    """A goal a student sets for themselves in the test portal: a score to reach overall or on a standard."""
+
+    __tablename__ = "student_goals"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    course_id = db.Column(db.Integer, db.ForeignKey("courses.id", ondelete="CASCADE"), nullable=False)
+    standard_id = db.Column(db.Integer, db.ForeignKey("standards.id", ondelete="CASCADE"))  # None = overall average
+    target = db.Column(db.Float, nullable=False)
+    note = db.Column(db.String(300), nullable=False, default="")
+    created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
+
+    user = db.relationship("User")
+    course = db.relationship("Course")
+    standard = db.relationship("Standard")

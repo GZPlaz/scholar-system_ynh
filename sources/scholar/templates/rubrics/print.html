@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ rubric.title if rubric else 'Rubric score sheets, ' ~ assessment.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ app_version }}">
+</head>
+<body class="print-page">
+{% macro grid(r, student=None, number=None) %}
+<section class="rubric-sheet">
+  <header>
+    <h1>{{ r.title }}</h1>
+    {% if student %}<p><strong>{{ student.display_name }}</strong>{% if student.student_number %} · {{ student.student_number }}{% endif %} · {{ assessment.title }}, question {{ number }}</p>{% endif %}
+    {% if r.description %}<p class="small">{{ r.description }}</p>{% endif %}
+  </header>
+  <table class="rubric-grid">
+    <thead><tr><th>Criterion</th>{% for lv in r.criteria[0].get_levels() %}<th>{{ lv.label }}<br><span class="small">{{ lv.points|num }} pt</span></th>{% endfor %}{% if student %}<th>Score</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for c in r.criteria %}
+    <tr><th>{{ c.title }}{% if c.standard %}<br><span class="small">{{ c.standard.code }}</span>{% endif %}</th>
+      {% for lv in c.get_levels() %}<td>{% if student %}<span class="box" aria-hidden="true"></span> {% endif %}<span class="small">{{ lv.descriptor }}</span></td>{% endfor %}
+      {% if student %}<td class="score-cell"></td>{% endif %}</tr>
+    {% endfor %}
+    </tbody>
+    {% if student %}<tfoot><tr><th colspan="{{ r.criteria[0].get_levels()|length + 1 }}" class="right">Total, out of {{ r.max_points|num }}</th><td class="score-cell"></td></tr></tfoot>{% endif %}
+  </table>
+  {% if student %}<p class="small">Comments:</p><div class="comment-lines"></div>{% endif %}
+</section>
+{% endmacro %}
+{% if rubric %}{{ grid(rubric) }}
+{% else %}
+{% for s in students %}{% for n, item in numbered %}{{ grid(item.question.rubric, s, n) }}{% endfor %}{% endfor %}
+{% endif %}
+</body>
+</html>

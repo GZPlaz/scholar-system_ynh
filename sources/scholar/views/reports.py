@@ -91,4 +91,8 @@ def student(course_id, user_id):
         attempts = sorted((a for a in assessment.attempts if a.user_id == user.id), key=lambda a: a.number)
         rows.append({"assessment": assessment, "attempts": attempts, "counted": counted_attempts(assessment).get(user.id)})
     standards, stats = student_mastery(user, [course])
-    return render_template("reports/student.html", course=course, user=user, rows=rows, standards=standards, stats=stats)
+    from ..models import StudentGoal, StudentGroup
+
+    goals = StudentGoal.query.filter_by(user_id=user.id, course_id=course.id).order_by(StudentGoal.created_at).all()
+    groups = [g for g in StudentGroup.query.filter_by(course_id=course.id) if user in g.members]
+    return render_template("reports/student.html", course=course, user=user, rows=rows, standards=standards, stats=stats, goals=goals, groups=groups)

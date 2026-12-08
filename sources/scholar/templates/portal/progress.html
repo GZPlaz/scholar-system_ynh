@@ -1,0 +1,48 @@
+{% extends "portal/base.html" %}
+{% block title %}My progress, {{ course.code }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My progress</h1><p class="facts"><span>{{ course.code }}: {{ course.title }}</span><span>{{ student.display_name }}</span></p></div></div>
+<div class="tally">
+  <div><b>{{ overall|pct if overall is not none else '–' }}{{ overall|letter_grade if overall is not none }}</b><span>overall, on {{ tests|length }} test{{ 's' if tests|length != 1 }} with results</span></div>
+</div>
+<section class="section">
+  <h2>Standards</h2>
+  <p class="small muted">How you are doing on each skill, from every test whose results you can see.</p>
+  {% if standards %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Standard</th><th class="num">Score</th><th>Level</th></tr></thead>
+    <tbody>{% for st in standards %}{% set x = stats.get(st.id) %}
+    <tr><td><span class="tag">{{ st.code }}</span> {{ st.title }}</td><td class="num">{{ x.percent|pct(0) if x and x.percent is not none else '–' }}</td>
+      <td class="lvl lvl-{{ x.level if x else 'none' }}">{{ labels[x.level] if x else labels['none'] }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="empty">No results to show yet.</p>{% endif %}
+</section>
+<section class="section">
+  <h2>My goals</h2>
+  {% if goals %}
+  <ul class="goal-list">
+    {% for gl in goals %}{% set now = (stats.get(gl.standard_id).percent if gl.standard_id and stats.get(gl.standard_id) else (overall if not gl.standard_id else none)) %}
+    <li><strong>{{ gl.standard.code if gl.standard else 'Overall' }}: {{ gl.target|num }}%</strong>
+      {% if now is not none %}· now {{ now|pct(0) }}{% if now + 1e-9 >= gl.target %} · <span class="badge badge-green">Reached</span>{% else %} · {{ (gl.target - now)|num(0) }} points to go{% endif %}{% endif %}
+      {% if gl.note %}<div class="small">{{ gl.note }}</div>{% endif %}
+      <form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="delete"><input type="hidden" name="goal_id" value="{{ gl.id }}"><button class="btn btn-sm" type="submit">Remove</button></form></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form-row" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="gstd">Goal for</label><select id="gstd" name="standard_id"><option value="">My overall score</option>{% for st in standards %}<option value="{{ st.id }}">{{ st.code }}: {{ st.title|truncate(50) }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="gt">Score to reach (%)</label><input type="number" id="gt" name="target" min="1" max="100" step="1" required></div>
+    <div class="field"><label for="gn">How I'll get there (optional)</label><input type="text" id="gn" name="note" maxlength="300"></div>
+    <div class="field"><span class="label">&nbsp;</span><button class="btn btn-primary" type="submit">Add goal</button></div>
+  </form>
+  <p class="small muted">Your teacher can see your goals.</p>
+</section>
+<section class="section">
+  <h2>Tests</h2>
+  <ul>{% for t in tests %}<li>{{ t.assessment.title }}: {% if t.attempt.needs_grading %}still being graded{% else %}{{ t.attempt.percent|pct(0) }}{{ t.attempt.percent|letter_grade }}{% endif %}</li>{% else %}<li class="muted">None yet.</li>{% endfor %}</ul>
+</section>
+<div class="actions"><a class="btn" href="{{ url_for('portal.lobby') }}">Back to the test</a></div>
+{% endblock %}

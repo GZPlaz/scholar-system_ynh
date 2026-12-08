@@ -1,5 +1,5 @@
 {# Renders review entries like a marked paper. Needs: entries, grading (bool) #}
-{% from "_macros.html" import bubble with context %}
+{% from "_macros.html" import bubble, question_media with context %}
 {% for e in entries %}{% set q = e.question %}{% set r = e.response %}
 <div class="question" id="q{{ e.number }}">
   <div class="qn">{{ e.number }}.</div>
@@ -12,7 +12,13 @@
       {% endif %}
     </div>
     <div class="stem">{{ q.stem|richtext }}</div>
-    {% if q.has_choices %}
+    {{ question_media(q, portal=not grading and portal_media|default(false)) }}
+    {% if q.qtype in ('match', 'order') %}
+      <table class="table compact tei-review">
+        <thead><tr><th>{{ 'Item' if q.qtype == 'match' else 'Item' }}</th><th>{{ 'Matched with' if q.qtype == 'match' else 'Place given' }}</th>{% if e.show_key %}<th>{{ 'Correct match' if q.qtype == 'match' else 'Correct place' }}</th>{% endif %}<th></th></tr></thead>
+        <tbody>{% for row in e.tei_rows %}<tr><td>{{ row.left }}</td><td>{{ row.given or '–' }}</td>{% if e.show_key %}<td>{{ row.key }}</td>{% endif %}<td class="{{ '' if row.right else 'attn' }}">{{ 'right' if row.right else 'wrong' }}</td></tr>{% endfor %}</tbody>
+      </table>
+    {% elif q.has_choices %}
       <div class="choices">
       {% for c in e.choices %}
         {% set picked = c.id in e.selected %}
@@ -27,6 +33,26 @@
       {% if e.show_key and e.key_text %}<p class="key-line"><strong>Correct answer:</strong> {{ e.key_text }}</p>{% endif %}
     {% endif %}
     {% if e.show_key and q.explanation %}<div class="explanation"><span class="label">{{ 'Rubric' if grading else 'Explanation' }}</span>{{ q.explanation|richtext }}</div>{% endif %}
+    {% if q.rubric and q.rubric.criteria %}{% set sc = e.rubric_scores %}
+      <div class="rubric-box">
+        <div class="label">Rubric: {{ q.rubric.title }}</div>
+        {% for crit in q.rubric.criteria %}{% set mine = sc.get(crit.id|string) or {} %}
+        <div class="rubric-crit">
+          <div class="rubric-crit-head"><strong>{{ crit.title }}</strong>{% if crit.standard %} <span class="tag" title="{{ crit.standard.title }}">{{ crit.standard.code }}</span>{% endif %}
+            {% if not grading %}<span class="small">{% if mine.get('level') is not none %}{{ crit.get_levels()[mine.level].label if mine.level < crit.get_levels()|length else '' }}, {{ mine.points|num }} of {{ crit.max_points|num }}{% else %}not scored yet{% endif %}</span>{% endif %}</div>
+          {% if grading %}
+          <div class="rubric-levels" role="radiogroup" aria-label="{{ crit.title }}">
+            {% for lv in crit.get_levels() %}
+            <label class="rubric-level"><input type="radio" name="rubric_{{ e.item.id }}_{{ crit.id }}" value="{{ loop.index0 }}" {{ 'checked' if mine.get('level') == loop.index0 }}>
+              <span><strong>{{ lv.label }}</strong> · {{ lv.points|num }}{% if lv.descriptor %}<br><span class="small muted">{{ lv.descriptor }}</span>{% endif %}</span></label>
+            {% endfor %}
+          </div>
+          <input type="text" name="rubricfb_{{ e.item.id }}_{{ crit.id }}" value="{{ mine.get('feedback', '') }}" placeholder="Feedback on {{ crit.title|lower }} (optional)" aria-label="Feedback on {{ crit.title }}">
+          {% elif mine.get('feedback') %}<div class="small">{{ mine.feedback }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
     {% if r and r.feedback and not grading %}<div class="margin-note"><span class="label">Instructor's note</span>{{ r.feedback }}</div>{% endif %}
     {% if grading %}
     <div class="form-row mt">

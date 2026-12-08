@@ -3,6 +3,7 @@ import math
 from statistics import mean, median, pstdev
 
 from .grading import counted_attempts
+from .models import Standard
 from .utils import thresholds
 
 
@@ -164,10 +165,13 @@ def item_analysis(assessment):
 # --------------------------------------------------------------------------- mastery
 
 
-def level_for(percent):
+def level_for(percent, standard=None):
     if percent is None:
         return "none"
     mastery, approaching = thresholds()
+    if standard is not None:  # local cut scores for this standard
+        mastery = standard.mastery_cut if standard.mastery_cut is not None else mastery
+        approaching = standard.approaching_cut if standard.approaching_cut is not None else approaching
     if percent >= mastery:
         return "mastered"
     if percent >= approaching:
@@ -200,14 +204,47 @@ def _accumulate(totals, attempt):
             bucket[0] += earned
             bucket[1] += possible
             bucket[2] += 1
+    _accumulate_rubrics(totals, attempt, rmap)
+
+
+def _accumulate_rubrics(totals, attempt, rmap):
+    """Rubric criteria aligned to a standard count toward that standard on their own."""
+    for item in attempt.assessment.items:
+        rubric = item.question.rubric
+        r = rmap.get(item.id)
+        if rubric is None or r is None or r.needs_grading or item.credit_mode:
+            continue
+        scores = r.get_rubric_scores()
+        for criterion in rubric.criteria:
+            entry = scores.get(str(criterion.id))
+            if criterion.standard_id is None or not entry or entry.get("points") is None or not criterion.max_points:
+                continue
+            bucket = totals.setdefault(criterion.standard_id, [0.0, 0.0, 0])
+            bucket[0] += float(entry["points"])
+            bucket[1] += criterion.max_points
+            bucket[2] += 1
 
 
 def _finish(totals):
     out = {}
+    standards = {s.id: s for s in Standard.query.filter(Standard.id.in_(list(totals)))} if totals else {}
     for std_id, (earned, possible, count) in totals.items():
         pct = (100.0 * earned / possible) if possible else None
-        out[std_id] = {"earned": earned, "possible": possible, "items": count, "percent": pct, "level": level_for(pct)}
+        out[std_id] = {"earned": earned, "possible": possible, "items": count, "percent": pct, "level": level_for(pct, standards.get(std_id))}
     return out
+
+
+def _standards_of(assessment):
+    """Every standard an assessment gives evidence on: its questions' and its rubric criteria's."""
+    found = {}
+    for item in assessment.items:
+        for std in item.question.standards:
+            found[std.id] = std
+        if item.question.rubric is not None:
+            for criterion in item.question.rubric.criteria:
+                if criterion.standard is not None:
+                    found[criterion.standard.id] = criterion.standard
+    return found
 
 
 def course_mastery(course, assessments=None):
@@ -216,9 +253,7 @@ def course_mastery(course, assessments=None):
     per_user = {}
     standards = {}
     for assessment in assessments:
-        for item in assessment.items:
-            for std in item.question.standards:
-                standards[std.id] = std
+        standards.update(_standards_of(assessment))
         for user_id, attempt in counted_attempts(assessment).items():
             _accumulate(per_user.setdefault(user_id, {}), attempt)
     ordered = sorted(standards.values(), key=lambda s: s.code)
@@ -233,9 +268,7 @@ def student_mastery(user, courses, assessment_filter=None):
         for assessment in course.assessments:
             if assessment.status == "draft" or (assessment_filter and not assessment_filter(assessment)):
                 continue
-            for item in assessment.items:
-                for std in item.question.standards:
-                    standards[std.id] = std
+            standards.update(_standards_of(assessment))
             attempt = counted_attempts(assessment).get(user.id)
             if attempt is not None:
                 _accumulate(totals, attempt)
@@ -251,10 +284,10 @@ def standard_class_summary(standards, per_user, student_ids):
         values = [v for v in values if v is not None]
         dist = {"mastered": 0, "approaching": 0, "not-yet": 0}
         for v in values:
-            dist[level_for(v)] += 1
+            dist[level_for(v, std)] += 1
         summary[std.id] = {
             "mean": mean(values) if values else None,
-            "level": level_for(mean(values)) if values else "none",
+            "level": level_for(mean(values), std) if values else "none",
             "n": len(values),
             "dist": dist,
         }
@@ -466,8 +499,8 @@ def assessment_insights(assessment):
     for std_id, entry in standards.items():
         values = [stats[std_id]["percent"] for stats in per_student.values() if std_id in stats and stats[std_id]["percent"] is not None]
         entry["mean"] = mean(values) if values else None
-        entry["level"] = level_for(entry["mean"])
-        entry["dist"] = {k: sum(1 for v in values if level_for(v) == k) for k in ("mastered", "approaching", "not-yet")}
+        entry["level"] = level_for(entry["mean"], entry["standard"])
+        entry["dist"] = {k: sum(1 for v in values if level_for(v, entry["standard"]) == k) for k in ("mastered", "approaching", "not-yet")}
         entry["n"] = len(values)
     out["standards"] = sorted(standards.values(), key=lambda e: (e["mean"] is None, e["mean"] if e["mean"] is not None else 0))
 

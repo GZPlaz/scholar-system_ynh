@@ -24,7 +24,7 @@
 </div>
 <p class="facts small">
   {% if assessment.window_state() != 'open' %}<span class="attn">The test is {{ assessment.window_state() }}: students can't start it now.</span>{% endif %}
-  {% if assessment.lockdown_browser == 'seb' %}<span>Safe Exam Browser required (<a href="{{ url_for('portal.seb_config', code=assessment.access_code) }}">settings file</a>)</span>{% endif %}
+  {% if assessment.lockdown_browser == 'seb' %}<span>Safe Exam Browser required (<a href="{{ url_for('portal.seb_config', code=assessment.access_code) }}">settings file</a>){% if assessment.seb_quit_password_generated %}, quit password <code>{{ assessment.seb_quit_password_generated }}</code>{% endif %}</span>{% endif %}
   <span>Identity: {{ 'name and PIN' if assessment.identity_check == 'pin' else 'name confirmation' }}</span>
   {% if assessment.one_sitting %}<span>One sitting</span>{% endif %}
   {% if assessment.sequential %}<span>No going back</span>{% endif %}

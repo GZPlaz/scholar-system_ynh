@@ -75,6 +75,9 @@
   <a href="{{ url_for('courses.roster', course_id=course.id) }}" class="{{ 'active' if active == 'roster' }}">Roster ({{ course.enrollments|length }})</a>
   <a href="{{ url_for('reports.gradebook', course_id=course.id) }}" class="{{ 'active' if active == 'gradebook' }}">Gradebook</a>
   <a href="{{ url_for('reports.mastery', course_id=course.id) }}" class="{{ 'active' if active == 'mastery' }}">Standards mastery</a>
+  <a href="{{ url_for('growth.trends', course_id=course.id) }}" class="{{ 'active' if active == 'trends' }}">Trends</a>
+  <a href="{{ url_for('growth.groups', course_id=course.id) }}" class="{{ 'active' if active == 'groups' }}">Groups</a>
+  <a href="{{ url_for('growth.plans', course_id=course.id) }}" class="{{ 'active' if active == 'growth' }}">Student growth</a>
   <a href="{{ url_for('courses.edit', course_id=course.id) }}" class="{{ 'active' if active == 'edit' }}">Course settings</a>
 </nav>
 {%- endmacro %}
@@ -109,3 +112,14 @@
 
 {# A choice letter as an answer bubble. state: '', 'filled', 'wrong', 'key' #}
 {% macro bubble(index, state='') -%}<span class="bubble {{ state }}" aria-hidden="true">{{ index|letter }}</span>{%- endmacro %}
+
+{# Images, sound and video attached to a question. portal=True serves them through the test portal session. #}
+{% macro question_media(q, portal=False) -%}
+{% if q.media %}<div class="qmedia">
+  {% for m in q.media %}{% set src = url_for('portal.media', media_id=m.id) if portal else url_for('questions.media', media_id=m.id) %}
+  {% if m.kind == 'image' %}<img src="{{ src }}" alt="{{ m.alt_text or 'Image for this question' }}" loading="lazy" draggable="false">
+  {% elif m.kind == 'audio' %}<audio controls preload="metadata" src="{{ src }}" aria-label="{{ m.alt_text or 'Sound for this question' }}" controlslist="nodownload"></audio>
+  {% else %}<video controls preload="metadata" src="{{ src }}" aria-label="{{ m.alt_text or 'Video for this question' }}" controlslist="nodownload" playsinline></video>{% endif %}
+  {% endfor %}
+</div>{% endif %}
+{%- endmacro %}

@@ -6,7 +6,7 @@
 <div class="page-head"><h1>{{ 'Edit question' if question else 'New question' }}</h1>
   {% if assessment and not question %}<p class="facts">It will be added to “{{ assessment.title }}”.</p>{% endif %}</div>
 {% if in_use %}<div class="flash flash-info">Students have already answered this question. You can fix the text or the answer key — submitted attempts are re-scored automatically — but you cannot change its type or remove options.</div>{% endif %}
-<form method="post" id="question-form" class="layout-side">
+<form method="post" id="question-form" class="layout-side" enctype="multipart/form-data">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   {% if assessment %}<input type="hidden" name="assessment_id" value="{{ assessment.id }}">{% endif %}
   <div>
@@ -21,6 +21,34 @@
       <div class="field"><label for="stem">Question text</label>
         <textarea id="stem" name="stem" rows="6" class="answer-input" required>{{ s.stem }}</textarea>
         <div class="help">Blank lines separate paragraphs. Use <code>**bold**</code> and <code>`code`</code> for simple formatting.</div></div>
+    </div>
+
+    <div class="section">
+      <h3>Images, sound and video</h3>
+      {% if question and question.media %}
+      <div class="media-list">
+        {% for m in question.media %}
+        <div class="media-row">
+          {% if m.kind == 'image' %}<img src="{{ url_for('questions.media', media_id=m.id) }}" alt="" width="96">{% else %}<span class="badge">{{ m.kind|capitalize }}</span>{% endif %}
+          <div class="field" style="flex:1"><label for="alt{{ m.id }}" class="small">{{ m.filename }} ({{ (m.size / 1024)|round|int }} KB): description for screen readers</label><input type="text" id="alt{{ m.id }}" name="alt_{{ m.id }}" value="{{ m.alt_text }}" maxlength="500"></div>
+          <label class="check small"><input type="checkbox" name="delete_media" value="{{ m.id }}"> Remove</label>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="form-row">
+        <div class="field"><label for="media_files">Add files</label><input type="file" id="media_files" name="media_files" multiple accept="image/png,image/jpeg,image/gif,image/webp,audio/*,video/mp4,video/webm"></div>
+        <div class="field"><label for="new_media_alt">Description of what you add</label><input type="text" id="new_media_alt" name="new_media_alt" maxlength="500" placeholder="e.g. Graph of y = 2x + 1"></div>
+      </div>
+      <div class="help">Shown under the question text. Images (PNG, JPEG, GIF, WebP), sound (MP3, M4A, WAV, OGG) and video (MP4, WebM), up to 15 MB each. Students see them in the test portal; they can't download them from it.</div>
+    </div>
+
+    <div class="section qsection" data-types="match order">
+      <h3 data-types="match">Pairs to match</h3><h3 data-types="order">Items in the correct order</h3>
+      <div class="field"><textarea name="tei_lines" rows="6" placeholder="{{ 'Paris = France&#10;Rome = Italy&#10;Madrid = Spain' }}">{{ s.tei_lines }}</textarea>
+        <div class="help" data-types="match">One pair per line: <code>item = its match</code>. Students choose a match for each item from the right-hand sides, listed alphabetically.</div>
+        <div class="help" data-types="order">One item per line, first to last. Students see them shuffled and give each its place.</div></div>
+      <label class="check"><input type="checkbox" name="partial_credit" value="1" {{ 'checked' if s.partial_credit }}> Partial credit (a share of the points for each pair or place that is right)</label>
     </div>
 
     <div class="section qsection" data-types="mc ms">
@@ -64,7 +92,12 @@
 
     <div class="section qsection" data-types="essay">
       <h3>Essay / constructed response</h3>
-      <p class="muted mb0">Students type a free response. It is placed in the grading queue for manual scoring. Use the explanation below as a rubric or model answer.</p>
+      <p class="muted">Students type a free response. It is placed in the grading queue for manual scoring.</p>
+      <div class="field"><label for="rubric_id">Score with a rubric</label>
+        <select id="rubric_id" name="rubric_id"><option value="">No rubric: type the points</option>
+          {% for r in rubrics %}<option value="{{ r.id }}" {{ 'selected' if s.rubric_id == r.id }}>{{ r.title }} ({{ r.criteria|length }} criteria, {{ r.max_points|num }} points)</option>{% endfor %}
+        </select>
+        <div class="help">Graders pick a level per criterion and can comment on each. The rubric's points are scaled to this question's points. <a href="{{ url_for('rubrics.index') }}">Manage rubrics</a></div></div>
     </div>
 
     <div class="section">

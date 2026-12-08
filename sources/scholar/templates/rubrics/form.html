@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit rubric' if rubric else 'New rubric' }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('rubrics.index') }}">Rubrics</a></div>
+<div class="page-head"><h1>{{ 'Edit rubric' if rubric else 'New rubric' }}</h1></div>
+<form method="post" class="rubric-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="rows" value="{{ criteria|length }}">
+  <div class="section">
+    <div class="form-row">
+      <div class="field" style="grid-column: span 2"><label for="title">Title</label><input type="text" id="title" name="title" maxlength="200" value="{{ data.title if data else (rubric.title if rubric else '') }}" required></div>
+    </div>
+    <div class="field"><label for="description">Description</label><textarea id="description" name="description" rows="2">{{ data.description if data else (rubric.description if rubric else '') }}</textarea></div>
+    <label class="check"><input type="checkbox" name="shared" value="1" {{ 'checked' if (data.shared if data else (rubric.shared if rubric else True)) }}> Share with other instructors</label>
+  </div>
+  <div class="section">
+    <h3>Performance levels</h3>
+    <p class="small muted">Name each level and its points; they apply to every criterion. Leave a column empty to use fewer levels.</p>
+    <div class="form-row">
+      {% for lv in levels %}
+      <div class="field"><label for="ll{{ loop.index0 }}">Level {{ loop.index }}</label>
+        <input type="text" id="ll{{ loop.index0 }}" name="level_label_{{ loop.index0 }}" value="{{ lv.label }}" maxlength="60" placeholder="Name">
+        <input type="number" name="level_points_{{ loop.index0 }}" value="{{ lv.points|num if lv.points != '' else '' }}" step="any" min="0" placeholder="Points" aria-label="Points for level {{ loop.index }}" class="mt"></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="section">
+    <h3>Criteria</h3>
+    <p class="small muted">One row per thing you score. Describe what each level looks like (optional). Align a criterion to a standard to count it in that standard's mastery. Empty rows are ignored; save to get more.</p>
+    {% for c in criteria %}{% set i = loop.index0 %}
+    <fieldset class="rubric-row">
+      <legend>Criterion {{ loop.index }}</legend>
+      <input type="hidden" name="crit_id_{{ i }}" value="{{ c.id }}">
+      <div class="form-row">
+        <div class="field"><label for="ct{{ i }}">Name</label><input type="text" id="ct{{ i }}" name="crit_title_{{ i }}" value="{{ c.title }}" maxlength="200" placeholder="e.g. Use of evidence"></div>
+        <div class="field"><label for="cs{{ i }}">Standard</label><select id="cs{{ i }}" name="crit_std_{{ i }}"><option value="">None</option>{% for st in standards %}<option value="{{ st.id }}" {{ 'selected' if st.id == c.standard_id }}>{{ st.code }}: {{ st.title|truncate(60) }}</option>{% endfor %}</select></div>
+      </div>
+      <div class="field"><label for="cd{{ i }}">What it is about (optional)</label><input type="text" id="cd{{ i }}" name="crit_desc_{{ i }}" value="{{ c.description }}"></div>
+      <div class="rubric-desc-grid">
+        {% for lv in levels %}{% if lv.label or not rubric %}
+        <div class="field"><label for="d{{ i }}_{{ loop.index0 }}" class="small">{{ lv.label or ('Level ' ~ loop.index) }}</label><textarea id="d{{ i }}_{{ loop.index0 }}" name="desc_{{ i }}_{{ loop.index0 }}" rows="2">{{ c.descriptors[loop.index0] }}</textarea></div>
+        {% endif %}{% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+  </div>
+  <div class="actions"><button class="btn btn-primary" type="submit">Save rubric</button><a class="btn" href="{{ url_for('rubrics.index') }}">Cancel</a></div>
+</form>
+{% endblock %}

@@ -21,6 +21,7 @@
       <a href="{{ url_for('courses.index') }}" class="{{ 'active' if ep.startswith('courses.') or ep.startswith('reports.') or ep.startswith('assessments.') }}">Courses</a>
       {% if current_user.is_staff %}
       <a href="{{ url_for('questions.index') }}" class="{{ 'active' if ep.startswith('questions.') }}">Question bank</a>
+      <a href="{{ url_for('rubrics.index') }}" class="{{ 'active' if ep.startswith('rubrics.') }}">Rubrics</a>
       <a href="{{ url_for('standards.index') }}" class="{{ 'active' if ep.startswith('standards.') }}">Standards</a>
       {% endif %}
       {% if current_user.is_admin %}

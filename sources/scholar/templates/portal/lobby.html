@@ -25,7 +25,10 @@
 {% if assessment.one_sitting %}{% set _ = rules.append('Finish in one sitting: if you close or leave the test before submitting, it is paused until your proctor lets you continue.') %}{% endif %}
 {% set grace = (' for more than ' ~ assessment.focus_grace_seconds ~ ' seconds') if assessment.focus_grace_seconds else '' %}
 {% if assessment.max_focus_losses %}{% set _ = rules.append('Leaving the test page (another tab, window or app)' ~ grace ~ ' is recorded. After ' ~ assessment.max_focus_losses ~ ' time' ~ ('s' if assessment.max_focus_losses != 1 else '') ~ ', your test is paused until your proctor lets you continue.') %}{% else %}{% set _ = rules.append('Leaving the test page (another tab, window or app) is recorded for your teacher.') %}{% endif %}
-{% if assessment.block_copy_paste %}{% set _ = rules.append('Copying, pasting and printing are switched off.') %}{% endif %}
+{% if assessment.block_copy_paste %}{% set _ = rules.append('Copying, pasting, dragging text in or out and printing are switched off.') %}{% endif %}
+{% if assessment.block_split_screen %}{% set _ = rules.append('On an iPad or tablet, the test is hidden while another app is open beside it, and that counts as leaving the test.') %}{% endif %}
+{% if assessment.no_writing_aids %}{% set _ = rules.append('Spell check, autocorrect and word suggestions are switched off.') %}{% endif %}
+{% if assessment.pause_on_network_change %}{% set _ = rules.append('If your device changes networks during the test (for example, to a phone hotspot), the test pauses until your proctor lets you continue.') %}{% endif %}
 {% if assessment.lock_to_device %}{% set _ = rules.append('Once you begin, the test stays on this device. Only your proctor can move it to another one.') %}{% endif %}
 <section class="section">
   <h2>Before you begin</h2>
@@ -60,6 +63,7 @@
   </form>
 {% endif %}
 </div>
+<p class="mt"><a href="{{ url_for('portal.progress') }}">My progress in this course: standards and goals</a></p>
 {% if done %}
 <section class="section mt">
   <h2>Your submitted attempts</h2>

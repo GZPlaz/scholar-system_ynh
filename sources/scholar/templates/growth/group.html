@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import course_tabs with context %}
+{% block title %}{{ group.name }}{% endblock %}
+{% block content %}
+{% call course_tabs(course, 'groups') %}<a class="btn" href="{{ url_for('growth.groups', course_id=course.id) }}">All groups</a>{% endcall %}
+<h2>{{ group.name }} <span class="badge">{{ kinds[group.kind] }}</span>{% if group.standard %} <span class="tag" title="{{ group.standard.title }}">{{ group.standard.code }}</span>{% endif %}</h2>
+<p class="small muted">Created by {{ group.created_by.display_name if group.created_by else '–' }} on {{ group.created_at|dt('%b %d, %Y') }}. {{ 'Scores on ' ~ group.standard.code ~ ' only' if group.standard else 'Overall test scores' }}, test by test.</p>
+<div class="table-wrap"><table class="table compact">
+  <thead><tr><th>Student</th>{% for a in assessments %}<th class="num" title="{{ a.title }}">{{ a.title|truncate(16, True, '…') }}</th>{% endfor %}<th class="num">Change per test</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td>{{ r.user.display_name }}</td>{% for c in r.cells %}<td class="num {% if c is not none %}lvl lvl-{{ level_for(c, group.standard) }}{% endif %}">{{ c|pct(0) if c is not none else '–' }}</td>{% endfor %}
+    <td class="num">{% if r.slope is not none %}{{ '+' if r.slope >= 0 }}{{ r.slope|num(1) }}{% else %}–{% endif %}</td></tr>
+  {% else %}<tr><td colspan="{{ assessments|length + 2 }}" class="empty">No students in this group.</td></tr>{% endfor %}</tbody>
+</table></div>
+<form method="post" class="section mt">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h3>Edit the group</h3>
+  <div class="field"><label for="gname">Name</label><input type="text" id="gname" name="name" value="{{ group.name }}" maxlength="120"></div>
+  <div class="checklist" style="max-height:14rem">{% for s in students %}<label class="check"><input type="checkbox" name="members" value="{{ s.id }}" {{ 'checked' if s in group.members }}> {{ s.display_name }}</label>{% endfor %}</div>
+  <div class="field mt"><label for="gnotes">Plan for this group</label><textarea id="gnotes" name="notes" rows="3">{{ group.notes }}</textarea></div>
+  <div class="actions"><button class="btn btn-primary" type="submit" name="action" value="save">Save</button>
+    <button class="btn btn-danger" type="submit" name="action" value="delete" data-confirm="Delete this group? Nothing else is deleted.">Delete group</button></div>
+</form>
+{% endblock %}

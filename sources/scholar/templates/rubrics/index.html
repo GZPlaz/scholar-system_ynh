@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_button with context %}
+{% block title %}Rubrics{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Rubrics</h1><p class="facts">Score essays and performance tasks criterion by criterion. Each criterion can count toward its own standard.</p></div>
+  <div class="actions"><a class="btn btn-primary" href="{{ url_for('rubrics.edit') }}">New rubric</a></div>
+</div>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Rubric</th><th>Criteria</th><th class="num">Points</th><th class="num">Questions</th><th>Owner</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rubrics %}
+  <tr>
+    <td><strong>{{ r.title }}</strong>{% if not r.shared %} <span class="badge">Private</span>{% endif %}{% if r.description %}<div class="small muted">{{ r.description|truncate(120) }}</div>{% endif %}</td>
+    <td class="small">{% for c in r.criteria %}{{ c.title }}{% if c.standard %} <span class="tag">{{ c.standard.code }}</span>{% endif %}{{ ', ' if not loop.last }}{% endfor %}</td>
+    <td class="num">{{ r.max_points|num }}</td>
+    <td class="num">{{ usage[r.id] }}</td>
+    <td class="small">{{ r.owner.display_name if r.owner else '–' }}</td>
+    <td class="right nowrap">
+      <a class="btn btn-sm" href="{{ url_for('rubrics.print_rubric', rubric_id=r.id) }}">Print</a>
+      {% if current_user.is_admin or r.owner_id == current_user.id %}<a class="btn btn-sm" href="{{ url_for('rubrics.edit', rubric_id=r.id) }}">Edit</a>{% endif %}
+      {{ post_button(url_for('rubrics.duplicate', rubric_id=r.id), 'Copy') }}
+      {% if current_user.is_admin or r.owner_id == current_user.id %}{{ post_button(url_for('rubrics.delete', rubric_id=r.id), 'Delete', cls='btn btn-sm btn-danger', confirm='Delete the rubric ' ~ r.title ~ '?') }}{% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="empty">No rubrics yet. Make one, then choose it on an essay question.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

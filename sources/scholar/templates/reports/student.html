@@ -30,4 +30,16 @@
     </table>
   </section>
 </div>
+<div class="grid grid-2 mt">
+  <section class="section">
+    <h2>Goals the student set</h2>
+    {% for gl in goals %}<p><strong>{{ gl.standard.code if gl.standard else 'Overall' }}: {{ gl.target|num }}%</strong> <span class="small muted">set {{ gl.created_at|dt('%b %d') }}</span>{% if gl.note %}<br><span class="small">{{ gl.note }}</span>{% endif %}</p>
+    {% else %}<p class="muted small">None yet. Students set goals on the “My progress” page of the test portal.</p>{% endfor %}
+  </section>
+  <section class="section">
+    <h2>Groups</h2>
+    {% for g in groups %}<p><a href="{{ url_for('growth.group', course_id=course.id, group_id=g.id) }}">{{ g.name }}</a> <span class="badge">{{ g.kind|capitalize }}</span></p>
+    {% else %}<p class="muted small">Not in any group.</p>{% endfor %}
+  </section>
+</div>
 {% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import course_tabs with context %}
+{% block title %}Trends, {{ course.code }}{% endblock %}
+{% block content %}
+{% call course_tabs(course, 'trends') %}<a class="btn" href="{{ url_for('growth.trends', course_id=course.id, show=show, format='csv') }}">Download CSV</a>{% endcall %}
+<p class="muted" style="max-width:75ch">Each student's score on every test of the course, in order. The change per test is the trend across them: {{ step|num }} points or more up or down counts as rising or falling.</p>
+<nav class="tabs" aria-label="Filter">
+  <a href="{{ url_for('growth.trends', course_id=course.id) }}" class="{{ 'active' if show == 'all' }}">Everyone</a>
+  <a href="{{ url_for('growth.trends', course_id=course.id, show='down') }}" class="{{ 'active' if show == 'down' }}">Falling</a>
+  <a href="{{ url_for('growth.trends', course_id=course.id, show='flat') }}" class="{{ 'active' if show == 'flat' }}">Steady</a>
+  <a href="{{ url_for('growth.trends', course_id=course.id, show='up') }}" class="{{ 'active' if show == 'up' }}">Rising</a>
+</nav>
+{% if not assessments %}<p class="empty">No published assessments yet.</p>{% else %}
+<div class="table-wrap"><table class="table compact">
+  <thead><tr><th>Student</th>{% for a in assessments %}<th class="num" title="{{ a.title }}">{{ a.title|truncate(16, True, '…') }}</th>{% endfor %}<th class="num">Change per test</th><th>Trend</th><th>Goals</th></tr></thead>
+  <tbody>{% for r in rows %}<tr>
+    <td class="nowrap"><a href="{{ url_for('reports.student', course_id=course.id, user_id=r.user.id) }}">{{ r.user.display_name }}</a></td>
+    {% for c in r.cells %}<td class="num">{{ c|pct(0) if c is not none else '–' }}</td>{% endfor %}
+    <td class="num">{% if r.slope is not none %}{{ '+' if r.slope >= 0 }}{{ r.slope|num(1) }}{% else %}–{% endif %}</td>
+    <td>{% if r.trend == 'down' %}<span class="attn">Falling</span>{% elif r.trend == 'up' %}Rising{% elif r.trend == 'flat' %}Steady{% else %}<span class="muted">–</span>{% endif %}</td>
+    <td class="small">{% for gl in goals.get(r.user.id, []) %}{{ gl.standard.code if gl.standard else 'Overall' }} {{ gl.target|num }}%{{ ', ' if not loop.last }}{% endfor %}</td>
+  </tr>{% else %}<tr><td colspan="{{ assessments|length + 4 }}" class="empty">No students here.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}

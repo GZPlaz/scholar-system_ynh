@@ -17,7 +17,7 @@ from werkzeug.datastructures import MultiDict
 from werkzeug.security import check_password_hash
 
 from ..extensions import db
-from ..grading import enforce_deadline, finalize_attempt, start_attempt
+from ..grading import counted_attempts, enforce_deadline, finalize_attempt, start_attempt
 from ..lockdown import (
     SEB_CONFIG_HEADER,
     SEB_DOWNLOAD_URL,
@@ -60,7 +60,7 @@ from ..utils import get_setting, log_event
 bp = Blueprint("portal", __name__)
 
 LIVE = ("waiting", "ready")  # statuses of a session that is in use
-FOCUS_EVENTS = {"focus_lost", "fullscreen_exit"}
+FOCUS_EVENTS = {"focus_lost", "fullscreen_exit", "split_screen"}
 REPORTED_EVENTS = FOCUS_EVENTS | {
     "focus_returned",
     "copy_blocked",
@@ -133,6 +133,9 @@ def load_session(statuses):
         if test_session.attempt is not None and test_session.attempt.status == "in_progress":
             add_event(test_session.attempt, "ip_change", f"{test_session.ip} → {ip}")
             test_session.attempt.ip = ip
+            if test_session.assessment.pause_on_network_change:
+                # a different network mid-test (a phone hotspot, a VPN): a proctor checks before it goes on
+                lock_attempt(test_session.attempt, "Your device changed networks during the test")
         test_session.ip = ip
     g.previously_seen = test_session.last_seen_at
     if (now - test_session.last_seen_at).total_seconds() > 30 or db.session.dirty:
@@ -635,6 +638,24 @@ def take():
     )
 
 
+@bp.route("/media/<int:media_id>")
+@portal_session("ready")
+def media(media_id):
+    """An image, sound or video of a question in the student's own test (nothing else)."""
+    from ..media import media_response
+    from ..models import QuestionMedia
+
+    item = db.session.get(QuestionMedia, media_id)
+    assessment = g.test_session.assessment
+    if item is None or item.question_id not in {i.question_id for i in assessment.items}:
+        abort(404)
+    attempt = _session_attempt(g.test_session)
+    reviewing = assessment.results_visible() and any(a.status == "submitted" for a in assessment.attempts if a.user_id == g.test_session.user_id)
+    if not ((attempt is not None and attempt.status == "in_progress") or reviewing):
+        abort(404)  # only while taking the test, or reviewing it once results are shown
+    return media_response(item)
+
+
 @bp.route("/attempt/page/<int:number>.jpg")
 @portal_session("ready")
 def attempt_page(number):
@@ -821,6 +842,58 @@ def review(attempt_id):
         can_retake=attempt.assessment.retake_window_open() and start_kind(attempt.assessment, [a for a in attempt.assessment.attempts if a.user_id == attempt.user_id])[0] == "retake",
         in_seb=test_session.lockdown_ok and attempt.assessment.lockdown_browser == "seb",
     )
+
+
+@bp.route("/progress", methods=["GET", "POST"])
+@portal_session("ready")
+def progress():
+    """The student's own standards report for this course, and the goals they set themselves.
+
+    Only tests whose results the student may already see count, so this page never shows a
+    score the teacher is holding back.
+    """
+    from ..analytics import LEVEL_LABELS, student_mastery
+    from ..models import Standard, StudentGoal
+
+    test_session = g.test_session
+    student, course = test_session.user, test_session.assessment.course
+    visible = lambda a: a.results_visible()  # noqa: E731
+    standards, stats = student_mastery(student, [course], assessment_filter=visible)
+    tests = []
+    for assessment in sorted(course.assessments, key=lambda a: (a.closes_at or a.opens_at or a.created_at, a.id)):
+        if assessment.status == "draft" or not visible(assessment):
+            continue
+        counted = counted_attempts(assessment).get(student.id)
+        if counted is not None:
+            tests.append({"assessment": assessment, "attempt": counted})
+    graded = [t["attempt"] for t in tests if not t["attempt"].needs_grading]
+    overall = (100.0 * sum(a.score for a in graded) / sum(a.max_score for a in graded)) if graded and sum(a.max_score for a in graded) else None
+    goals = StudentGoal.query.filter_by(user_id=student.id, course_id=course.id).order_by(StudentGoal.created_at).all()
+    if request.method == "POST":
+        if request.form.get("action") == "delete":
+            goal = db.session.get(StudentGoal, int(request.form.get("goal_id") or 0))
+            if goal is not None and goal.user_id == student.id and goal.course_id == course.id:
+                db.session.delete(goal)
+                db.session.commit()
+            return redirect(url_for("portal.progress"))
+        target = request.form.get("target", "").strip()
+        try:
+            target = float(target)
+        except ValueError:
+            target = None
+        standard_id = request.form.get("standard_id", "")
+        standard = None
+        if standard_id:
+            standard = next((st for st in standards if str(st.id) == standard_id), None)
+        if target is None or not 1 <= target <= 100 or (standard_id and standard is None) or len(goals) >= 10:
+            return render_template("portal/progress.html", error="Choose what the goal is about and a score from 1 to 100 (at most 10 goals).",
+                                   standards=standards, stats=stats, tests=tests, overall=overall, goals=goals, labels=LEVEL_LABELS, course=course, student=student), 400
+        db.session.add(StudentGoal(user_id=student.id, course_id=course.id, standard_id=standard.id if standard else None,
+                                   target=target, note=request.form.get("note", "").strip()[:300]))
+        db.session.commit()
+        return redirect(url_for("portal.progress"))
+    return render_template("portal/progress.html", standards=standards, stats=stats, tests=tests, overall=overall, goals=goals,
+                           labels=LEVEL_LABELS, course=course, student=student)
 
 
 @bp.route("/leave", methods=["POST"])

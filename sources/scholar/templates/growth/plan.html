@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_macros.html" import course_tabs, post_button with context %}
+{% block title %}{{ plan.title if plan else 'New growth plan' }}{% endblock %}
+{% block content %}
+{% call course_tabs(course, 'growth') %}<a class="btn" href="{{ url_for('growth.plans', course_id=course.id) }}">All plans</a>{% endcall %}
+{% set editable = not plan or plan.editable %}
+{% if plan %}
+<div class="tally">
+  <div><b>{{ statuses[plan.status] }}</b><span>{% if plan.reviewer %}by {{ plan.reviewer.display_name }}, {{ plan.reviewed_at|dt }}{% else %}status{% endif %}</span></div>
+  <div><b>{{ summary.with_target }}</b><span>students with a target</span></div>
+  <div><b>{% if summary.judged %}{{ summary.met }} / {{ summary.judged }}{% else %}–{% endif %}</b><span>met their target{% if summary.share is not none %} ({{ summary.share|pct(0) }}){% endif %}</span></div>
+  <div><b>{{ summary.rating or '–' }}</b><span>teacher rating</span></div>
+</div>
+{% if plan.review_comment %}<div class="flash flash-info"><strong>Administrator's comment:</strong> {{ plan.review_comment }}</div>{% endif %}
+{% endif %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <fieldset {{ 'disabled' if not editable }} style="border:0; padding:0; margin:0">
+  <div class="section">
+    <div class="form-row">
+      <div class="field"><label for="title">Title</label><input type="text" id="title" name="title" maxlength="200" value="{{ plan.title if plan else 'Growth plan, ' ~ course.code }}" required></div>
+      <div class="field"><label for="pre">Pre-test</label><select id="pre" name="pre_assessment_id"><option value="">Choose…</option>{% for a in assessments %}<option value="{{ a.id }}" {{ 'selected' if plan and plan.pre_assessment_id == a.id }}>{{ a.title }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="post">Post-test</label><select id="post" name="post_assessment_id"><option value="">Choose…</option>{% for a in assessments %}<option value="{{ a.id }}" {{ 'selected' if plan and plan.post_assessment_id == a.id }}>{{ a.title }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="field"><span class="label">How targets are set</span>
+      {% for k, v in methods.items() %}<label class="check"><input type="radio" name="method" value="{{ k }}" {{ 'checked' if (plan.method if plan else 'gap') == k }}> {{ v }}</label>{% endfor %}</div>
+    <div class="form-row">
+      <div class="field"><label for="mv">Growth amount</label><input type="number" id="mv" name="method_value" min="0" max="100" step="0.5" value="{{ plan.method_value|num if plan else 50 }}"><div class="help">Points to add (first rule), or the percent of the gap to close (second rule: 50 takes a student at 40% to 70%).</div></div>
+      <div class="field" style="grid-column: span 2"><label for="bands">Score bands (for the band rule)</label><textarea id="bands" name="bands" rows="3" placeholder="0 40 60&#10;41 70 80&#10;71 100 90">{% if plan %}{% for b in plan.get_bands() %}{{ b[0]|num }} {{ b[1]|num }} {{ b[2]|num }}{{ '\n' if not loop.last }}{% endfor %}{% endif %}</textarea><div class="help">One band per line: lowest pre-test %, highest pre-test %, target %. Students in the same band share a target.</div></div>
+    </div>
+    <div class="field"><label for="rationale">Rationale</label><textarea id="rationale" name="rationale" rows="3" placeholder="Why these targets: what the pre-test showed, the students, the time available…">{{ plan.rationale if plan else '' }}</textarea></div>
+  </div>
+  {% if plan %}
+  <div class="section">
+    <div class="section-head"><h2>Students</h2>{% if editable %}<label class="check small"><input type="checkbox" name="recalculate" value="1"> Recalculate every target from the rule (replaces ones typed by hand)</label>{% endif %}</div>
+    <div class="table-wrap"><table class="table compact">
+      <thead><tr><th>Student</th><th class="num">Pre-test</th><th class="num">Target</th><th class="num">Post-test</th><th class="num">Growth</th><th>Result</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.user.display_name }}</td>
+        <td class="num">{{ r.pre|pct(0) }}</td>
+        <td class="num"><input type="number" name="target_{{ r.user.id }}" min="0" max="100" step="0.5" value="{{ r.target|num(1) if r.target is not none else '' }}" style="width:6rem" aria-label="Target for {{ r.user.display_name }}" placeholder="{{ computed[r.user.id]|num(1) if computed[r.user.id] is not none else '' }}">{% if r.manual %}<div class="small muted">set by hand</div>{% endif %}</td>
+        <td class="num">{{ r.post|pct(0) }}</td>
+        <td class="num">{% if r.growth is not none %}{{ '+' if r.growth >= 0 }}{{ r.growth|num(1) }}{% else %}–{% endif %}</td>
+        <td>{% if r.met is none %}<span class="muted">–</span>{% elif r.met %}<span class="badge badge-green">Met</span>{% else %}<span class="badge">Not met</span>{% endif %}</td>
+      </tr>
+      {% else %}<tr><td colspan="6" class="empty">No students in this course.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+    <p class="small muted">Students without a pre-test score get no target from a rule: type one for them, or leave it empty to leave them out. Scores still being graded are not used.</p>
+  </div>
+  {% endif %}
+  {% if editable %}
+  <div class="actions">
+    <button class="btn" type="submit" name="action" value="save">{{ 'Save and work out targets' if not plan else 'Save' }}</button>
+    {% if plan %}<button class="btn btn-primary" type="submit" name="action" value="submit" data-confirm="Submit this plan for approval? You can't change it unless an administrator returns it.">Submit for approval</button>{% endif %}
+  </div>
+  {% endif %}
+  </fieldset>
+</form>
+{% if plan %}
+<form method="post" class="section mt">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="action" value="reflect">
+  <h2>Reflection</h2>
+  <div class="field"><label for="reflection" class="sr-only">Reflection</label><textarea id="reflection" name="reflection" rows="4" placeholder="After the post-test: what worked, what you would change…">{{ plan.reflection }}</textarea></div>
+  <button class="btn" type="submit">Save reflection</button>
+</form>
+<div class="mt">{{ post_button(url_for('growth.delete_plan', course_id=course.id, plan_id=plan.id), 'Delete plan', cls='btn btn-sm btn-danger', confirm='Delete this growth plan?') }}</div>
+<p class="small muted mt">Teacher rating: {% for low, label in ratings %}{{ label }} from {{ low|num }}%{{ '; ' if not loop.last }}{% endfor %} of students meeting their target.</p>
+{% endif %}
+{% endblock %}

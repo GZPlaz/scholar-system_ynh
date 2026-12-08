@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Student growth plans{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Student growth</h1><p class="facts"><span>Approve teachers' growth plans and see how their students did.</span></p></div>
+  <div class="actions"><a class="btn" href="{{ url_for('growth.review', format='csv') }}">Teacher report (CSV)</a></div></div>
+{% include "admin/_nav.html" %}
+<section class="section">
+  <h2>Plans</h2>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Plan</th><th>Teacher</th><th>Status</th><th class="num">Met</th><th>Decision</th></tr></thead>
+    <tbody>
+    {% for p in plans %}{% set s = summaries[p.id] %}
+    <tr>
+      <td><a href="{{ url_for('growth.plan', course_id=p.course_id, plan_id=p.id) }}"><strong>{{ p.title }}</strong></a><div class="small muted">{{ p.course.code }} · {{ p.pre_assessment.title if p.pre_assessment else '–' }} → {{ p.post_assessment.title if p.post_assessment else '–' }}</div>
+        {% if p.rationale %}<div class="small">{{ p.rationale|truncate(200) }}</div>{% endif %}</td>
+      <td class="small">{{ p.owner.display_name if p.owner else '–' }}</td>
+      <td><span class="badge {{ 'badge-green' if p.status == 'approved' }}">{{ statuses[p.status] }}</span></td>
+      <td class="num">{% if s.judged %}{{ s.met }} / {{ s.judged }}{% else %}–{% endif %}</td>
+      <td>{% if p.status in ('submitted', 'approved', 'returned') %}
+        <form method="post" class="actions" style="flex-wrap:wrap">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="plan_id" value="{{ p.id }}">
+          <input type="text" name="comment" placeholder="Comment (optional)" value="{{ p.review_comment }}" style="max-width:16rem">
+          <button class="btn btn-sm btn-primary" type="submit" name="decision" value="approved">Approve</button>
+          <button class="btn btn-sm" type="submit" name="decision" value="returned">Return</button>
+        </form>{% else %}<span class="small muted">Not submitted yet</span>{% endif %}</td>
+    </tr>
+    {% else %}<tr><td colspan="5" class="empty">No growth plans yet.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+<section class="section">
+  <h2>Teacher proficiency</h2>
+  <p class="small muted">From approved plans: the share of each teacher's students with post-test results who met their target. {% for low, label in ratings %}{{ label }} from {{ low|num }}%{{ '; ' if not loop.last }}{% endfor %}.</p>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Teacher</th><th class="num">Approved plans</th><th class="num">Students with results</th><th class="num">Met target</th><th>Rating</th></tr></thead>
+    <tbody>{% for t in teachers %}<tr><td>{{ t.teacher.display_name }}</td><td class="num">{{ t.plans }}</td><td class="num">{{ t.judged }}</td><td class="num">{{ t.met }}{% if t.share is not none %} ({{ t.share|pct(0) }}){% endif %}</td><td>{{ t.rating or '–' }}</td></tr>
+    {% else %}<tr><td colspan="5" class="empty">No approved plans yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

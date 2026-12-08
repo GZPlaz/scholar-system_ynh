@@ -258,16 +258,76 @@
     }
   }
 
-  /* ---- copy, paste, context menu, printing ---- */
+  /* ---- tablets: another app beside the test (Split View, Stage Manager, a second window) ----
+     The test window then no longer fills the screen. On a computer windows rarely fill the screen,
+     so this only applies to touch tablets. iOS reports the screen in portrait whatever the
+     orientation, so compare with the side that matches the window's current shape. */
+  var splitGate = document.getElementById("split-gate");
+  var isTablet = isIOS || (navigator.maxTouchPoints > 1 && /Android/i.test(navigator.userAgent) && !/Mobile/i.test(navigator.userAgent));
+  if (form.hasAttribute("data-block-split") && isTablet && !preview && splitGate && window.screen) {
+    var splitTimer = null, isSplit = false;
+    var narrow = function () {
+      var landscape = window.innerWidth > window.innerHeight;
+      var full = landscape ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      return full > 0 && window.innerWidth < full * 0.85;
+    };
+    var checkSplit = function () {
+      window.clearTimeout(splitTimer);
+      splitTimer = window.setTimeout(function () {  // rotating the iPad resizes for a moment
+        var now = narrow();
+        if (now === isSplit) return;
+        isSplit = now;
+        splitGate.hidden = !now;
+        form.classList.toggle("is-hidden", now || locked);
+        if (now) { settleUntil = 0; away("split_screen"); } else { back(); }
+      }, 700);
+    };
+    window.addEventListener("resize", checkSplit);
+    window.addEventListener("orientationchange", checkSplit);
+    checkSplit();
+  }
+
+  /* ---- copy, paste, context menu, printing, dragging text in or out ---- */
   if (blockCopy && !preview) {
     ["copy", "cut"].forEach(function (type) {
       document.addEventListener(type, function (e) { e.preventDefault(); report("copy_blocked"); });
     });
     document.addEventListener("paste", function (e) { e.preventDefault(); report("paste_blocked"); });
     document.addEventListener("drop", function (e) { e.preventDefault(); report("paste_blocked"); });
+    document.addEventListener("dragover", function (e) { e.preventDefault(); });
+    // dragging question text into another app (iPad drag and drop, a second window)
+    document.addEventListener("dragstart", function (e) { e.preventDefault(); });
     document.addEventListener("contextmenu", function (e) { e.preventDefault(); report("contextmenu_blocked"); });
+    // text arriving by other routes: the iPad keyboard's paste key, Universal Clipboard, dropping into a field
+    document.addEventListener("beforeinput", function (e) {
+      var kind = e.inputType || "";
+      if (kind === "insertFromPaste" || kind === "insertFromPasteAsQuotation" || kind === "insertFromDrop" || kind === "insertFromYank") {
+        e.preventDefault();
+        report("paste_blocked");
+      }
+    }, true);
+    // keyboard shortcuts for copy, paste, print, save, find and view source (a keyboard on an iPad too)
+    document.addEventListener("keydown", function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      var key = (e.key || "").toLowerCase();
+      if (["c", "x", "v", "p", "s", "f", "u", "g"].indexOf(key) !== -1) {
+        e.preventDefault();
+        if (key === "p") report("print_blocked");
+      }
+    }, true);
     window.addEventListener("beforeprint", function () { report("print_blocked"); });
     document.body.classList.add("no-print-test");
+    // no selecting question text: that is what opens Look Up, Translate, Search Web and Share on an iPad
+    document.body.classList.add("no-select-test");
+  }
+
+  /* ---- spell check and autocorrect off: also refuse the browser's suggested replacements ---- */
+  if (!preview) {
+    document.querySelectorAll("[data-no-aids]").forEach(function (field) {
+      field.addEventListener("beforeinput", function (e) {
+        if (e.inputType === "insertReplacementText") e.preventDefault();
+      });
+    });
   }
 
   updateNavigator();

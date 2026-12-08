@@ -609,3 +609,44 @@ body.scanner-open { overflow: hidden; }
 /* letter grade beside a percentage */
 .letter-grade { display: inline-block; min-width: 1.4em; margin-left: 4px; padding: 0 5px; border: 1px solid var(--graphite); border-radius: 3px; font-weight: 600; font-size: 0.85em; text-align: center; }
 .compact-select { width: auto; padding: 2px 6px; font-size: 0.85rem; }
+
+/* rubrics */
+.rubric-row { border: 1px solid var(--rule, #cfd6c6); padding: 12px 14px; margin: 0 0 12px; }
+.rubric-row legend { font-weight: 600; padding: 0 4px; }
+.rubric-desc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.rubric-box { border-left: 3px solid var(--dropout, #3b6620); padding: 6px 0 6px 12px; margin: 12px 0; }
+.rubric-box > .label { font-weight: 600; margin-bottom: 6px; }
+.rubric-crit { margin: 0 0 10px; }
+.rubric-crit-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.rubric-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; margin-bottom: 6px; }
+.rubric-level { display: flex; gap: 6px; align-items: flex-start; border: 1px solid #d6dccf; padding: 6px 8px; cursor: pointer; }
+.rubric-level:has(input:checked) { border-color: var(--graphite); background: #eef3e8; }
+/* matching / ordering */
+.tei { display: grid; gap: 8px; margin-top: 8px; }
+.tei-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tei-row select { width: auto; min-width: 8rem; max-width: 100%; }
+.tei-row .text { flex: 1 1 14rem; }
+.tei-place { min-width: 4.5rem !important; }
+/* question media */
+.qmedia { display: grid; gap: 10px; margin: 10px 0; }
+.qmedia img, .qmedia video { max-width: 100%; height: auto; border: 1px solid #dfe3da; }
+.qmedia audio { width: 100%; max-width: 32rem; }
+/* printed rubric sheets */
+.print-page { background: #fff; padding: 24px; }
+.rubric-sheet { page-break-after: always; break-after: page; margin-bottom: 32px; }
+.rubric-sheet h1 { font-size: 1.3rem; margin: 0 0 4px; }
+.rubric-grid { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.rubric-grid th, .rubric-grid td { border: 1px solid #555; padding: 6px; vertical-align: top; text-align: left; }
+.rubric-grid .box { display: inline-block; width: 12px; height: 12px; border: 1.5px solid #222; vertical-align: -2px; }
+.rubric-grid .score-cell { width: 5rem; }
+.comment-lines { height: 5rem; border-bottom: 1px solid #999; background: repeating-linear-gradient(#fff 0 23px, #bbb 23px 24px); }
+@media print { .print-page { padding: 0; } }
+.media-list { display: grid; gap: 8px; margin-bottom: 10px; }
+.media-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.goal-list { padding-left: 1.1rem; }
+.goal-list li { margin-bottom: 8px; }
+
+/* iPad: no long-press menu (Look Up, Translate, Search Web, Share), no dragging pictures or text out */
+body.no-select-test { -webkit-touch-callout: none; }
+body.no-select-test img, body.no-select-test video { -webkit-user-drag: none; pointer-events: auto; }
+body.no-select-test .answer-input { -webkit-touch-callout: default; }

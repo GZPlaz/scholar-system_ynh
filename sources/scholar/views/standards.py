@@ -2,7 +2,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 
 from ..extensions import db
 from ..models import Standard
-from ..utils import log_event, parse_bool, read_csv_upload, staff_required
+from ..utils import log_event, parse_bool, parse_float, read_csv_upload, staff_required, thresholds
 
 bp = Blueprint("standards", __name__, url_prefix="/standards")
 
@@ -34,8 +34,14 @@ def edit(standard_id=None):
         code = request.form.get("code", "").strip()
         title = request.form.get("title", "").strip()
         clash = Standard.query.filter(db.func.lower(Standard.code) == code.lower()).first()
+        mastery_cut = parse_float(request.form.get("mastery_cut")) if request.form.get("mastery_cut", "").strip() else None
+        approaching_cut = parse_float(request.form.get("approaching_cut")) if request.form.get("approaching_cut", "").strip() else None
+        default_mastery, default_approaching = thresholds()
+        effective = (mastery_cut if mastery_cut is not None else default_mastery, approaching_cut if approaching_cut is not None else default_approaching)
         if not code or not title:
             flash("Code and title are required.", "error")
+        elif (request.form.get("mastery_cut", "").strip() and mastery_cut is None) or (request.form.get("approaching_cut", "").strip() and approaching_cut is None) or not (0 <= effective[1] < effective[0] <= 100):
+            flash("Cut scores must be percentages with “approaching” below “mastered” (0 to 100).", "error")
         elif clash and clash is not standard:
             flash(f"A standard with code '{code}' already exists.", "error")
         else:
@@ -47,6 +53,8 @@ def edit(standard_id=None):
             standard.description = request.form.get("description", "").strip()
             standard.subject = request.form.get("subject", "").strip()[:120]
             standard.active = parse_bool(request.form.get("active", ""))
+            standard.mastery_cut = mastery_cut
+            standard.approaching_cut = approaching_cut
             log_event("standard.saved", standard.code)
             db.session.commit()
             flash("Standard saved.", "success")
@@ -93,6 +101,10 @@ def import_csv():
             standard.title = title
             standard.description = row.get("description", standard.description or "")
             standard.subject = (row.get("subject") or standard.subject or "")[:120]
+            for column in ("mastery_cut", "approaching_cut"):
+                value = parse_float(row.get(column)) if (row.get(column) or "").strip() else None
+                if value is not None and 0 <= value <= 100:
+                    setattr(standard, column, value)
             db.session.flush()
         log_event("standard.import", f"created={created} updated={updated}")
         db.session.commit()

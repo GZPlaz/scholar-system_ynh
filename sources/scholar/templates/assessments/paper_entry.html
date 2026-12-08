@@ -16,11 +16,11 @@
     <tr>
       <td class="num"><strong>{{ loop.index }}</strong></td>
       <td class="small">{{ q.stem_preview }}</td>
-      <td class="small muted nowrap">{% if q.qtype == 'tf' %}T or F{% elif q.has_choices %}A to {{ (q.choices|length - 1)|letter }}{% if q.qtype == 'ms' %}, several{% endif %}{% elif q.qtype == 'essay' %}points, 0 to {{ item.effective_points|num }}{% else %}{{ q.type_label|lower }}{% endif %}</td>
+      <td class="small muted nowrap">{% if q.qtype == 'tf' %}T or F{% elif q.has_choices %}A to {{ (q.choices|length - 1)|letter }}{% if q.qtype == 'ms' %}, several{% endif %}{% elif q.qtype in ('essay', 'match', 'order') %}points, 0 to {{ item.effective_points|num }}{% else %}{{ q.type_label|lower }}{% endif %}</td>
       <td>
         {% if q.qtype in ('short', 'numeric') %}
         <input type="text" name="q_{{ item.id }}" value="{{ values.get(item.id, '') }}" style="max-width:16rem" aria-label="Answer to question {{ loop.index }}">
-        {% elif q.qtype == 'essay' %}
+        {% elif q.qtype in ('essay', 'match', 'order') %}
         <input type="number" class="points" step="any" min="0" max="{{ item.effective_points }}" name="q_{{ item.id }}" value="{{ values.get(item.id, '') }}" placeholder="later" aria-label="Points for question {{ loop.index }}">
         {% else %}
         <input type="text" class="entry" name="q_{{ item.id }}" value="{{ values.get(item.id, '') }}" maxlength="{{ 12 if q.qtype == 'ms' else 5 }}" autocomplete="off" aria-label="Answer to question {{ loop.index }}" {{ 'autofocus' if loop.first }}>

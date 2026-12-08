@@ -14,10 +14,12 @@ from ..grading import (
     grade_response,
     recompute_attempt,
     regrade_assessment,
+    rubric_points,
     save_answer,
     start_attempt,
 )
 from ..models import (
+    HAND_SCORED_ON_PAPER,
     IDENTITY_CHECKS,
     QTYPES,
     SHOW_RESULTS,
@@ -177,6 +179,9 @@ def _apply_settings(assessment, form):
     assessment.require_fullscreen = parse_bool(form.get("require_fullscreen", ""))
     assessment.block_copy_paste = parse_bool(form.get("block_copy_paste", ""))
     assessment.watermark = parse_bool(form.get("watermark", ""))
+    assessment.no_writing_aids = parse_bool(form.get("no_writing_aids", ""))
+    assessment.block_split_screen = parse_bool(form.get("block_split_screen", ""))
+    assessment.pause_on_network_change = parse_bool(form.get("pause_on_network_change", ""))
     assessment.max_focus_losses = max_focus_losses
     assessment.late_start_minutes = late_start
     assessment.allowed_networks = networks_text
@@ -185,8 +190,16 @@ def _apply_settings(assessment, form):
     assessment.seb_only_listed_keys = parse_bool(form.get("seb_only_listed_keys", "")) and bool(seb_keys_text.strip())
     if quit_password:
         assessment.seb_quit_password_hash = hash_quit_password(quit_password)
+        assessment.seb_quit_password_generated = ""
     elif parse_bool(form.get("clear_seb_quit_password", "")):
         assessment.seb_quit_password_hash = ""
+        assessment.seb_quit_password_generated = ""
+    if lockdown_browser == "seb" and not assessment.seb_quit_password_hash:
+        # Without a quit password SEB for iPad doesn't lock the device into assessment mode:
+        # always have one, and show it to proctors.
+        generated = "".join(secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(10))
+        assessment.seb_quit_password_hash = hash_quit_password(generated)
+        assessment.seb_quit_password_generated = generated
     assessment.access_password_mode = password_mode
     assessment.access_password = static_password if password_mode == "static" else assessment.access_password or ""
     assessment.password_rotation_minutes = rotation
@@ -240,6 +253,7 @@ def new():
         "lock_to_device": "1",
         "block_copy_paste": "1",
         "watermark": "1",
+        "block_split_screen": "1",
         "password_rotation_minutes": "5",
         "focus_grace_seconds": "0",
         "retake_max_attempts": "1",
@@ -445,9 +459,13 @@ def duplicate(assessment_id):
         max_focus_losses=source.max_focus_losses,
         allowed_networks=source.allowed_networks,
         watermark=source.watermark,
+        no_writing_aids=source.no_writing_aids,
+        block_split_screen=source.block_split_screen,
+        pause_on_network_change=source.pause_on_network_change,
         access_code=generate_code(),
         lockdown_browser=source.lockdown_browser,
         seb_quit_password_hash=source.seb_quit_password_hash,
+        seb_quit_password_generated=source.seb_quit_password_generated,
         seb_extra_keys=source.seb_extra_keys,
         seb_only_listed_keys=source.seb_only_listed_keys,
         access_password_mode=source.access_password_mode,
@@ -697,6 +715,58 @@ def _apply_manual_grade(response, points_raw, feedback, max_points):
     return changed
 
 
+def _apply_rubric(response, item, form, key):
+    """Read the rubric levels and per-criterion feedback posted for one response (fields
+    rubric_<key>_<criterion> and rubricfb_<key>_<criterion>). Returns True when something changed.
+    Once every criterion has a level, the response's points come from the rubric."""
+    rubric = item.question.rubric
+    if rubric is None or not rubric.criteria or item.credit_mode:
+        return False
+    scores = response.get_rubric_scores()
+    before = dict(scores)
+    touched = False
+    for criterion in rubric.criteria:
+        level_raw = form.get(f"rubric_{key}_{criterion.id}")
+        feedback = (form.get(f"rubricfb_{key}_{criterion.id}") or "").strip()[:2000]
+        entry = dict(scores.get(str(criterion.id)) or {})
+        levels = criterion.get_levels()
+        level = parse_int(level_raw)
+        if level is not None and 0 <= level < len(levels):
+            entry["level"] = level
+            entry["points"] = float(levels[level].get("points") or 0)
+            touched = True
+        if feedback or "feedback" in entry:
+            entry["feedback"] = feedback
+        if entry:
+            scores[str(criterion.id)] = entry
+    if scores == before:
+        return False
+    response.set_rubric_scores(scores)
+    points = rubric_points(item.question, scores)
+    if points is not None and touched:
+        response.points_awarded = round(points * item.effective_points / item.question.points, 4) if item.question.points else 0.0
+        response.is_correct = response.points_awarded >= item.effective_points - 1e-9
+        response.needs_grading = False
+        response.manually_graded = True
+        response.graded_by_id = current_user.id
+        response.graded_at = utcnow()
+    return True
+
+
+def _grade_with_rubric(response, item, form, key, points_field, feedback_field):
+    """Rubric levels first; then the points box, which only overrides the rubric when the grader
+    typed a new number in it (an unchanged box still holds the old score)."""
+    before = response.points_awarded
+    rubric_changed = _apply_rubric(response, item, form, key)
+    raw = form.get(points_field)
+    if rubric_changed:
+        typed = parse_float(raw) if (raw or "").strip() else None
+        if typed is None or (before is not None and abs(typed - before) < 1e-9):
+            raw = ""
+    changed = _apply_manual_grade(response, raw, form.get(feedback_field), item.effective_points)
+    return rubric_changed or changed
+
+
 @bp.route("/<int:assessment_id>/grading/item/<int:item_id>", methods=["GET", "POST"])
 @staff_required
 def grade_item(assessment_id, item_id):
@@ -713,9 +783,7 @@ def grade_item(assessment_id, item_id):
         for response in item.responses:
             if f"points_{response.id}" not in request.form:
                 continue
-            if _apply_manual_grade(
-                response, request.form.get(f"points_{response.id}"), request.form.get(f"feedback_{response.id}"), item.effective_points
-            ):
+            if _grade_with_rubric(response, item, request.form, response.id, f"points_{response.id}", f"feedback_{response.id}"):
                 touched.add(response.attempt)
         for attempt in touched:
             recompute_attempt(attempt)
@@ -749,7 +817,7 @@ def attempt_detail(assessment_id, attempt_id):
                 response = save_answer(attempt, item, None)
                 response.points_awarded = 0.0
                 response.is_correct = False
-            _apply_manual_grade(response, points_raw, feedback, item.effective_points)
+            _grade_with_rubric(response, item, request.form, item.id, f"points_{item.id}", f"feedback_{item.id}")
         recompute_attempt(attempt)
         log_event("grading.attempt", f"attempt #{attempt.id} ({attempt.user.username})")
         db.session.commit()
@@ -873,7 +941,7 @@ def record_paper_attempt(assessment, user, values, partial=False):
         number = numbers[item.id]
         raw = (values.get(item.id) or "").strip()
         try:
-            if item.question.qtype == "essay":
+            if item.question.qtype in HAND_SCORED_ON_PAPER:
                 points = parse_float(raw) if raw else None
                 if raw and points is None:
                     raise ValueError(f"essay points '{raw}' must be a number")
@@ -888,7 +956,7 @@ def record_paper_attempt(assessment, user, values, partial=False):
         attempt = start_attempt(assessment, user, source="paper", entered_by=current_user)
     for item in items:
         value = parsed[item.id]
-        if item.question.qtype == "essay":
+        if item.question.qtype in HAND_SCORED_ON_PAPER:
             response = next((r for r in attempt.responses if r.item_id == item.id), None)
             if value is None:
                 if response is None:
@@ -957,7 +1025,7 @@ def paper_entry(assessment_id, user_id):
             r = rmap.get(item.id)
             if r is None:
                 continue
-            if item.question.qtype == "essay":
+            if item.question.qtype in HAND_SCORED_ON_PAPER:
                 values[item.id] = fmt_num(r.points_awarded) if r.points_awarded is not None and not r.needs_grading else ""
             else:
                 values[item.id] = answer_to_letters(item, r.get_answer())

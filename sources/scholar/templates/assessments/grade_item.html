@@ -20,6 +20,24 @@
         {% if ans == '[paper]' %}<p class="muted">Answered on paper: score it from the student's booklet.</p>
         {% elif item.question.has_choices %}<div class="answer-box">{% set ids = ans if ans is iterable and ans is not string else [ans] %}{% for c in item.question.choices %}{% if c.id in ids %}{{ loop.index0|letter }}. {{ c.text }}<br>{% endif %}{% endfor %}</div>
         {% else %}<div class="answer-box">{{ ans if ans else 'No answer given.' }}</div>{% endif %}
+        {% set rub = item.question.rubric %}
+        {% if rub and rub.criteria %}{% set sc = r.get_rubric_scores() %}
+        <div class="rubric-box">
+          {% for crit in rub.criteria %}{% set mine = sc.get(crit.id|string) or {} %}
+          <div class="rubric-crit">
+            <div class="rubric-crit-head"><strong>{{ crit.title }}</strong>{% if crit.standard %} <span class="tag">{{ crit.standard.code }}</span>{% endif %}</div>
+            <div class="rubric-levels" role="radiogroup" aria-label="{{ crit.title }}">
+              {% for lv in crit.get_levels() %}
+              <label class="rubric-level"><input type="radio" name="rubric_{{ r.id }}_{{ crit.id }}" value="{{ loop.index0 }}" {{ 'checked' if mine.get('level') == loop.index0 }}>
+                <span><strong>{{ lv.label }}</strong> · {{ lv.points|num }}{% if lv.descriptor %}<br><span class="small muted">{{ lv.descriptor }}</span>{% endif %}</span></label>
+              {% endfor %}
+            </div>
+            <input type="text" name="rubricfb_{{ r.id }}_{{ crit.id }}" value="{{ mine.get('feedback', '') }}" placeholder="Feedback on {{ crit.title|lower }} (optional)" aria-label="Feedback on {{ crit.title }}">
+          </div>
+          {% endfor %}
+          <p class="small muted mb0">Points are worked out from the levels chosen; type a number below only to override them.</p>
+        </div>
+        {% endif %}
         <div class="form-row mt">
           <div class="field"><label for="p{{ r.id }}">Points, out of {{ item.effective_points|num }}</label><input class="points" id="p{{ r.id }}" type="number" step="any" min="0" max="{{ item.effective_points }}" name="points_{{ r.id }}" value="{{ r.points_awarded|num if r.points_awarded is not none and not r.needs_grading else '' }}"></div>
           <div class="field" style="grid-column: span 3"><label for="f{{ r.id }}">Note to the student</label><textarea id="f{{ r.id }}" name="feedback_{{ r.id }}" rows="2" style="min-height:2.6rem">{{ r.feedback }}</textarea></div>

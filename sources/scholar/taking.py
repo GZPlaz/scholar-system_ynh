@@ -1,5 +1,5 @@
 """Presenting and recording an online attempt (shared by the test portal and the staff preview)."""
-from .grading import effective_deadline, save_answer
+from .grading import correct_positions, effective_deadline, save_answer
 from .models import utcnow
 
 MAX_TEXT_ANSWER = 20000
@@ -21,6 +21,11 @@ def ordered_entries(attempt):
             ordered = [by_id[c] for c in choice_order[item_id] if c in by_id]
             choices = ordered + [c for c in choices if c not in ordered]
         response = rmap.get(item_id)
+        if item.question.qtype == "match":
+            # right-hand options in a fixed order that says nothing about the pairs: alphabetical
+            right_options = sorted(item.question.choices, key=lambda c: (c.match_text.casefold(), c.id))
+        else:
+            right_options = []
         entries.append(
             {
                 "number": number,
@@ -29,6 +34,7 @@ def ordered_entries(attempt):
                 "choices": choices,
                 "response": response,
                 "answer": response.get_answer() if response else None,
+                "right_options": right_options,
             }
         )
     return entries
@@ -41,7 +47,7 @@ def review_entries(attempt, staff=False):
     for entry in entries:
         question = entry["question"]
         answer = entry["answer"]
-        selected = set(answer if isinstance(answer, list) else ([answer] if answer is not None else []))
+        selected = set(answer) if isinstance(answer, list) else (set() if answer is None or isinstance(answer, dict) else {answer})
         entry["selected"] = selected
         entry["show_key"] = show_key
         if question.qtype == "short":
@@ -51,6 +57,20 @@ def review_entries(attempt, staff=False):
             entry["key_text"] = f"{question.numeric_answer:g}" + (f" (± {tol:g})" if tol else "")
         else:
             entry["key_text"] = ""
+        if question.qtype in ("match", "order"):
+            given = answer if isinstance(answer, dict) else {}
+            texts = {c.id: c.match_text for c in question.choices}
+            places = correct_positions(question)
+            rows = []
+            for choice in entry["choices"]:
+                pick = given.get(str(choice.id))
+                if question.qtype == "match":
+                    rows.append({"left": choice.text, "given": texts.get(pick, "") if pick else "", "right": pick == choice.id, "key": choice.match_text})
+                else:
+                    rows.append({"left": choice.text, "given": pick or "", "right": pick == places[choice.id], "key": places[choice.id]})
+            entry["tei_rows"] = rows
+        response = entry["response"]
+        entry["rubric_scores"] = response.get_rubric_scores() if response is not None else {}
     return entries
 
 
@@ -58,6 +78,23 @@ def clean_answer(item, values):
     """Validate a raw list of submitted values for one item into the stored answer format."""
     question = item.question
     values = [v for v in values if v is not None]
+    if question.qtype in ("match", "order"):
+        # Each value is "<choice id>:<pick>": the right-hand choice id (matching) or a place (ordering).
+        valid = {c.id for c in question.choices}
+        picked = {}
+        for v in values:
+            left, _, pick = str(v).partition(":")
+            try:
+                left, pick = int(left), int(pick)
+            except ValueError:
+                continue
+            if left not in valid:
+                continue
+            if question.qtype == "match" and pick in valid:
+                picked[str(left)] = pick
+            elif question.qtype == "order" and 1 <= pick <= len(valid):
+                picked[str(left)] = pick
+        return picked or None
     if question.qtype in ("mc", "tf"):
         valid = {c.id for c in question.choices}
         for v in values:

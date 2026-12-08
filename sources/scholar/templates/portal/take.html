@@ -1,5 +1,5 @@
 {% extends "portal/base.html" %}
-{% from "_macros.html" import bubble with context %}
+{% from "_macros.html" import bubble, question_media with context %}
 {% block title %}{{ assessment.title }}{% endblock %}
 {% block main_class %}take{% endblock %}
 {% block leave %}{% endblock %}
@@ -12,6 +12,12 @@
 {% if assessment.watermark and student %}
 <div class="watermark{{ ' over' if pdf }}" aria-hidden="true">{% for _ in range(60) %}<span>{{ student.display_name }} {{ student.student_number }}</span>{% endfor %}</div>
 {% endif %}
+<div class="lock-screen" id="split-gate" hidden>
+  <div>
+    <h1>Close the other app</h1>
+    <p>The test is hidden while another app or window is open beside it. Close it (or make this window full size) to see the questions again. This is recorded for your teacher.</p>
+  </div>
+</div>
 <div class="lock-screen" id="fullscreen-gate" hidden>
   <div>
     <h1>Full screen is required</h1>
@@ -40,6 +46,7 @@
       data-event-url="{{ url_for('portal.event') if attempt else '' }}"
       {% if assessment.require_fullscreen %}data-fullscreen{% endif %}
       {% if assessment.block_copy_paste %}data-block-copy{% endif %}
+      {% if assessment.block_split_screen %}data-block-split{% endif %}
       {% if preview %}data-preview{% endif %}>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <div class="take-bar">
@@ -76,7 +83,7 @@
         <div class="meta"><span class="sr-only">Question {{ number }},</span><span>{{ item.effective_points|num }} point{{ 's' if item.effective_points != 1 }}</span>{% if q.qtype == 'ms' %}<span>Select every correct answer</span>{% endif %}</div>
         {% if not seq %}<button type="button" class="btn btn-sm flag-btn" data-item="{{ item.id }}">Flag for review</button>{% endif %}
       </div>
-      {% if not pdf %}<div class="stem">{{ q.stem|richtext }}</div>{% endif %}
+      {% if not pdf %}<div class="stem">{{ q.stem|richtext }}</div>{{ question_media(q, portal=not preview) }}{% endif %}
       {% if q.qtype in ('mc', 'tf') %}
         <div class="choices" role="radiogroup" aria-label="Question {{ number }} answers">
         {% for c in e.choices %}
@@ -89,12 +96,32 @@
         <label class="choice"><input class="sr-only" type="checkbox" name="q_{{ item.id }}" value="{{ c.id }}" {{ 'checked' if ans and c.id in ans }}>{{ bubble(loop.index0) }}<span class="text">{{ c.text }}</span></label>
         {% endfor %}
         </div>
+      {% elif q.qtype == 'match' %}
+        <div class="tei" role="group" aria-label="Question {{ number }}: match each item">
+        {% for c in e.choices %}
+        <div class="tei-row"><span class="text">{{ c.text }}</span>
+          <select name="q_{{ item.id }}" aria-label="Match for {{ c.text }}">
+            <option value="">Choose…</option>
+            {% for r in e.right_options %}<option value="{{ c.id }}:{{ r.id }}" {{ 'selected' if ans and ans.get(c.id|string) == r.id }}>{{ r.match_text }}</option>{% endfor %}
+          </select></div>
+        {% endfor %}
+        </div>
+      {% elif q.qtype == 'order' %}
+        <div class="tei" role="group" aria-label="Question {{ number }}: put the items in order">
+        <p class="small muted">Give each item its place: 1 for the first.</p>
+        {% for c in e.choices %}
+        <div class="tei-row"><select name="q_{{ item.id }}" aria-label="Place of {{ c.text }}" class="tei-place">
+            <option value="">–</option>
+            {% for n in range(1, e.choices|length + 1) %}<option value="{{ c.id }}:{{ n }}" {{ 'selected' if ans and ans.get(c.id|string) == n }}>{{ n }}</option>{% endfor %}
+          </select><span class="text">{{ c.text }}</span></div>
+        {% endfor %}
+        </div>
       {% elif q.qtype == 'short' %}
-        <input type="text" class="answer-input" name="q_{{ item.id }}" value="{{ ans or '' }}" autocomplete="off" aria-label="Your answer to question {{ number }}" style="max-width:32rem">
+        <input type="text" class="answer-input" name="q_{{ item.id }}" value="{{ ans or '' }}" autocomplete="off" {{ 'spellcheck=false autocorrect=off autocapitalize=off autocomplete=off data-no-aids' if assessment.no_writing_aids else '' }} aria-label="Your answer to question {{ number }}" style="max-width:32rem">
       {% elif q.qtype == 'numeric' %}
         <input type="text" class="answer-input" inputmode="decimal" name="q_{{ item.id }}" value="{{ ans or '' }}" autocomplete="off" aria-label="Your numeric answer to question {{ number }}" style="max-width:14rem">
       {% else %}
-        <textarea class="answer-input" name="q_{{ item.id }}" rows="8" aria-label="Your answer to question {{ number }}" spellcheck="true">{{ ans or '' }}</textarea>
+        <textarea class="answer-input" name="q_{{ item.id }}" rows="8" aria-label="Your answer to question {{ number }}" {{ 'spellcheck=false autocorrect=off autocapitalize=off autocomplete=off data-no-aids' if assessment.no_writing_aids else 'spellcheck=true' }}>{{ ans or '' }}</textarea>
       {% endif %}
     </div>
   </div>

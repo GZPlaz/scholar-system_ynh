@@ -112,6 +112,7 @@
     </table>
     <div class="actions mt">
       <a class="btn btn-sm" href="{{ url_for('assessments.settings', assessment_id=assessment.id) }}">Edit settings</a>
+      {% if assessment.items|selectattr('question.rubric')|list %}<a class="btn btn-sm" href="{{ url_for('rubrics.score_sheets', assessment_id=assessment.id) }}">Rubric score sheets</a>{% endif %}
       {% if assessment.show_results != 'immediately' %}
       {{ post_button(url_for('assessments.change_status', assessment_id=assessment.id), 'Hide results' if assessment.results_released else 'Release results now', fields={'action': 'release'}) }}
       {% endif %}

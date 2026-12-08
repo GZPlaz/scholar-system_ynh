@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import course_tabs with context %}
+{% block title %}Student growth, {{ course.code }}{% endblock %}
+{% block content %}
+{% call course_tabs(course, 'growth') %}<a class="btn btn-primary" href="{{ url_for('growth.plan', course_id=course.id) }}">New growth plan</a>{% endcall %}
+<p class="muted" style="max-width:75ch">A growth plan (student learning objective) pairs a pre-test with a post-test and gives each student a growth target. You submit it for an administrator's approval; after the post-test it shows who met their target.</p>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Plan</th><th>Pre-test → post-test</th><th>Status</th><th class="num">Targets</th><th class="num">Met so far</th><th>Rating</th></tr></thead>
+  <tbody>
+  {% for p in plans %}{% set s = summaries[p.id] %}
+  <tr>
+    <td><a href="{{ url_for('growth.plan', course_id=course.id, plan_id=p.id) }}"><strong>{{ p.title }}</strong></a><div class="small muted">{{ p.owner.display_name if p.owner else '' }}</div></td>
+    <td class="small">{{ p.pre_assessment.title if p.pre_assessment else '–' }} → {{ p.post_assessment.title if p.post_assessment else '–' }}</td>
+    <td><span class="badge {{ 'badge-green' if p.status == 'approved' }}">{{ statuses[p.status] }}</span></td>
+    <td class="num">{{ s.with_target }}</td>
+    <td class="num">{% if s.judged %}{{ s.met }} of {{ s.judged }} ({{ s.share|pct(0) }}){% else %}–{% endif %}</td>
+    <td class="small">{{ s.rating or '–' }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="empty">No growth plans yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

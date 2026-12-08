@@ -5,7 +5,9 @@ from flask_login import current_user
 
 from ..extensions import db
 from ..grading import regrade_assessment
-from ..models import CHOICE_TYPES, QTYPES, Assessment, AssessmentItem, Choice, Question, Response, Standard
+from ..importers import ImportProblem, parse_file
+from ..media import MAX_PER_QUESTION, MediaProblem, media_response, read_upload
+from ..models import CHOICE_TYPES, QTYPES, TEI_TYPES, Assessment, AssessmentItem, Choice, Question, QuestionMedia, Response, Rubric, Standard
 from ..utils import (
     can_edit_question,
     can_manage_course,
@@ -114,6 +116,24 @@ def _apply_form(question, form):
         truth = form.get("tf_answer", "true") == "true"
         existing = {c.text: c.id for c in question.choices} if question.qtype == "tf" else {}
         rows = [(existing.get("True"), "True", truth), (existing.get("False"), "False", not truth)]
+    elif qtype in TEI_TYPES:
+        lines = [line.strip() for line in form.get("tei_lines", "").splitlines() if line.strip()]
+        existing_tei = sorted(question.choices, key=lambda c: (c.position, c.id)) if question.qtype == qtype else []
+        for idx, line in enumerate(lines):
+            if qtype == "match":
+                left, sep, right = line.partition("=")
+                if not sep or not left.strip() or not right.strip():
+                    errors.append(f"Line {idx + 1}: write a pair as “item = its match”.")
+                    continue
+                text, match = left.strip(), right.strip()
+            else:
+                text, match = line, ""
+            existing_id = existing_tei[idx].id if idx < len(existing_tei) else None
+            rows.append((existing_id, text, True, match))
+        if len(rows) < 2:
+            errors.append("Give at least two " + ("pairs." if qtype == "match" else "items to put in order."))
+        if qtype == "match" and len({r[3].casefold() for r in rows}) != len(rows):
+            errors.append("Each item needs a different match (two items have the same right-hand side).")
     elif qtype == "short":
         answers = [a.strip() for a in form.get("accepted_answers", "").splitlines() if a.strip()]
         if not answers:
@@ -128,8 +148,14 @@ def _apply_form(question, form):
     if tolerance < 0:
         errors.append("Tolerance cannot be negative.")
 
+    rubric = None
+    if qtype == "essay" and parse_int(form.get("rubric_id")):
+        rubric = db.session.get(Rubric, parse_int(form.get("rubric_id")))
+        if rubric is None or not (rubric.shared or rubric.owner_id == current_user.id or current_user.is_admin):
+            errors.append("Choose a rubric you can use.")
+
     # Choices referenced by student answers must keep their identity.
-    if qtype in CHOICE_TYPES and in_use:
+    if qtype in CHOICE_TYPES + TEI_TYPES and in_use:
         kept = {r[0] for r in rows if r[0]}
         if any(c.id not in kept for c in question.choices):
             errors.append("Options of a question that already has responses cannot be removed (you can still edit their text or the key).")
@@ -150,21 +176,31 @@ def _apply_form(question, form):
     std_ids = [parse_int(s) for s in form.getlist("standards")]
     question.standards = Standard.query.filter(Standard.id.in_([s for s in std_ids if s])).all() if std_ids else []
 
-    if qtype in ("mc", "ms", "tf", "short"):
+    question.rubric = rubric
+    if qtype in ("mc", "ms", "tf", "short") + TEI_TYPES:
         by_id = {c.id: c for c in question.choices}
         new_choices = []
-        for position, (existing_id, text, is_correct) in enumerate(rows):
+        for position, row in enumerate(rows):
+            existing_id, text, is_correct = row[:3]
             choice = by_id.pop(existing_id, None) if existing_id else None
             if choice is None:
                 choice = Choice()
             choice.text = text
             choice.is_correct = is_correct
             choice.position = position
+            choice.match_text = row[3] if len(row) > 3 else ""
             new_choices.append(choice)
         question.choices = new_choices
     else:
         question.choices = []
     return []
+
+
+def _usable_rubrics():
+    query = Rubric.query
+    if not current_user.is_admin:
+        query = query.filter(db.or_(Rubric.shared.is_(True), Rubric.owner_id == current_user.id))
+    return query.order_by(Rubric.title).all()
 
 
 def _form_state(question, form, qtype_default="mc"):
@@ -186,6 +222,8 @@ def _form_state(question, form, qtype_default="mc"):
             "tf": form.get("tf_answer", "true"),
             "accepted": form.get("accepted_answers", ""),
             "standards": {parse_int(x) for x in form.getlist("standards")},
+            "tei_lines": form.get("tei_lines", ""),
+            "rubric_id": parse_int(form.get("rubric_id")),
         }
     if question is not None:
         return {
@@ -205,6 +243,11 @@ def _form_state(question, form, qtype_default="mc"):
             "tf": "true" if any(c.is_correct and c.text == "True" for c in question.choices) else "false",
             "accepted": "\n".join(c.text for c in question.choices) if question.qtype == "short" else "",
             "standards": {s.id for s in question.standards},
+            "tei_lines": "\n".join(
+                (f"{c.text} = {c.match_text}" if question.qtype == "match" else c.text)
+                for c in sorted(question.choices, key=lambda c: (c.position, c.id))
+            ) if question.qtype in TEI_TYPES else "",
+            "rubric_id": question.rubric_id,
         }
     return {
         "qtype": qtype_default if qtype_default in QTYPES else "mc",
@@ -221,6 +264,8 @@ def _form_state(question, form, qtype_default="mc"):
         "tf": "true",
         "accepted": "",
         "standards": set(),
+        "tei_lines": "",
+        "rubric_id": None,
     }
 
 
@@ -255,6 +300,7 @@ def edit(question_id=None):
                 flash(e, "error")
             return render_template(
                 "questions/form.html",
+                rubrics=_usable_rubrics(),
                 question=question,
                 state=_form_state(question, request.form),
                 standards=standards,
@@ -264,6 +310,9 @@ def edit(question_id=None):
         if is_new:
             db.session.add(target)
         db.session.flush()
+        problems = _apply_media(target, request)
+        for problem in problems:
+            flash(problem, "error")
         regraded = 0
         if not is_new:
             for assessment_row in {item.assessment for item in target.items}:
@@ -285,12 +334,49 @@ def edit(question_id=None):
 
     return render_template(
         "questions/form.html",
+        rubrics=_usable_rubrics(),
         question=question,
         state=_form_state(question, None, request.args.get("qtype", "mc")),
         standards=standards,
         assessment=assessment,
         in_use=question is not None and question_has_responses(question),
     )
+
+
+def _apply_media(question, req):
+    """Delete ticked media, update descriptions, add uploads. Returns problems to show."""
+    problems = []
+    remove = {parse_int(x) for x in req.form.getlist("delete_media")}
+    for media in list(question.media):
+        if media.id in remove:
+            question.media.remove(media)
+        else:
+            media.alt_text = req.form.get(f"alt_{media.id}", media.alt_text).strip()[:500]
+    alt = req.form.get("new_media_alt", "").strip()[:500]
+    for storage in req.files.getlist("media_files"):
+        if not storage or not storage.filename:
+            continue
+        if len(question.media) >= MAX_PER_QUESTION:
+            problems.append(f"A question can have at most {MAX_PER_QUESTION} images, sounds or videos.")
+            break
+        try:
+            kind, mimetype, name, data = read_upload(storage)
+        except MediaProblem as exc:
+            problems.append(str(exc))
+            continue
+        position = max((m.position for m in question.media), default=0) + 1
+        question.media.append(QuestionMedia(kind=kind, mimetype=mimetype, filename=name, alt_text=alt, size=len(data), data=data, position=position))
+    return problems
+
+
+@bp.route("/media/<int:media_id>")
+@staff_required
+def media(media_id):
+    item = db.session.get(QuestionMedia, media_id)
+    if item is None:
+        abort(404)
+    get_question(item.question_id)  # may this user see the question?
+    return media_response(item)
 
 
 @bp.route("/<int:question_id>")
@@ -318,7 +404,12 @@ def duplicate(question_id):
         numeric_answer=source.numeric_answer,
         numeric_tolerance=source.numeric_tolerance,
         standards=list(source.standards),
-        choices=[Choice(text=c.text, is_correct=c.is_correct, position=c.position) for c in source.choices],
+        choices=[Choice(text=c.text, is_correct=c.is_correct, position=c.position, match_text=c.match_text) for c in source.choices],
+        rubric_id=source.rubric_id,
+        media=[
+            QuestionMedia(kind=m.kind, mimetype=m.mimetype, filename=m.filename, alt_text=m.alt_text, size=m.size, data=bytes(m.data), position=m.position)
+            for m in source.media
+        ],
     )
     db.session.add(copy)
     db.session.commit()
@@ -427,9 +518,61 @@ def build_question_from_row(row):
     return question, warning
 
 
+def _question_from_import(data, standard_ids):
+    """A Question from one parsed question of another program's file (see importers.py)."""
+    question = Question(
+        owner=current_user,
+        qtype=data["qtype"],
+        stem=data["stem"][:20000],
+        points=data.get("points") or 1.0,
+        explanation=(data.get("explanation") or "")[:5000],
+        shared=True,
+        topic=(request.form.get("topic") or "").strip()[:120],
+    )
+    if data["qtype"] in ("mc", "ms", "tf"):
+        question.choices = [Choice(text=text[:2000], is_correct=bool(ok), position=i) for i, (text, ok) in enumerate(data["choices"])]
+    elif data["qtype"] == "short":
+        question.choices = [Choice(text=a[:500], is_correct=True, position=i) for i, a in enumerate(data["accepted"])]
+    elif data["qtype"] == "numeric":
+        question.numeric_answer, question.numeric_tolerance = data["numeric"]
+    elif data["qtype"] in ("match", "order"):
+        matches = data.get("matches") or []
+        question.choices = [
+            Choice(text=text[:2000], is_correct=True, position=i, match_text=(matches[i] if i < len(matches) else "")[:2000])
+            for i, (text, _) in enumerate(data["choices"])
+        ]
+    if standard_ids:
+        question.standards = Standard.query.filter(Standard.id.in_(standard_ids)).all()
+    return question
+
+
 @bp.route("/import", methods=["GET", "POST"])
 @staff_required
 def import_csv():
+    if request.method == "POST" and request.form.get("format") == "file":
+        upload = request.files.get("qfile")
+        if not upload or not upload.filename:
+            flash("Choose a file exported from the other program.", "error")
+            return redirect(url_for("questions.import_csv"))
+        data = upload.read(25 * 1024 * 1024 + 1)
+        if len(data) > 25 * 1024 * 1024:
+            flash("The file is larger than 25 MB.", "error")
+            return redirect(url_for("questions.import_csv"))
+        try:
+            parsed = parse_file(upload.filename, data)
+        except ImportProblem as exc:
+            flash(str(exc), "error")
+            return redirect(url_for("questions.import_csv"))
+        standard_ids = [x for x in (parse_int(v) for v in request.form.getlist("standards")) if x]
+        counts = {}
+        for entry in parsed:
+            db.session.add(_question_from_import(entry, standard_ids))
+            counts[entry["qtype"]] = counts.get(entry["qtype"], 0) + 1
+        log_event("question.import", f"{upload.filename}: {len(parsed)} question(s)")
+        db.session.commit()
+        detail = ", ".join(f"{n} {QTYPES[t].lower()}" for t, n in sorted(counts.items()))
+        flash(f"{len(parsed)} question(s) imported from {upload.filename} ({detail}). Check them in the bank: pictures in the original are not carried over.", "success")
+        return redirect(url_for("questions.index", mine=1))
     if request.method == "POST":
         rows = read_csv_upload()
         if rows is None:
@@ -452,4 +595,4 @@ def import_csv():
         for err in errors[:25]:
             flash(err, "error")
         return redirect(url_for("questions.index", mine=1))
-    return render_template("questions/import.html")
+    return render_template("questions/import.html", standards=Standard.query.filter_by(active=True).order_by(Standard.code).all())

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import course_tabs with context %}
+{% block title %}Groups, {{ course.code }}{% endblock %}
+{% block content %}
+{% call course_tabs(course, 'groups') %}{% endcall %}
+<div class="grid grid-2">
+<section class="section">
+  <h2>Groups</h2>
+  <p class="small muted">Group students who need the same next step (intervention or enrichment) and follow their progress together.</p>
+  {% for g in groups %}
+  <p><a href="{{ url_for('growth.group', course_id=course.id, group_id=g.id) }}"><strong>{{ g.name }}</strong></a>
+    <span class="badge">{{ kinds[g.kind] }}</span> {{ g.members|length }} student{{ 's' if g.members|length != 1 }}{% if g.standard %} · <span class="tag">{{ g.standard.code }}</span>{% endif %}</p>
+  {% else %}<p class="empty">No groups yet.</p>{% endfor %}
+</section>
+<section class="section">
+  <h2>Find students for a group</h2>
+  <form method="get" class="actions" style="flex-wrap:wrap">
+    <select name="standard" aria-label="Standard"><option value="">Choose a standard…</option>{% for s in standards %}<option value="{{ s.id }}" {{ 'selected' if suggest_std and suggest_std.id == s.id }}>{{ s.code }}: {{ s.title|truncate(50) }}</option>{% endfor %}</select>
+    <select name="kind" aria-label="Kind"><option value="intervention" {{ 'selected' if suggest_kind != 'enrichment' }}>who haven't mastered it</option><option value="enrichment" {{ 'selected' if suggest_kind == 'enrichment' }}>who have mastered it</option></select>
+    <button class="btn" type="submit">Select them</button>
+  </form>
+</section>
+</div>
+<form method="post" class="section mt">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>New group</h2>
+  <div class="form-row">
+    <div class="field"><label for="gname">Name</label><input type="text" id="gname" name="name" maxlength="120" value="{{ (suggest_std.code ~ (' enrichment' if suggest_kind == 'enrichment' else ' reteach')) if suggest_std else '' }}" required></div>
+    <div class="field"><label for="gkind">Kind</label><select id="gkind" name="kind">{% for k, v in kinds.items() %}<option value="{{ k }}" {{ 'selected' if k == suggest_kind }}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="gstd">Standard it is about (optional)</label><select id="gstd" name="standard_id"><option value="">None</option>{% for s in standards %}<option value="{{ s.id }}" {{ 'selected' if suggest_std and suggest_std.id == s.id }}>{{ s.code }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="table-wrap"><table class="table compact">
+    <thead><tr><th></th><th>Student</th>{% if suggest_std %}<th class="num">{{ suggest_std.code }}</th><th>Level</th>{% endif %}</tr></thead>
+    <tbody>{% for s in students %}{% set st = per_user.get(s.id, {}).get(suggest_std.id) if suggest_std else none %}
+    <tr><td><input type="checkbox" name="members" value="{{ s.id }}" {{ 'checked' if s.id in suggested }} aria-label="Add {{ s.display_name }}"></td><td>{{ s.display_name }}</td>
+      {% if suggest_std %}<td class="num">{{ st.percent|pct(0) if st else '–' }}</td><td class="small">{{ level_labels[st.level] if st else 'No evidence' }}</td>{% endif %}</tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <div class="field"><label for="gnotes">Plan for this group</label><textarea id="gnotes" name="notes" rows="2" placeholder="What you will do with them, and when you will check again"></textarea></div>
+  <button class="btn btn-primary" type="submit">Create group</button>
+</form>
+{% endblock %}

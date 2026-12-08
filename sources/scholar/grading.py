@@ -28,7 +28,7 @@ def is_blank(answer):
         return True
     if isinstance(answer, str):
         return not answer.strip()
-    if isinstance(answer, (list, tuple)):
+    if isinstance(answer, (list, tuple, dict)):
         return len(answer) == 0
     return False
 
@@ -76,6 +76,9 @@ def grade_answer(item, answer):
         fraction = max(0.0, (hits - wrong) / len(correct))
         return round(points * fraction, 4), False, False
 
+    if qtype in ("match", "order"):
+        return _grade_tei(question, points, answer)
+
     if qtype == "short":
         accepted = {normalize_text(c.text, question.case_sensitive) for c in question.choices if c.text.strip()}
         if not accepted:
@@ -94,6 +97,45 @@ def grade_answer(item, answer):
         return (points if ok else 0.0), ok, False
 
     return None, None, True
+
+
+def correct_positions(question):
+    """Ordering questions: choice id → its place (1, 2, …) in the correct order."""
+    return {c.id: n for n, c in enumerate(sorted(question.choices, key=lambda c: (c.position, c.id)), start=1)}
+
+
+def _grade_tei(question, points, answer):
+    """Matching: answer {left choice id: right choice id}, a pair is right when both are the same
+    choice. Ordering: answer {choice id: place}. Partial credit is the share of pairs/places right."""
+    if not isinstance(answer, dict) or not question.choices:
+        return 0.0, False, False
+    if question.qtype == "match":
+        right = sum(1 for c in question.choices if _to_int(answer.get(str(c.id))) == c.id)
+    else:
+        places = correct_positions(question)
+        right = sum(1 for cid, place in places.items() if _to_int(answer.get(str(cid))) == place)
+    total = len(question.choices)
+    if right == total:
+        return points, True, False
+    if not question.partial_credit:
+        return 0.0, False, False
+    return round(points * right / total, 4), False, False
+
+
+def rubric_points(question, scores):
+    """Points for a rubric-scored response: the levels chosen, scaled to the question's points.
+    Returns None until every criterion has a level."""
+    rubric = question.rubric
+    if rubric is None or not rubric.criteria:
+        return None
+    total = 0.0
+    for criterion in rubric.criteria:
+        entry = scores.get(str(criterion.id))
+        if not entry or entry.get("points") is None:
+            return None
+        total += float(entry["points"])
+    top = rubric.max_points
+    return round(total / top * question.points, 4) if top else 0.0
 
 
 def grade_response(response, keep_manual=True):
@@ -155,6 +197,10 @@ def start_attempt(assessment, user, source="online", entered_by=None, retake=Fal
             ids = [c.id for c in item.question.choices]
             if assessment.shuffle_choices and source == "online" and item.question.qtype != "tf" and not assessment.pdf:
                 random.shuffle(ids)
+            choice_order[str(item.id)] = ids
+        elif item.question.qtype in ("match", "order"):
+            ids = [c.id for c in item.question.choices]
+            random.shuffle(ids)  # always: shown in the stored order, an ordering question would give itself away
             choice_order[str(item.id)] = ids
     now = utcnow()
     deadline = None

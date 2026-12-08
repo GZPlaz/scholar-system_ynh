@@ -11,7 +11,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from .config import build_config
 from .extensions import csrf, db, login_manager
 
-__version__ = "1.10.0"
+__version__ = "2.0.0"
 STAFF_PREFIX = "/staff"
 # 2: answer_sheets, sheet_scans; 3: api_tokens, users/courses.external_id;
 # 4: test portal (test_sessions, attempt_events, portal_failures, PINs, security settings);
@@ -19,8 +19,9 @@ STAFF_PREFIX = "/staff"
 # 6: tests made from a PDF (assessment_pdfs, assessment_pdf_pages);
 # 7: change log for connected systems (sync_events);
 # 8: two-step sign-in, sign-in throttling, session versions, token limits, question credit fixes;
-# 9: retakes after the test (assessments.retake_*, attempts.is_retake / practice)
-SCHEMA_VERSION = 9
+# 9: retakes after the test (assessments.retake_*, attempts.is_retake / practice);
+# 10: rubrics, question media, matching/ordering, standard cut scores, growth plans, groups, goals
+SCHEMA_VERSION = 10
 
 
 class PrefixMiddleware:
@@ -63,12 +64,12 @@ def create_app(overrides=None):
         app.wsgi_app = PrefixMiddleware(app.wsgi_app, app.config["APP_PREFIX"])
 
     from . import auth
-    from .views import admin, api, assessments, courses, legacy, main, pdftests, portal, proctor, questions, reports, scans, standards
+    from .views import admin, api, assessments, courses, growth, legacy, main, pdftests, portal, proctor, questions, reports, rubrics, scans, standards
 
     # The site root is the student test portal; everything for instructors and administrators
     # lives under /staff. The integration API keeps its own /api/v1 so connected systems
     # (the RosarioSIS plugin) don't depend on the staff layout.
-    for module in (auth, main, admin, courses, standards, questions, assessments, pdftests, proctor, scans, reports):
+    for module in (auth, main, admin, courses, standards, questions, rubrics, assessments, pdftests, proctor, scans, reports, growth):
         app.register_blueprint(module.bp, url_prefix=STAFF_PREFIX + (module.bp.url_prefix or ""))
     app.register_blueprint(api.bp)
     app.register_blueprint(portal.bp)
@@ -232,6 +233,7 @@ def upgrade_schema():
         _migrate_to_portal()
     _ensure_password_secrets()
     _ensure_test_codes()
+    _ensure_seb_quit_passwords()
     if current != SCHEMA_VERSION:
         if row is None:
             db.session.add(Setting(key="schema_version", value=str(SCHEMA_VERSION)))
@@ -295,6 +297,16 @@ SCHEMA_4_COLUMNS = [
     ("assessments", "retake_show_correct", "BOOLEAN NOT NULL DEFAULT FALSE"),
     ("attempts", "is_retake", "BOOLEAN NOT NULL DEFAULT FALSE"),
     ("attempts", "practice", "BOOLEAN NOT NULL DEFAULT FALSE"),
+    # schema 10
+    ("standards", "mastery_cut", "FLOAT"),
+    ("standards", "approaching_cut", "FLOAT"),
+    ("questions", "rubric_id", "INTEGER REFERENCES rubrics(id) ON DELETE SET NULL"),
+    ("choices", "match_text", "TEXT NOT NULL DEFAULT ''"),
+    ("responses", "rubric_scores", "TEXT NOT NULL DEFAULT ''"),
+    ("assessments", "no_writing_aids", "BOOLEAN NOT NULL DEFAULT FALSE"),
+    ("assessments", "pause_on_network_change", "BOOLEAN NOT NULL DEFAULT FALSE"),
+    ("assessments", "block_split_screen", "BOOLEAN NOT NULL DEFAULT TRUE"),
+    ("assessments", "seb_quit_password_generated", "VARCHAR(32) NOT NULL DEFAULT ''"),
 ]
 
 
@@ -327,6 +339,19 @@ def _migrate_to_portal():
                 db.session.add(Setting(key=key, value=value))
             else:
                 setting.value = value
+
+
+def _ensure_seb_quit_passwords():
+    """Tests that require Safe Exam Browser get a quit password (SEB on iPads locks only with one)."""
+    import secrets as _secrets
+
+    from .lockdown import hash_quit_password
+    from .models import Assessment
+
+    for assessment in Assessment.query.filter(Assessment.lockdown_browser == "seb", Assessment.seb_quit_password_hash == ""):
+        generated = "".join(_secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(10))
+        assessment.seb_quit_password_hash = hash_quit_password(generated)
+        assessment.seb_quit_password_generated = generated
 
 
 def _ensure_password_secrets():
