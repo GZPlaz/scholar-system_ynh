@@ -1,0 +1,33 @@
+{
+  "code": "SPAN1",
+  "unit": 9,
+  "title": "Home and chores",
+  "summary": "Students name rooms, furniture and household chores, describe what is in a home with hay, and talk about their own chores with regular verbs and tener que.",
+  "questions": [
+    {"type": "mc", "stem": "Which room do you cook in?", "choices": ["el baño", "la cocina", "el dormitorio", "la sala"], "answer": "B", "explanation": "La cocina is the kitchen, where food is prepared."},
+    {"type": "mc", "stem": "Which word means 'bathroom'?", "choices": ["el garaje", "el jardín", "el baño", "la cocina"], "answer": "C", "explanation": "El baño is the bathroom."},
+    {"type": "mc", "stem": "Which word means 'bed'?", "choices": ["la cama", "la silla", "el sofá", "la mesa"], "answer": "A", "explanation": "La cama is the bed. La silla is a chair."},
+    {"type": "mc", "stem": "Which word means 'garden'?", "choices": ["la alfombra", "el jardín", "el espejo", "la lámpara"], "answer": "B", "explanation": "El jardín is the garden or yard where plants grow."},
+    {"type": "mc", "stem": "Which word means 'rug'?", "choices": ["el sofá", "el armario", "la lámpara", "la alfombra"], "answer": "D", "explanation": "La alfombra is a rug or carpet."},
+    {"type": "mc", "stem": "Which phrase means 'to wash the dishes'?", "choices": ["lavar los platos", "barrer el piso", "hacer la cama", "cortar el césped"], "answer": "A", "explanation": "Lavar los platos means to wash the dishes. Barrer el piso means to sweep the floor."},
+    {"type": "mc", "stem": "Which phrase means 'to make the bed'?", "choices": ["sacar la basura", "hacer la cama", "pasar la aspiradora", "ordenar el cuarto"], "answer": "B", "explanation": "Hacer la cama means to make the bed."},
+    {"type": "mc", "stem": "Which phrase means 'to take out the trash'?", "choices": ["lavar la ropa", "regar las plantas", "sacar la basura", "barrer el piso"], "answer": "C", "explanation": "Sacar la basura means to take out the trash."},
+    {"type": "mc", "stem": "Complete the sentence: Yo ___ el piso los sábados. (barrer)", "choices": ["barres", "barro", "barre", "barren"], "answer": "B", "explanation": "The yo form of barrer is barro, ending in -o."},
+    {"type": "mc", "stem": "Complete the sentence: Mi hermana ___ la cena. (cocinar)", "choices": ["cocino", "cocinas", "cocina", "cocinan"], "answer": "C", "explanation": "Mi hermana is a single person, so use the él or ella form: cocina."},
+    {"type": "mc", "stem": "Which sentence means 'There is a sofa in the living room'?", "choices": ["Hay un sofá en la sala.", "Hay una sofá en la sala.", "Tengo un sofá en la sala.", "Hay un sofá en el sala."], "answer": "A", "explanation": "Hay means there is. Sofá is masculine, so it takes un, and la sala is the living room."},
+    {"type": "mc", "stem": "Complete the sentence: En la cocina ___ una mesa y cuatro sillas. (there is)", "choices": ["está", "son", "estoy", "hay"], "answer": "D", "explanation": "Hay means there is or there are, and it is used to say what exists in a place."},
+    {"type": "mc", "stem": "Which chore uses a vacuum cleaner?", "choices": ["regar las plantas", "lavar los platos", "hacer la cama", "pasar la aspiradora"], "answer": "D", "explanation": "Pasar la aspiradora means to vacuum."},
+    {"type": "mc", "stem": "Which sentence means 'I have to clean my room'?", "choices": ["Yo limpio mi cuarto.", "Limpio que tengo mi cuarto.", "Tengo que limpiar mi cuarto.", "Tengo limpiar mi cuarto."], "answer": "C", "explanation": "Tengo que plus an infinitive means have to: tengo que limpiar."},
+    {"type": "tf", "stem": "The word hay means 'there is' or 'there are'.", "answer": true, "explanation": "Hay is used for both singular and plural nouns."},
+    {"type": "tf", "stem": "The chore barrer el piso means 'to wash the floor'.", "answer": false, "explanation": "Barrer means to sweep. To wash is lavar."},
+    {"type": "tf", "stem": "The noun la alfombra is feminine.", "answer": true, "explanation": "Alfombra is a feminine noun, so it takes the article la."},
+    {"type": "ms", "stem": "Which of these are rooms or parts of a house? Select all that apply.", "choices": ["la cocina", "la sala", "el banco", "el garaje"], "answer": ["A", "B", "D"], "explanation": "La cocina, la sala and el garaje are parts of a house. El banco is a bank."},
+    {"type": "ms", "stem": "Which of these are household chores? Select all that apply.", "choices": ["lavar los platos", "el sofá", "sacar la basura", "la alfombra"], "answer": ["A", "C"], "explanation": "Lavar los platos and sacar la basura are chores. El sofá and la alfombra are household objects, not chores."},
+    {"type": "short", "stem": "What is the Spanish word for 'lamp'?", "answer": ["lámpara", "lampara"], "explanation": "Lámpara has an accent mark on the á."},
+    {"type": "short", "stem": "What is the Spanish word for 'lawn'?", "answer": ["césped", "cesped"], "explanation": "Césped has an accent mark on the é."},
+    {"type": "match", "stem": "Match each household item with its English meaning.", "pairs": [["el refrigerador", "refrigerator"], ["la ventana", "window"], ["la puerta", "door"], ["el espejo", "mirror"]]},
+    {"type": "order", "stem": "Put these steps for doing the laundry in order, first to last.", "items": ["Poner la ropa en la lavadora", "Secar la ropa", "Planchar la ropa", "Guardar la ropa en el armario"]},
+    {"type": "essay", "points": 4, "stem": "Describe your home, or an ideal home, in 3 to 4 Spanish sentences. Name at least three rooms or furniture items, say where they are using en, and include hay.", "explanation": "Full credit: 3 to 4 grammatical Spanish sentences; at least three rooms or furniture words have the correct article (el, la, un, una); hay is used correctly with a singular or plural noun; at least one location phrase with en is correct (for example, en la sala)."},
+    {"type": "essay", "points": 4, "stem": "Write 3 to 4 Spanish sentences about the chores you do at home. Use chores from at least two verb groups (-ar and -er) and include one sentence with tener que.", "explanation": "Full credit: 3 to 4 grammatical Spanish sentences; verb endings match their subjects; chores come from at least two verb groups; one sentence correctly uses tengo que plus an infinitive; accent marks are used where needed."}
+  ]
+}

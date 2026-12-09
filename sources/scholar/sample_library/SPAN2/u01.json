@@ -1,0 +1,286 @@
+{
+  "code": "SPAN2",
+  "unit": 1,
+  "title": "Present tense review and stem-changing verbs",
+  "summary": "Students review regular and irregular present-tense verbs, then practice e→ie, e→i and u→ue stem changes and the nosotros and vosotros exceptions.",
+  "questions": [
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Nosotros ___ ir al cine esta noche. (pensar)",
+      "choices": [
+        "piensamos",
+        "pensamos",
+        "pensan",
+        "piensan"
+      ],
+      "answer": "B",
+      "explanation": "Pensar is e→ie, but the nosotros form does not change its stem: pensamos. Pensar + infinitive means 'to plan to'."
+    },
+    {
+      "type": "tf",
+      "stem": "The verb 'pedir' changes its stem from e to i in all forms except nosotros and vosotros.",
+      "answer": true,
+      "explanation": "Pido, pides, pide and piden change; pedimos and pedís keep the e."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Ellos ___ hablar con el profesor después de clase. (poder)",
+      "choices": [
+        "podan",
+        "poden",
+        "puedan",
+        "pueden"
+      ],
+      "answer": "D",
+      "explanation": "Poder is o→ue: puedo, puedes, puede, podemos, podéis, pueden. Puedan is the subjunctive."
+    },
+    {
+      "type": "ms",
+      "stem": "Which verbs are e→ie stem-changing verbs? Select all that apply.",
+      "choices": [
+        "pensar",
+        "querer",
+        "pedir",
+        "jugar"
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "Pensar and querer are e→ie. Pedir is e→i and jugar is u→ue."
+    },
+    {
+      "type": "mc",
+      "stem": "Choose the correct yo form of 'decir': Yo ___ siempre la verdad.",
+      "choices": [
+        "dice",
+        "decio",
+        "digo",
+        "dico"
+      ],
+      "answer": "C",
+      "explanation": "Decir is irregular in the yo form: digo."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Vosotros ___ hasta las diez los sábados. (dormir)",
+      "choices": [
+        "duermís",
+        "dormís",
+        "duermen",
+        "dormen"
+      ],
+      "answer": "B",
+      "explanation": "Vosotros does not stem-change in dormir: dormís. The other forms are duermo, duermes, duerme, dormimos and duermen."
+    },
+    {
+      "type": "match",
+      "stem": "Match each verb with its stem-change type.",
+      "pairs": [
+        [
+          "pensar",
+          "e → ie"
+        ],
+        [
+          "poder",
+          "o → ue"
+        ],
+        [
+          "pedir",
+          "e → i"
+        ],
+        [
+          "jugar",
+          "u → ue"
+        ]
+      ]
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Yo ___ las clases a las ocho. (empezar)",
+      "choices": [
+        "empiezo",
+        "empezo",
+        "empieso",
+        "empezé"
+      ],
+      "answer": "A",
+      "explanation": "Empezar is e→ie: empiezo, empiezas, empieza, empezamos, empezáis, empiezan."
+    },
+    {
+      "type": "tf",
+      "stem": "The verb 'jugar' is an e→ie stem-changing verb.",
+      "answer": false,
+      "explanation": "Jugar is u→ue: juego, juegas, juega, jugamos, jugáis, juegan."
+    },
+    {
+      "type": "mc",
+      "stem": "Choose the correct yo form of 'conocer': Yo ___ a tu hermana desde hace años.",
+      "choices": [
+        "conoco",
+        "conosco",
+        "conozo",
+        "conozco"
+      ],
+      "answer": "D",
+      "explanation": "Conocer adds -zco in the yo form: conozco."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Nosotros ___ al parque los domingos. (ir)",
+      "choices": [
+        "vais",
+        "vamos",
+        "van",
+        "voy"
+      ],
+      "answer": "B",
+      "explanation": "Ir is irregular: voy, vas, va, vamos, vais, van."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Ellas ___ muy contentas hoy. (estar)",
+      "choices": [
+        "están",
+        "son",
+        "estan",
+        "es"
+      ],
+      "answer": "A",
+      "explanation": "Estar is used for feelings and temporary states. Están has an accent on the a."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: ¿Tú ___ el café o el té? (preferir)",
+      "choices": [
+        "preferes",
+        "prefires",
+        "prefieres",
+        "preferís"
+      ],
+      "answer": "C",
+      "explanation": "Preferir is e→ie: prefiero, prefieres, prefiere, preferimos, preferís, prefieren."
+    },
+    {
+      "type": "ms",
+      "stem": "Which sentences are correct? Select all that apply.",
+      "choices": [
+        "Yo tengo tres hermanos.",
+        "Nosotros tenemos una casa grande.",
+        "Ellos tiene dos gatos.",
+        "Tú eres estudiante."
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "Ellos needs tienen. Tener is irregular in yo (tengo) but regular in the other forms except tienes, tiene and tienen."
+    },
+    {
+      "type": "mc",
+      "stem": "Which verb has a u→ue stem change in the present tense?",
+      "choices": [
+        "pedir",
+        "volver",
+        "poder",
+        "jugar"
+      ],
+      "answer": "D",
+      "explanation": "Jugar is u→ue. Volver and poder are o→ue, and pedir is e→i."
+    },
+    {
+      "type": "mc",
+      "stem": "Which sentence is correct?",
+      "choices": [
+        "Mi hermana jugamos al tenis los martes.",
+        "Mi hermana juega al tenis los martes.",
+        "Mi hermana jugo al tenis los martes.",
+        "Mi hermana juegas al tenis los martes."
+      ],
+      "answer": "B",
+      "explanation": "Mi hermana takes the él/ella form: juega."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Nosotros ___ a casa a las seis. (volver)",
+      "choices": [
+        "vuelvemos",
+        "vuelvo",
+        "volvemos",
+        "volvamos"
+      ],
+      "answer": "C",
+      "explanation": "Volver is o→ue except in nosotros and vosotros: volvemos. Volvamos is the subjunctive."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Yo ___ la tarea después de cenar. (hacer)",
+      "choices": [
+        "hago",
+        "hazo",
+        "hace",
+        "haco"
+      ],
+      "answer": "A",
+      "explanation": "Hacer is irregular in the yo form: hago. Hace is the él/ella form."
+    },
+    {
+      "type": "mc",
+      "stem": "Which verb is an e→i stem-changing verb?",
+      "choices": [
+        "pedir",
+        "pensar",
+        "contar",
+        "jugar"
+      ],
+      "answer": "A",
+      "explanation": "Pedir changes e to i: pido, pides, pide, pedimos, pedís, piden. Pensar and contar are e→ie and o→ue, and jugar is u→ue."
+    },
+    {
+      "type": "short",
+      "stem": "Write the vosotros form of 'hacer' in the present tense.",
+      "answer": [
+        "hacéis",
+        "haceis"
+      ]
+    },
+    {
+      "type": "short",
+      "stem": "Write the vosotros form of 'estar' in the present tense.",
+      "answer": [
+        "estáis",
+        "estais"
+      ]
+    },
+    {
+      "type": "order",
+      "stem": "Put the present-tense forms of 'tener' in order, from yo to ellos.",
+      "items": [
+        "tengo",
+        "tienes",
+        "tiene",
+        "tenemos",
+        "tienen"
+      ]
+    },
+    {
+      "type": "tf",
+      "stem": "The nosotros form of 'dormir' is 'duermimos'.",
+      "answer": false,
+      "explanation": "Nosotros does not stem-change in dormir: dormimos."
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "Explain the difference between stem-changing verbs and irregular yo verbs. Give one example of each, and explain which forms of an e→ie verb change and which do not.",
+      "explanation": "Full credit: explains that stem-changing verbs change the vowel of the stem in all forms except nosotros and vosotros (for example pensar: pienso, pensamos); explains that irregular yo verbs change only the yo form (for example hacer: hago); and gives correct examples of each."
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "In Spanish, write three or four sentences about what you like to do on weekends. Use at least three stem-changing verbs in the present tense.",
+      "explanation": "Full credit: at least three stem-changing verbs (such as querer, poder, jugar, pensar or dormir) correctly conjugated in the present tense; correct subject-verb agreement; correct accents; sentences are about weekend activities."
+    }
+  ]
+}

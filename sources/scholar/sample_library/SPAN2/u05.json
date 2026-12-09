@@ -1,0 +1,285 @@
+{
+  "code": "SPAN2",
+  "unit": 5,
+  "title": "Preterite versus imperfect",
+  "summary": "Students learn to choose between the preterite and the imperfect, using time signals, background versus completed events, and changes in meaning.",
+  "questions": [
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Ayer yo ___ a la tienda, pero estaba cerrada. (ir)",
+      "choices": [
+        "fui",
+        "iba",
+        "fue",
+        "voy"
+      ],
+      "answer": "A",
+      "explanation": "Ayer and a single completed trip take the preterite: fui. Estaba is imperfect background."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Cuando éramos niños, nosotros ___ al parque todos los domingos. (jugar)",
+      "choices": [
+        "jugamos",
+        "jugaron",
+        "jugábamos",
+        "juguemos"
+      ],
+      "answer": "C",
+      "explanation": "Cuando éramos niños and todos los domingos describe a habit, so the imperfect is used: jugábamos."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Mientras yo ___ la cena, mi hermano llamó por teléfono. (preparar)",
+      "choices": [
+        "preparé",
+        "preparaba",
+        "preparo",
+        "preparó"
+      ],
+      "answer": "B",
+      "explanation": "Mientras signals an ongoing background action (imperfect), interrupted by a completed event (llamó, preterite)."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Todos los días, ellos ___ juntos a la escuela. (caminar)",
+      "choices": [
+        "caminaron",
+        "caminan",
+        "caminarán",
+        "caminaban"
+      ],
+      "answer": "D",
+      "explanation": "Todos los días signals a habitual action in the past, which takes the imperfect: caminaban."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Yo ___ dormido cuando sonó el teléfono. (estar)",
+      "choices": [
+        "estaba",
+        "estuve",
+        "estoy",
+        "estaré"
+      ],
+      "answer": "A",
+      "explanation": "The state of being asleep is background (imperfect estaba). The phone ringing is the completed event (sonó)."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Ayer ___ tres horas en la biblioteca. (estudiar)",
+      "choices": [
+        "estudio",
+        "estudiaré",
+        "estudié",
+        "estudiamos"
+      ],
+      "answer": "C",
+      "explanation": "A completed activity with a specific duration yesterday takes the preterite: estudié."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Mi tío ___ en Madrid cuando era joven. (vivir)",
+      "choices": [
+        "vivió",
+        "vivía",
+        "vive",
+        "vivirá"
+      ],
+      "answer": "B",
+      "explanation": "A long-term situation in the past, described with cuando era joven, takes the imperfect: vivía."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: En 2010, mi familia ___ a Chicago. (mudarse)",
+      "choices": [
+        "se mudaba",
+        "se mudaron",
+        "se muda",
+        "se mudó"
+      ],
+      "answer": "D",
+      "explanation": "Moving is a one-time completed event tied to a specific year: se mudó."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Cuando era pequeña, no ___ la leche. (beber)",
+      "choices": [
+        "bebía",
+        "bebí",
+        "bebió",
+        "bebe"
+      ],
+      "answer": "A",
+      "explanation": "A past habit (cuando era pequeña) takes the imperfect: bebía."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: De repente ___ y todos corrimos a casa. (llover)",
+      "choices": [
+        "llovía",
+        "llovió",
+        "llueve",
+        "lloverá"
+      ],
+      "answer": "B",
+      "explanation": "De repente marks a sudden event, which takes the preterite: llovió."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Mientras ___ en el mar, vimos un delfín. (nadar)",
+      "choices": [
+        "nadamos",
+        "nadaremos",
+        "nadaron",
+        "nadábamos"
+      ],
+      "answer": "D",
+      "explanation": "Mientras nadábamos is the ongoing background action; vimos is the completed event."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Ayer, yo ___ un accidente en la calle. (ver)",
+      "choices": [
+        "veía",
+        "vi",
+        "veo",
+        "vería"
+      ],
+      "answer": "B",
+      "explanation": "Seeing a single accident at a specific time is a completed event: vi."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: El año pasado, yo ___ en una escuela nueva el 15 de agosto. (empezar)",
+      "choices": [
+        "empezaba",
+        "empiezo",
+        "empecé",
+        "empezaré"
+      ],
+      "answer": "C",
+      "explanation": "A specific start date is a completed event, so the preterite is used: empecé. Empezar adds a c in the yo preterite to keep the z sound."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Cuando era niño, yo ___ miedo de la oscuridad. (tener)",
+      "choices": [
+        "tenía",
+        "tuve",
+        "tengo",
+        "tendré"
+      ],
+      "answer": "A",
+      "explanation": "Feelings and conditions in the past are background and take the imperfect: tenía miedo."
+    },
+    {
+      "type": "tf",
+      "stem": "Use the preterite for an action that was completed at a specific time, such as 'ayer', 'anoche' or 'en 2010'.",
+      "answer": true,
+      "explanation": "Time expressions that name a specific, completed time usually signal the preterite."
+    },
+    {
+      "type": "tf",
+      "stem": "In 'Cuando era niño, jugué al fútbol todos los días', the preterite jugué correctly describes a habitual action.",
+      "answer": false,
+      "explanation": "A habitual action in the past takes the imperfect: jugaba."
+    },
+    {
+      "type": "tf",
+      "stem": "The imperfect is often used with 'mientras' for an ongoing action that was happening when another action interrupted it.",
+      "answer": true,
+      "explanation": "Mientras with the imperfect sets the background, and the interrupting action is in the preterite."
+    },
+    {
+      "type": "ms",
+      "stem": "Which sentences use the preterite for a completed event? Select all that apply.",
+      "choices": [
+        "Ayer fuimos al cine.",
+        "Cuando era niño, íbamos a la playa.",
+        "Anoche llovió mucho.",
+        "Hacía calor todos los días de verano."
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "Ayer fuimos and anoche llovió are completed events. The other two describe habits or conditions in the past."
+    },
+    {
+      "type": "ms",
+      "stem": "Which sentences correctly use the imperfect? Select all that apply.",
+      "choices": [
+        "Eran las siete cuando llegué.",
+        "Mientras cocinaba, sonó el teléfono.",
+        "Ayer fui al médico.",
+        "Mi abuela siempre cantaba en la iglesia."
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "Eran (time), cocinaba (ongoing action) and cantaba (habit) are imperfect. Ayer fui is a completed event."
+    },
+    {
+      "type": "match",
+      "stem": "Match each time expression or signal with the tense it usually calls for.",
+      "pairs": [
+        [
+          "mientras",
+          "imperfect (ongoing background action)"
+        ],
+        [
+          "de repente",
+          "preterite (sudden event)"
+        ],
+        [
+          "todos los días",
+          "imperfect (habitual action)"
+        ],
+        [
+          "anoche",
+          "preterite (completed event)"
+        ]
+      ]
+    },
+    {
+      "type": "short",
+      "stem": "Write the él form of 'leer' in the preterite.",
+      "answer": [
+        "leyó",
+        "leyo"
+      ]
+    },
+    {
+      "type": "short",
+      "stem": "Write the nosotros imperfect form of 'ser'.",
+      "answer": [
+        "éramos",
+        "eramos"
+      ]
+    },
+    {
+      "type": "order",
+      "stem": "Put these sentences in the order the events happened.",
+      "items": [
+        "Por la mañana, Ana se despertó temprano.",
+        "Luego, Ana desayunó con su familia.",
+        "Después, Ana fue a la escuela.",
+        "Finalmente, Ana llegó a casa tarde."
+      ]
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "In Spanish, write four or five sentences about something that happened to you last year. Use the preterite for at least two completed events and the imperfect for at least two descriptions or background details.",
+      "explanation": "Full credit: at least two completed events in the preterite (such as fui, llegué or comí) and at least two background descriptions in the imperfect (such as hacía, era, tenía or estaba); events are in a logical order; correct accents and subject-verb agreement."
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "In English, explain how 'Sabía la respuesta' and 'Supe la respuesta' differ in meaning, and state the general rule behind the difference.",
+      "explanation": "Full credit: explains that sabía (imperfect) describes an ongoing mental state (I knew the answer) while supe (preterite) describes a completed event (I found out the answer); states that the preterite marks specific, completed events and the imperfect describes ongoing states, habits and background."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "code": "SPAN2",
+  "unit": 3,
+  "title": "The preterite",
+  "summary": "Students conjugate regular and spelling-change verbs in the preterite, then practice the common irregular preterite stems and accents.",
+  "questions": [
+    {"type": "mc", "stem": "Complete the sentence: Ayer yo ___ a la biblioteca. (ir)", "choices": ["voy", "fui", "fue", "iba"], "answer": "B", "explanation": "Ir has the same preterite as ser: fui, fuiste, fue, fuimos, fuisteis, fueron."},
+    {"type": "mc", "stem": "Complete the sentence: Ayer nosotros ___ una película en el cine. (ver)", "choices": ["veíamos", "vemos", "vimos", "vieron"], "answer": "C", "explanation": "Ver is irregular in the preterite: vi, viste, vio, vimos, visteis, vieron."},
+    {"type": "mc", "stem": "Complete the sentence: Ella ___ la sopa anoche. (comer)", "choices": ["comí", "comía", "come", "comió"], "answer": "D", "explanation": "Third-person preterite -er/-ir verbs end in -ió with an accent: comió."},
+    {"type": "mc", "stem": "Complete the sentence: Yo ___ el libro en dos días. (leer)", "choices": ["leí", "leyo", "lei", "leía"], "answer": "A", "explanation": "Yo leí has an accent on the final í. Leer has the preterite stem ley- only in third person."},
+    {"type": "mc", "stem": "Complete the sentence: Tú ___ a tu abuela por teléfono ayer. (llamar)", "choices": ["llamastes", "llamaste", "llamabas", "llamo"], "answer": "B", "explanation": "Tú preterite of -ar verbs ends in -aste: llamaste."},
+    {"type": "mc", "stem": "Complete the sentence: Yo ___ la cuenta en el restaurante. (pagar)", "choices": ["pagé", "pagaba", "pagué", "pague"], "answer": "C", "explanation": "Pagar changes g to gu in the yo form to keep the g sound: pagué."},
+    {"type": "mc", "stem": "Complete the sentence: Ellos ___ la cuenta. (pedir)", "choices": ["pedieron", "pidió", "pidieron", "pedían"], "answer": "C", "explanation": "Pedir is e→i in the third-person preterite: pidió and pidieron."},
+    {"type": "mc", "stem": "Complete the sentence: Anoche, él ___ muy poco. (dormir)", "choices": ["durmió", "dormió", "durmí", "dormía"], "answer": "A", "explanation": "Dormir is o→u in the third-person preterite: durmió, durmieron."},
+    {"type": "mc", "stem": "Complete the sentence: Nosotros ___ un examen ayer. (tener)", "choices": ["tenemos", "tuvimos", "tuvemos", "tuvimo"], "answer": "B", "explanation": "Tener has the irregular preterite stem tuv-: tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron."},
+    {"type": "mc", "stem": "Complete the sentence: Yo ___ la tarea anoche. (hacer)", "choices": ["hacía", "hise", "hace", "hice"], "answer": "D", "explanation": "Hacer has the irregular preterite stem hic-: hice, hiciste, hizo."},
+    {"type": "mc", "stem": "Complete the sentence: Ellas ___ en casa toda la tarde. (estar)", "choices": ["estaron", "estaban", "estuvieron", "estuvieran"], "answer": "C", "explanation": "Estar has the irregular preterite stem estuv-: estuvieron."},
+    {"type": "mc", "stem": "Which is the correct preterite form for 'the teacher gave' (dar, él)?", "choices": ["dio", "dió", "dieron", "daba"], "answer": "A", "explanation": "Dar takes the regular -ar ending but no accent in the preterite: dio. Dió is misspelled."},
+    {"type": "mc", "stem": "Complete the sentence: Mi hermano ___ una buena nota. (sacar)", "choices": ["sacaba", "sacar", "saca", "sacó"], "answer": "D", "explanation": "Sacar is a -car verb, so the third-person preterite is sacó (the c does not change)."},
+    {"type": "mc", "stem": "Complete the sentence: Yo ___ de la fiesta a las doce anoche. (salir)", "choices": ["salió", "salí", "salía", "salido"], "answer": "B", "explanation": "Yo salí has an accent on the final í. Salido is a past participle."},
+    {"type": "tf", "stem": "The preterite forms of 'ir' and 'ser' are the same: fui, fuiste, fue, fuimos, fuisteis, fueron.", "answer": true, "explanation": "Ir and ser share the same preterite forms, so context tells you which verb is meant."},
+    {"type": "tf", "stem": "The yo form of 'dar' in the preterite is 'dé'.", "answer": false, "explanation": "The preterite yo form is di, with no accent. Dé is the present subjunctive."},
+    {"type": "tf", "stem": "The preterite yo form of 'comer' is 'comí', with an accent on the final í.", "answer": true, "explanation": "Regular -er and -ir yo preterite forms end in -í, which carries the written accent."},
+    {"type": "ms", "stem": "Which verbs have an irregular preterite stem (not just regular endings)? Select all that apply.", "choices": ["tener (tuv-)", "hablar (habl-)", "poner (pus-)", "hacer (hic-)"], "answer": ["A", "C", "D"], "explanation": "Tener (tuv-), poner (pus-) and hacer (hic-) have irregular stems. Hablar is regular."},
+    {"type": "ms", "stem": "Which sentences use the preterite correctly? Select all that apply.", "choices": ["Ayer fuimos al parque.", "Anoche ellos comieron pizza.", "Ayer yo hice mis tareas.", "Él vió una película."], "answer": ["A", "B", "C"], "explanation": "Vio has no accent; vió is incorrect."},
+    {"type": "match", "stem": "Match each verb with its preterite yo form.", "pairs": [["hablar", "hablé"], ["comer", "comí"], ["tener", "tuve"], ["hacer", "hice"]]},
+    {"type": "short", "stem": "Write the él form of 'oír' (to hear) in the preterite.", "answer": ["oyó", "oyo"]},
+    {"type": "short", "stem": "Write the yo form of 'buscar' (to look for) in the preterite.", "answer": ["busqué", "busque"]},
+    {"type": "order", "stem": "Put these events in order from earliest to latest.", "items": ["Por la mañana, Ana se despertó temprano.", "Luego, Ana desayunó con su familia.", "Después, Ana fue a la escuela.", "Finalmente, Ana llegó a casa tarde."]},
+    {"type": "essay", "points": 4, "stem": "In Spanish, write three or four sentences about what you did yesterday. Use at least three different preterite verbs, including one irregular verb.", "explanation": "Full credit: at least three verbs correctly conjugated in the preterite, including one irregular verb (such as fui, hice, tuve or vi); correct subject-verb agreement; accents where needed (for example comí, habló)."},
+    {"type": "essay", "points": 4, "stem": "In English, explain how to form the preterite of regular -ar, -er and -ir verbs. Name one spelling-change verb and give its yo form.", "explanation": "Full credit: gives the -ar endings (-é, -aste, -ó, -amos, -asteis, -aron) and the -er/-ir endings (-í, -iste, -ió, -imos, -isteis, -ieron); names a spelling-change verb such as buscar, pagar or empezar with its correct yo form (busqué, pagué or empecé); explains that the spelling change keeps the consonant sound."}
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "code": "SPAN2",
+  "unit": 2,
+  "title": "Daily routine and reflexive verbs",
+  "summary": "Students learn reflexive pronouns and conjugations to describe daily routines, including where the pronoun goes and common reflexive verbs.",
+  "questions": [
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Yo ___ a las siete de la mañana. (levantarse)",
+      "choices": [
+        "me levantas",
+        "me levanto",
+        "levanto me",
+        "nos levantamos"
+      ],
+      "answer": "B",
+      "explanation": "The reflexive pronoun goes before the conjugated verb: me levanto."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Ella ___ los dientes después de comer. (cepillarse)",
+      "choices": [
+        "cepilla se",
+        "se cepillan",
+        "nos cepillamos",
+        "se cepilla"
+      ],
+      "answer": "D",
+      "explanation": "Ella takes the pronoun se and the form se cepilla."
+    },
+    {
+      "type": "tf",
+      "stem": "The reflexive pronoun 'se' is used with él, ella, Ud., ellos, ellas and Uds.",
+      "answer": true,
+      "explanation": "Se is the reflexive pronoun for all third-person subjects, singular and plural."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Tú ___ muy tarde los sábados. (acostarse)",
+      "choices": [
+        "te acuestas",
+        "te acostas",
+        "te acuestás",
+        "se acuestas"
+      ],
+      "answer": "A",
+      "explanation": "Acostarse is o→ue: me acuesto, te acuestas, se acuesta, nos acostamos, os acostáis, se acuestan."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Yo ___ con ropa cómoda cuando hace frío. (vestirse)",
+      "choices": [
+        "me vestes",
+        "me vestimos",
+        "me visto",
+        "me viste"
+      ],
+      "answer": "C",
+      "explanation": "Vestirse is e→i in the yo form: me visto."
+    },
+    {
+      "type": "mc",
+      "stem": "Which sentence means 'I am going to get up early'?",
+      "choices": [
+        "Voy a me levantar temprano.",
+        "Voy a levantarme temprano.",
+        "Voy levantarme a temprano.",
+        "Voy a levantar me temprano."
+      ],
+      "answer": "B",
+      "explanation": "With ir a + infinitive, the pronoun attaches to the infinitive (levantarme) or goes before ir (me voy a levantar)."
+    },
+    {
+      "type": "ms",
+      "stem": "Which sentences use a reflexive verb correctly? Select all that apply.",
+      "choices": [
+        "Yo me ducho por la mañana.",
+        "Ellos se levanta a las seis.",
+        "Nosotros nos acostamos a las diez.",
+        "Tú te despiertas temprano."
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "Ellos needs se levantan. The other three sentences use the correct pronoun and verb form."
+    },
+    {
+      "type": "ms",
+      "stem": "Which verbs are reflexive? Select all that apply.",
+      "choices": [
+        "levantarse",
+        "comer",
+        "ducharse",
+        "llamarse"
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "Levantarse, ducharse and llamarse are reflexive. Comer is not."
+    },
+    {
+      "type": "match",
+      "stem": "Match each reflexive verb with its meaning.",
+      "pairs": [
+        [
+          "levantarse",
+          "to get up"
+        ],
+        [
+          "acostarse",
+          "to go to bed"
+        ],
+        [
+          "ducharse",
+          "to take a shower"
+        ],
+        [
+          "despedirse",
+          "to say goodbye"
+        ]
+      ]
+    },
+    {
+      "type": "mc",
+      "stem": "Which sentence is correct?",
+      "choices": [
+        "Mi madre se despierta a las seis.",
+        "Mi madre despierta se a las seis.",
+        "Mi madre se despiertan a las seis.",
+        "Mi madre despertarse a las seis."
+      ],
+      "answer": "A",
+      "explanation": "The pronoun se comes before the conjugated verb, and the verb agrees with mi madre: se despierta."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Mis padres ___ tarde los domingos. (acostarse)",
+      "choices": [
+        "se acuesta",
+        "se acostan",
+        "se acuestan",
+        "se acuesten"
+      ],
+      "answer": "C",
+      "explanation": "Mis padres is ellos, so the form is se acuestan. Acuesten is the subjunctive."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Yo ___ el abrigo porque hace frío. (ponerse)",
+      "choices": [
+        "me pongo",
+        "me pono",
+        "me pone",
+        "me pongas"
+      ],
+      "answer": "A",
+      "explanation": "Ponerse is irregular in the yo form: me pongo."
+    },
+    {
+      "type": "mc",
+      "stem": "Which verb means 'to wake up'?",
+      "choices": [
+        "acostarse",
+        "sentarse",
+        "llamarse",
+        "despertarse"
+      ],
+      "answer": "D",
+      "explanation": "Despertarse means to wake up (oneself). Despertar alone means to wake someone else."
+    },
+    {
+      "type": "mc",
+      "stem": "How do you say 'My name is Ana' in Spanish?",
+      "choices": [
+        "Yo llamo me Ana.",
+        "Me llamo Ana.",
+        "Me llamas Ana.",
+        "Llamo Ana."
+      ],
+      "answer": "B",
+      "explanation": "The reflexive phrase is me llamo, and the name follows: Me llamo Ana."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Nosotros ___ en el mar en verano. (bañarse)",
+      "choices": [
+        "nos bañas",
+        "nos baño",
+        "nos bañamos",
+        "se bañamos"
+      ],
+      "answer": "C",
+      "explanation": "Nosotros takes nos and the form bañamos: nos bañamos."
+    },
+    {
+      "type": "mc",
+      "stem": "How do you say 'I go to bed' in Spanish?",
+      "choices": [
+        "Me acuesto.",
+        "Me acueso.",
+        "Me acostar.",
+        "Acuesto me."
+      ],
+      "answer": "A",
+      "explanation": "Yo takes me and the o→ue form acuesto: me acuesto."
+    },
+    {
+      "type": "mc",
+      "stem": "Which reflexive pronoun is used with 'ellos'?",
+      "choices": [
+        "les",
+        "los",
+        "nos",
+        "se"
+      ],
+      "answer": "D",
+      "explanation": "Reflexive pronouns are me, te, se, nos, os, se. Ellos takes se."
+    },
+    {
+      "type": "mc",
+      "stem": "Complete the sentence: Nosotros ___ para la fiesta. (vestirse)",
+      "choices": [
+        "nos vestemos",
+        "nos vestimos",
+        "nos visten",
+        "nos visto"
+      ],
+      "answer": "B",
+      "explanation": "Vestirse is e→i, and the nosotros form keeps the i: nos vestimos."
+    },
+    {
+      "type": "short",
+      "stem": "Write the vosotros reflexive form of 'levantarse' in the present tense (two words).",
+      "answer": [
+        "os levantáis",
+        "os levantais"
+      ]
+    },
+    {
+      "type": "short",
+      "stem": "Write the vosotros form of 'vestirse' in the present tense (two words).",
+      "answer": [
+        "os vestís",
+        "os vestis"
+      ]
+    },
+    {
+      "type": "order",
+      "stem": "Put the steps of a morning routine in order.",
+      "items": [
+        "Me despierto a las siete.",
+        "Me levanto de la cama.",
+        "Me ducho.",
+        "Me visto.",
+        "Me voy a la escuela."
+      ]
+    },
+    {
+      "type": "tf",
+      "stem": "The verb 'acostarse' is a stem-changing verb, and its nosotros form is 'nos acostamos'.",
+      "answer": true,
+      "explanation": "Acostarse is o→ue in all forms except nosotros and vosotros: nos acostamos."
+    },
+    {
+      "type": "tf",
+      "stem": "'Yo me despierto a las siete' means 'I wake someone else up at seven.'",
+      "answer": false,
+      "explanation": "Despertarse means to wake up oneself. To wake someone else, use despertar without se."
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "In Spanish, describe your morning routine in four or five sentences. Use at least three reflexive verbs and at least one time expression, such as 'a las siete'.",
+      "explanation": "Full credit: at least three reflexive verbs correctly conjugated with the matching pronoun (me, te, se, nos, os); the reflexive pronoun placed before the conjugated verb or correctly attached to an infinitive; at least one time expression; correct subject-verb agreement."
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "In English, explain what a reflexive verb is. Then show the present-tense forms of 'levantarse' for all six subject pronouns.",
+      "explanation": "Full credit: explains that the subject both does and receives the action of a reflexive verb; lists me levanto, te levantas, se levanta, nos levantamos, os levantáis and se levantan; notes that the pronoun matches the subject."
+    }
+  ]
+}
