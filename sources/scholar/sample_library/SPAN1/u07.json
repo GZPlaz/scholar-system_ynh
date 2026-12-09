@@ -1,0 +1,33 @@
+{
+  "code": "SPAN1",
+  "unit": 7,
+  "title": "Places in town, ir and estar",
+  "summary": "Students name places in town, conjugate ir and estar in the present tense, and use a + el (al) and de + el (del) to say where they go and where things are.",
+  "questions": [
+    {"type": "mc", "stem": "Which form of ir matches the subject yo?", "choices": ["vas", "va", "voy", "van"], "answer": "C", "explanation": "The yo form of ir is voy, which is irregular."},
+    {"type": "mc", "stem": "Which form of estar matches the subject ellos?", "choices": ["estoy", "están", "estás", "estamos"], "answer": "B", "explanation": "The ellos form of estar is están, with an accent on the a."},
+    {"type": "mc", "stem": "Complete the sentence: Nosotros ___ al cine los viernes. (ir)", "choices": ["voy", "van", "va", "vamos"], "answer": "D", "explanation": "The nosotros form of ir is vamos."},
+    {"type": "mc", "stem": "Which word means 'library'?", "choices": ["el museo", "la farmacia", "la biblioteca", "el hospital"], "answer": "C", "explanation": "La biblioteca is the library, where you borrow books."},
+    {"type": "mc", "stem": "Which word means 'post office'?", "choices": ["el correo", "la plaza", "el mercado", "la estación"], "answer": "A", "explanation": "El correo is the post office. La plaza is the square."},
+    {"type": "mc", "stem": "Which word means 'pharmacy'?", "choices": ["el cine", "la escuela", "el banco", "la farmacia"], "answer": "D", "explanation": "La farmacia is where you buy medicine."},
+    {"type": "mc", "stem": "Which sentence means 'I am at the park'?", "choices": ["Voy en el parque.", "Estoy en el parque.", "Estás en el parque.", "Estamos en el parque."], "answer": "B", "explanation": "Use estar with yo (estoy) to say where you are."},
+    {"type": "mc", "stem": "Complete the question: ¿Dónde ___ el museo? (estar)", "choices": ["estoy", "estás", "están", "está"], "answer": "D", "explanation": "The él or ella form of estar is está, and it matches el museo."},
+    {"type": "mc", "stem": "Which sentence means 'I am going to the store'?", "choices": ["Voy a la tienda.", "Voy al tienda.", "Voy de la tienda.", "Estoy a la tienda."], "answer": "A", "explanation": "Use ir a plus the place. With la tienda, no contraction is needed: a la tienda."},
+    {"type": "mc", "stem": "Which phrase means 'to the park'?", "choices": ["a el parque", "en el parque", "al parque", "del parque"], "answer": "C", "explanation": "A + el contracts to al, so the phrase is al parque."},
+    {"type": "mc", "stem": "Complete the sentence: El banco está ___ de la tienda. (across from)", "choices": ["lejos", "enfrente", "dentro", "debajo"], "answer": "B", "explanation": "Enfrente de means across from or in front of."},
+    {"type": "mc", "stem": "Complete the sentence: Mi madre ___ en la farmacia ahora. (estar)", "choices": ["estoy", "estamos", "está", "están"], "answer": "C", "explanation": "Mi madre is a single person, so use the él or ella form, está."},
+    {"type": "mc", "stem": "Which sentence means 'We are going to the library'?", "choices": ["Vamos a la biblioteca.", "Estamos a la biblioteca.", "Estoy en la biblioteca.", "Estamos en la biblioteca."], "answer": "A", "explanation": "Vamos a la biblioteca uses ir a with the nosotros form. Estamos en means we are at."},
+    {"type": "mc", "stem": "Complete the question: ¿Adónde ___ ellos los sábados? (ir)", "choices": ["van", "vamos", "vas", "voy"], "answer": "A", "explanation": "The ellos form of ir is van."},
+    {"type": "tf", "stem": "The contraction del is formed from de + el.", "answer": true, "explanation": "When de comes before el, the two words join to form del, as in del parque."},
+    {"type": "tf", "stem": "The yo form of estar is estás.", "answer": false, "explanation": "The yo form is estoy. Estás is the tú form."},
+    {"type": "tf", "stem": "The verb estar is used to say where people or things are located.", "answer": true, "explanation": "Estar is used for location, as in La escuela está cerca del parque."},
+    {"type": "ms", "stem": "Which of these are places in town? Select all that apply.", "choices": ["el mercado", "el libro", "la plaza", "la mesa"], "answer": ["A", "C"], "explanation": "El mercado (market) and la plaza (square) are places in town. El libro is a book and la mesa is a table."},
+    {"type": "ms", "stem": "Which forms of ir are correct with nosotros or ellos? Select all that apply.", "choices": ["vamos", "van", "voy", "va"], "answer": ["A", "B"], "explanation": "Nosotros takes vamos and ellos takes van. Voy is the yo form, and va is the él, ella or usted form."},
+    {"type": "short", "stem": "What is the Spanish word for 'station', such as a train station?", "answer": ["estación", "estacion"], "explanation": "Estación has an accent mark on the ó."},
+    {"type": "short", "stem": "What is the Spanish question word for 'where'?", "answer": ["dónde", "donde"], "explanation": "Dónde has an accent mark on the ó when used in a question."},
+    {"type": "match", "stem": "Match each place with its English meaning.", "pairs": [["el banco", "bank"], ["la farmacia", "pharmacy"], ["el cine", "movie theater"], ["la biblioteca", "library"]]},
+    {"type": "order", "stem": "Put the present-tense forms of ir in order from yo to ellos.", "items": ["voy", "vas", "va", "vamos", "van"]},
+    {"type": "essay", "points": 4, "stem": "Write 3 to 4 Spanish sentences that tell where you are going this weekend and with whom. Use ir a plus a place, and include at least one contraction (al or del).", "explanation": "Full credit: 3 to 4 grammatical Spanish sentences; the form of ir matches the subject; a + el is written as al and the place nouns have the correct article; accent marks are used where required."},
+    {"type": "essay", "points": 4, "stem": "Write 3 to 4 Spanish sentences that describe where your school is in your town. Use estar and at least two location phrases such as cerca de, lejos de or enfrente de.", "explanation": "Full credit: 3 to 4 grammatical Spanish sentences; estar is used with the correct subject form (está or están); at least two location phrases are used correctly; any de + el combination is written as del."}
+  ]
+}

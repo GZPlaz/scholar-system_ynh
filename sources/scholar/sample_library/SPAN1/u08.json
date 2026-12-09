@@ -1,0 +1,33 @@
+{
+  "code": "SPAN1",
+  "unit": 8,
+  "title": "Clothing and shopping",
+  "summary": "Students name clothing items, colors and shopping words, ask how much something costs, and make adjectives agree with the nouns they describe.",
+  "questions": [
+    {"type": "mc", "stem": "Which word means 'shirt'?", "choices": ["las botas", "la camisa", "los calcetines", "el sombrero"], "answer": "B", "explanation": "La camisa is a shirt. Las botas are boots."},
+    {"type": "mc", "stem": "Which word means 'shoes'?", "choices": ["los zapatos", "la bufanda", "el vestido", "las botas"], "answer": "A", "explanation": "Los zapatos are shoes. La bufanda is a scarf and el vestido is a dress."},
+    {"type": "mc", "stem": "Which word means 'cheap'?", "choices": ["barato", "caro", "grande", "rojo"], "answer": "A", "explanation": "Barato means cheap or inexpensive. Caro means expensive."},
+    {"type": "mc", "stem": "Which word means 'expensive'?", "choices": ["barato", "pequeño", "caro", "azul"], "answer": "C", "explanation": "Caro means expensive. Barato means cheap."},
+    {"type": "mc", "stem": "Which word means 'fitting room'?", "choices": ["el descuento", "la talla", "el probador", "la tarjeta"], "answer": "C", "explanation": "El probador is the place where you try on clothes."},
+    {"type": "mc", "stem": "Which sentence means 'I need a jacket'?", "choices": ["Necesitas una chaqueta.", "Necesito una chaqueta.", "Necesita unas chaqueta.", "Necesitamos una chaqueta."], "answer": "B", "explanation": "Necesito is the yo form of necesitar. Una chaqueta is singular and feminine."},
+    {"type": "mc", "stem": "Complete the question: ¿Cuánto ___ el suéter? (costar)", "choices": ["cuestan", "cuesta", "cuestas", "costamos"], "answer": "B", "explanation": "Cuesta is used with a singular item, el suéter."},
+    {"type": "mc", "stem": "Complete the question: ¿Cuánto ___ los zapatos? (costar)", "choices": ["cuesta", "cuesto", "cuestan", "cuestas"], "answer": "C", "explanation": "Cuestan is used with a plural item, los zapatos."},
+    {"type": "mc", "stem": "Complete the sentence: La camisa es ___. (red)", "choices": ["roja", "rojo", "rojas", "rojos"], "answer": "A", "explanation": "Camisa is feminine and singular, so the adjective ends in -a: roja."},
+    {"type": "mc", "stem": "Which phrase means 'the white socks'?", "choices": ["el calcetín blanco", "las calcetines blancos", "los calcetines blanco", "los calcetines blancos"], "answer": "D", "explanation": "Calcetines is masculine and plural, so use los and blancos. El calcetín blanco means the white sock."},
+    {"type": "mc", "stem": "Which sentence means 'I wear a green T-shirt'?", "choices": ["Llevas una camiseta verde.", "Llevo un camiseta verde.", "Llevo una camiseta verde.", "Llevo una camiseta verdes."], "answer": "C", "explanation": "Llevo is the yo form of llevar, and una camiseta verde agrees in gender and number."},
+    {"type": "mc", "stem": "Which place is best for buying clothes?", "choices": ["la tienda de ropa", "la biblioteca", "el hospital", "el parque"], "answer": "A", "explanation": "La tienda de ropa is a clothing store. Ropa means clothing."},
+    {"type": "mc", "stem": "How do you ask 'How much does it cost?'", "choices": ["¿Dónde está?", "¿Cuánto cuesta?", "¿Qué hora es?", "¿Cómo estás?"], "answer": "B", "explanation": "¿Cuánto cuesta? asks for the price."},
+    {"type": "mc", "stem": "Which verb means 'to try on'?", "choices": ["pagar", "comprar", "llevar", "probarse"], "answer": "D", "explanation": "Probarse means to try on clothing. Pagar means to pay."},
+    {"type": "tf", "stem": "The word la talla means 'size' when you shop for clothes.", "answer": true, "explanation": "La talla is the size of a piece of clothing, such as talla mediana."},
+    {"type": "tf", "stem": "The word los pantalones is a feminine plural noun.", "answer": false, "explanation": "Pantalones is masculine, so it uses los and its adjectives end in -os."},
+    {"type": "tf", "stem": "In the phrase los zapatos blancos, the adjective blancos ends in -os because zapatos is masculine and plural.", "answer": true, "explanation": "Adjectives match the noun they describe, so masculine plural nouns take -os."},
+    {"type": "ms", "stem": "Which of these are clothing items? Select all that apply.", "choices": ["la bufanda", "el abrigo", "la mesa", "la tienda"], "answer": ["A", "B"], "explanation": "La bufanda (scarf) and el abrigo (coat) are clothing. La mesa is a table and la tienda is a store."},
+    {"type": "ms", "stem": "Which of these words are colors? Select all that apply.", "choices": ["azul", "barato", "gris", "probarse"], "answer": ["A", "C"], "explanation": "Azul (blue) and gris (gray) are colors. Barato means cheap and probarse means to try on."},
+    {"type": "short", "stem": "What is the Spanish word for 'sweater'?", "answer": ["suéter", "sueter"], "explanation": "Suéter has an accent mark on the é."},
+    {"type": "short", "stem": "What is the Spanish word for 'belt'?", "answer": ["cinturón", "cinturon"], "explanation": "Cinturón has an accent mark on the ó."},
+    {"type": "match", "stem": "Match each clothing item with its English meaning.", "pairs": [["la camisa", "shirt"], ["los zapatos", "shoes"], ["el abrigo", "coat"], ["la falda", "skirt"]]},
+    {"type": "order", "stem": "Put these steps of shopping for clothes in order, first to last.", "items": ["Buscar la talla", "Probarse la ropa", "Pagar en la caja", "Llevar la ropa a casa"]},
+    {"type": "essay", "points": 4, "stem": "Describe an outfit you like in 3 to 4 Spanish sentences. Name at least three clothing items with colors that agree in gender and number, and say how much one item costs.", "explanation": "Full credit: 3 to 4 grammatical Spanish sentences; at least three clothing words with the correct article (el, la, los, las); colors agree with the gender and number of their nouns; the price question or answer (¿Cuánto cuesta...? or Cuesta... dólares) is correct."},
+    {"type": "essay", "points": 4, "stem": "Write 3 to 4 Spanish sentences about a shopping trip. Say where you go, what you need to buy, and what you do in the probador.", "explanation": "Full credit: 3 to 4 grammatical Spanish sentences; the verbs (for example, necesito, voy or me pruebo) match their subjects; at least one place or store word has the correct article; probador or probarse is used accurately; accent marks are used where needed."}
+  ]
+}

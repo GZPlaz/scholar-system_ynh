@@ -1,0 +1,33 @@
+{
+  "code": "SPAN1",
+  "unit": 6,
+  "title": "Food and present-tense -ar, -er, -ir verbs",
+  "summary": "Students name common foods and drinks and conjugate regular -ar, -er and -ir verbs in the present tense.",
+  "questions": [
+    {"type": "mc", "stem": "Which form of the verb hablar matches the subject yo?", "choices": ["hablas", "hablo", "habla", "hablan"], "answer": "B", "explanation": "The yo form of most -ar verbs ends in -o: hablo."},
+    {"type": "mc", "stem": "Complete the sentence: Nosotros ___ tacos los sábados. (comer)", "choices": ["comen", "como", "comemos", "comes"], "answer": "C", "explanation": "The nosotros form of -er verbs ends in -emos: comemos."},
+    {"type": "mc", "stem": "Which form of vivir matches the subject ellos?", "choices": ["vivo", "vivimos", "viven", "vives"], "answer": "C", "explanation": "The ellos form of -ir verbs ends in -en: viven."},
+    {"type": "mc", "stem": "Which word means 'bread'?", "choices": ["la leche", "el queso", "la sopa", "el pan"], "answer": "D", "explanation": "El pan means bread. La leche is milk and el queso is cheese."},
+    {"type": "mc", "stem": "Which sentence means 'I drink milk'?", "choices": ["Bebe leche.", "Bebo leche.", "Bebes leche.", "Bebemos leche."], "answer": "B", "explanation": "Bebo is the yo form of beber, and leche means milk."},
+    {"type": "mc", "stem": "Which verb means 'to eat'?", "choices": ["beber", "vivir", "comer", "hablar"], "answer": "C", "explanation": "Comer means to eat. Beber means to drink."},
+    {"type": "mc", "stem": "Which form of escribir is correct for tú?", "choices": ["escribe", "escribes", "escribo", "escribimos"], "answer": "B", "explanation": "The tú form of -ir verbs ends in -es: escribes."},
+    {"type": "mc", "stem": "Complete the sentence: Ella ___ la puerta de la cocina. (abrir)", "choices": ["abro", "abre", "abres", "abren"], "answer": "B", "explanation": "With ella, the form of abrir is abre."},
+    {"type": "mc", "stem": "Which verb is an -ir verb?", "choices": ["cocinar", "aprender", "comprar", "compartir"], "answer": "D", "explanation": "Compartir ends in -ir. Cocinar and comprar end in -ar, and aprender ends in -er."},
+    {"type": "mc", "stem": "Which sentence is correct?", "choices": ["Yo como una manzana.", "Yo como unas manzana.", "Yo comes una manzana.", "Yo come una manzana."], "answer": "A", "explanation": "Yo takes como, and una manzana is singular and feminine."},
+    {"type": "mc", "stem": "Complete the sentence: Juan ___ jugo de naranja con el desayuno. (beber)", "choices": ["bebo", "bebemos", "beben", "bebe"], "answer": "D", "explanation": "The él form of beber is bebe, which matches Juan."},
+    {"type": "mc", "stem": "Complete the sentence: Nosotros ___ la lección en la clase. (aprender)", "choices": ["aprendo", "aprendes", "aprendemos", "aprenden"], "answer": "C", "explanation": "The nosotros form of aprender is aprendemos."},
+    {"type": "mc", "stem": "Complete the sentence: Ellos ___ mucha verdura. (comer)", "choices": ["comen", "come", "comemos", "como"], "answer": "A", "explanation": "The ellos form of comer is comen."},
+    {"type": "mc", "stem": "Which sentence means 'We live in a big city'?", "choices": ["Nosotros vivimos en una ciudad grande.", "Nosotros vivo en una ciudad grande.", "Nosotros viven en una ciudad grande.", "Nosotros vives en una ciudad grande."], "answer": "A", "explanation": "The nosotros form of vivir is vivimos."},
+    {"type": "tf", "stem": "The yo form of the verb comer is como.", "answer": true, "explanation": "Yo forms of -er verbs end in -o, so comer becomes como."},
+    {"type": "tf", "stem": "The tú form of the verb vivir is vivo.", "answer": false, "explanation": "Vivo is the yo form. The tú form is vives."},
+    {"type": "tf", "stem": "In Spanish, la carne means meat and el pescado means fish as a food.", "answer": true, "explanation": "La carne is meat, and el pescado is fish that you eat."},
+    {"type": "ms", "stem": "Which of the following are foods or drinks? Select all that apply.", "choices": ["la leche", "el libro", "el queso", "la ventana"], "answer": ["A", "C"], "explanation": "La leche (milk) and el queso (cheese) are foods or drinks. El libro is a book and la ventana is a window."},
+    {"type": "ms", "stem": "Which of these verb forms are yo forms in the present tense? Select all that apply.", "choices": ["hablo", "comes", "vivo", "bebemos"], "answer": ["A", "C"], "explanation": "Hablo and vivo end in -o, the yo ending. Comes is a tú form, and bebemos is a nosotros form."},
+    {"type": "short", "stem": "What is the Spanish word for 'sugar'?", "answer": ["azúcar", "azucar"], "explanation": "Azúcar has an accent mark on the ú."},
+    {"type": "short", "stem": "What is the Spanish word for 'ham'?", "answer": ["jamón", "jamon"], "explanation": "Jamón has an accent mark on the ó."},
+    {"type": "match", "stem": "Match each food with its English meaning.", "pairs": [["el pan", "bread"], ["la leche", "milk"], ["el pollo", "chicken"], ["el queso", "cheese"]]},
+    {"type": "order", "stem": "Put these meals in the order people usually eat them during the day, earliest first.", "items": ["el desayuno", "el almuerzo", "la merienda", "la cena"]},
+    {"type": "essay", "points": 4, "stem": "Write 3 to 4 sentences in Spanish describing what you eat and drink for breakfast. Use at least two different present-tense verbs from the -ar, -er and -ir groups, and include at least one food word with its article.", "explanation": "Full credit: 3 to 4 grammatical Spanish sentences; each verb form matches its subject (for example, yo como or tú bebes); food words have the correct article (el, la, los, las) and agree in number; at least two verbs come from different conjugation groups."},
+    {"type": "essay", "points": 4, "stem": "Write a short Spanish paragraph of 3 to 4 sentences about what your family eats together for dinner. Use comer or beber at least once with a plural subject such as nosotros or ellos.", "explanation": "Full credit: 3 to 4 grammatical Spanish sentences; the plural verb form is correct (for example, comemos or comen); food nouns have the right article and agree in number; accent marks are used where needed."}
+  ]
+}
