@@ -1,0 +1,33 @@
+{
+  "code": "SPAN2",
+  "unit": 9,
+  "title": "Health and the body",
+  "summary": "Students name parts of the body and common illnesses in Spanish, describe pain with doler (me duele, me duelen), and give health advice.",
+  "questions": [
+    {"type": "mc", "stem": "Which body part is 'la rodilla'?", "choices": ["the elbow", "the ankle", "the wrist", "the knee"], "answer": "D", "explanation": "La rodilla is the knee. The elbow is el codo."},
+    {"type": "mc", "stem": "Which Spanish word means 'the stomach'?", "choices": ["el estómago", "la garganta", "la nariz", "el corazón"], "answer": "A", "explanation": "El estómago is the stomach. La garganta is the throat, and el corazón is the heart."},
+    {"type": "mc", "stem": "Complete the sentence: Me ____ la cabeza.", "choices": ["duelen", "dolor", "duele", "tengo"], "answer": "C", "explanation": "Doler agrees with the body part that hurts. La cabeza is singular, so use duele: Me duele la cabeza (my head hurts)."},
+    {"type": "mc", "stem": "Complete the sentence: Me ____ los pies.", "choices": ["duele", "duelen", "dueles", "duelo"], "answer": "B", "explanation": "Los pies is plural, so the verb is duelen: Me duelen los pies (my feet hurt)."},
+    {"type": "mc", "stem": "Which sentence means 'I have a cold'?", "choices": ["Tengo frío.", "Tengo un resfriado.", "Tengo hambre.", "Tengo sed."], "answer": "B", "explanation": "Tengo un resfriado means 'I have a cold.' Tengo frío means 'I am cold.'"},
+    {"type": "mc", "stem": "Complete the sentence: Juan ____ fiebre. (Juan has a fever.)", "choices": ["tiene", "tienes", "tener", "tengo"], "answer": "A", "explanation": "Juan is he, so use the third-person singular tiene: Juan tiene fiebre."},
+    {"type": "mc", "stem": "Where do you buy medicine?", "choices": ["la biblioteca", "la farmacia", "el gimnasio", "la escuela"], "answer": "B", "explanation": "You buy medicine at la farmacia, the pharmacy."},
+    {"type": "mc", "stem": "Complete the sentence: Necesito ver a un ____ porque estoy enfermo.", "choices": ["médico", "músico", "público", "mecánico"], "answer": "A", "explanation": "Un médico is a doctor. Músico is musician, público is public or audience, and mecánico is mechanic."},
+    {"type": "mc", "stem": "Which sentence means 'My throat hurts'?", "choices": ["Me duelen la garganta.", "Me duele el garganta.", "Me gusta la garganta.", "Me duele la garganta."], "answer": "D", "explanation": "Garganta is feminine singular, so use la garganta with duele: Me duele la garganta."},
+    {"type": "mc", "stem": "Which verb means 'to sleep'?", "choices": ["despertar", "ayudar", "dormir", "comer"], "answer": "C", "explanation": "Dormir means 'to sleep.' Despertar means 'to wake up.'"},
+    {"type": "mc", "stem": "Which statement means 'I have a headache'?", "choices": ["Tengo dolor de cabeza.", "Tengo la cabeza dolor.", "Me duelo la cabeza.", "Estoy dolor de cabeza."], "answer": "A", "explanation": "The phrase tener dolor de cabeza means 'to have a headache.' The other options are not correct Spanish."},
+    {"type": "mc", "stem": "Complete the sentence: A mi hermano ____ los oídos. (My brother's ears hurt.)", "choices": ["me duelen", "le duele", "le duelen", "lo duelen"], "answer": "C", "explanation": "A mi hermano is the indirect object (le), and los oídos is plural, so the verb is duelen: A mi hermano le duelen los oídos."},
+    {"type": "mc", "stem": "Which recommendation helps a person stay healthy?", "choices": ["Comer solo dulces.", "No beber agua.", "Fumar para relajarse.", "Dormir ocho horas cada noche."], "answer": "D", "explanation": "Getting enough sleep is a healthy habit. The other options describe unhealthy habits."},
+    {"type": "mc", "stem": "Which body part is 'los ojos'?", "choices": ["the ears", "the eyes", "the teeth", "the lips"], "answer": "B", "explanation": "Los ojos means 'the eyes.' Los oídos means 'the ears.'"},
+    {"type": "tf", "stem": "In 'Me duele la rodilla', the verb duele agrees with la rodilla, which is singular.", "answer": true, "explanation": "Doler agrees with the thing that hurts. La rodilla is singular, so the verb is duele."},
+    {"type": "tf", "stem": "The sentence 'Tengo dolor de estómago' means 'I am hungry.'", "answer": false, "explanation": "Tengo dolor de estómago means 'I have a stomachache.' I am hungry is Tengo hambre."},
+    {"type": "tf", "stem": "The noun nariz (nose) is masculine.", "answer": false, "explanation": "Nariz is feminine: la nariz."},
+    {"type": "ms", "stem": "Which sentences are correct? Select all that apply.", "choices": ["Me duele el brazo.", "Me duelen los brazos.", "Me duelen el brazo.", "Me duele los brazos."], "answer": ["A", "B"], "explanation": "Brazo is singular and brazos is plural, so the verb must match: Me duele el brazo and Me duelen los brazos. The other two mismatch the verb and the noun."},
+    {"type": "ms", "stem": "Which body parts come in pairs? Select all that apply.", "choices": ["los ojos", "la nariz", "las manos", "el corazón"], "answer": ["A", "C"], "explanation": "Eyes and hands come in pairs. The nose and the heart are single body parts."},
+    {"type": "short", "stem": "Write the Spanish word for 'heart'.", "answer": ["corazón", "corazon"], "explanation": "Corazón is the Spanish word for heart. The accent mark is on the o."},
+    {"type": "short", "stem": "Write the Spanish word for 'back' (the part of the body).", "answer": ["espalda"], "explanation": "La espalda is the back of the body."},
+    {"type": "match", "stem": "Match each Spanish body part with its English name.", "pairs": [["la mano", "hand"], ["el pie", "foot"], ["la boca", "mouth"], ["el brazo", "arm"]]},
+    {"type": "order", "stem": "Put these body parts in order from the top of the body to the bottom.", "items": ["la cabeza", "los ojos", "la boca", "el estómago", "los pies"]},
+    {"type": "essay", "points": 4, "stem": "Explain how doler works, using 'Me duele la cabeza' and 'Me duelen los pies'. Identify the indirect object pronoun and explain why the verb changes form.", "explanation": "Full credit: explains that doler works like gustar, with the indirect object pronoun me showing who is in pain. The verb agrees with the body part that hurts: duele for the singular la cabeza and duelen for the plural los pies."},
+    {"type": "essay", "points": 4, "stem": "In Spanish, write two sentences giving health advice to a friend who has a fever. Use one tú command and one correct form of tener or doler.", "explanation": "Full credit: two grammatically correct Spanish sentences with correct accents. One uses a tú command such as descansa or bebe, and the other uses a correct form of tener (tienes fiebre) or doler. The advice fits the situation."}
+  ]
+}
