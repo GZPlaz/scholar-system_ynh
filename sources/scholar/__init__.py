@@ -446,6 +446,24 @@ def _register_cli(app):
         db.session.commit()
         click.echo(secret)
 
+    @app.cli.command("load-samples")
+    @click.argument("codes", nargs=-1)
+    @click.option("--no-exams", is_flag=True, help="Only standards and questions, no sample courses and exams")
+    def load_samples(codes, no_exams):
+        """Load the sample library (all courses, or the given course codes such as ALG1 BIO)."""
+        from . import samples
+        from .models import User
+
+        owner = User.query.filter_by(role="admin").order_by(User.id).first()
+        wanted = [c.upper() for c in codes] or list(samples.catalog())
+        unknown = [c for c in wanted if c not in samples.catalog()]
+        if unknown:
+            raise click.UsageError("Unknown course code(s): " + ", ".join(unknown) + ". Known: " + ", ".join(samples.catalog()))
+        for code in wanted:
+            counts = samples.load_course(code, owner, exams=not no_exams)
+            db.session.commit()
+            click.echo(f"{code}: {counts['units']} unit(s), {counts['questions']} question(s), {counts['exams']} exam(s) added.")
+
     @app.cli.command("seed-demo")
     def seed_demo():
         """Load a small demo course with standards, questions and students."""

@@ -1,0 +1,33 @@
+{
+  "code": "ALG2",
+  "unit": 8,
+  "title": "Trigonometric functions and the unit circle",
+  "summary": "Students use radian measure and the unit circle to evaluate trigonometric functions, and graph and transform sine and cosine functions.",
+  "questions": [
+    {"type": "mc", "stem": "What is sin(π/6)?", "choices": ["1/2", "√3/2", "1", "√2/2"], "answer": "A", "explanation": "On the unit circle, the point at angle π/6 has a y-coordinate of 1/2."},
+    {"type": "mc", "stem": "What is cos(π/3)?", "choices": ["√3/2", "1/2", "0", "−1/2"], "answer": "B", "explanation": "The point at angle π/3 on the unit circle is (1/2, √3/2), so cos(π/3) = 1/2."},
+    {"type": "tf", "stem": "The radian measure of 180° is π radians.", "answer": true, "explanation": "A half-turn is π radians, so 180° = π radians."},
+    {"type": "mc", "stem": "Convert 135° to radians.", "choices": ["3π/4", "2π/3", "5π/4", "π/4"], "answer": "A", "explanation": "135 · π/180 = 3π/4."},
+    {"type": "mc", "stem": "What is the amplitude of y = 4 sin(2x)?", "choices": ["2", "4", "π", "8"], "answer": "B", "explanation": "The amplitude is |A| = 4. The 2 inside the sine changes the period, not the amplitude."},
+    {"type": "ms", "stem": "Which statements about y = cos(3x) are true? Select all that apply.", "choices": ["The period is 2π/3", "The amplitude is 3", "The period is 3", "The amplitude is 1"], "answer": ["A", "D"], "explanation": "The period is 2π/3 and the amplitude is 1. Multiplying x by 3 shortens the period but does not change the amplitude."},
+    {"type": "ms", "stem": "Which angles θ, with 0 ≤ θ < 2π, have sin θ = 0? Select all that apply.", "choices": ["0", "π/2", "π", "3π/2"], "answer": ["A", "C"], "explanation": "sin 0 = 0 and sin π = 0. sin(π/2) = 1 and sin(3π/2) = −1."},
+    {"type": "mc", "stem": "What is tan(π/4)?", "choices": ["0", "1", "√3", "undefined"], "answer": "B", "explanation": "tan θ = sin θ / cos θ = (√2/2)/(√2/2) = 1."},
+    {"type": "numeric", "stem": "A Ferris wheel has radius 20 meters and makes one full turn every 40 seconds. How far, in meters, does a rider travel along the circle in 10 seconds? Round to the nearest hundredth (use π ≈ 3.14159).", "answer": 31.42, "tolerance": 0.01, "explanation": "The rider travels a quarter turn, θ = π/2, so the arc length is rθ = 20(π/2) = 10π ≈ 31.42 meters."},
+    {"type": "mc", "stem": "What is sin(5π/6)?", "choices": ["1/2", "−1/2", "√3/2", "−√3/2"], "answer": "A", "explanation": "5π/6 is in Quadrant II, where sine is positive, and its reference angle is π/6, so sin(5π/6) = 1/2."},
+    {"type": "mc", "stem": "What is cos(7π/4)?", "choices": ["√2/2", "−√2/2", "−√3/2", "√3/2"], "answer": "A", "explanation": "7π/4 is in Quadrant IV, where cosine is positive. Its reference angle is π/4, so cos(7π/4) = √2/2."},
+    {"type": "tf", "stem": "sin^2 θ + cos^2 θ = 1 for every angle θ.", "answer": true, "explanation": "This is the Pythagorean identity: the point (cos θ, sin θ) lies on the unit circle, x^2 + y^2 = 1."},
+    {"type": "mc", "stem": "How is the graph of y = sin(x − π/2) shifted compared with the graph of y = sin x?", "choices": ["Left π/2", "Right π/2", "Up π/2", "Down π/2"], "answer": "B", "explanation": "Subtracting π/2 inside the function shifts the graph right by π/2."},
+    {"type": "mc", "stem": "What is the midline of y = 2 cos x + 3?", "choices": ["y = 2", "y = 3", "y = 0", "y = 5"], "answer": "B", "explanation": "The midline is the vertical shift, so it is y = 3."},
+    {"type": "mc", "stem": "Which values of x, with 0 ≤ x < 2π, satisfy sin x = √2/2?", "choices": ["π/4 only", "π/4 and 3π/4", "π/3 and 2π/3", "π/4 and 5π/4"], "answer": "B", "explanation": "Sine equals √2/2 at π/4 in Quadrant I and at 3π/4 in Quadrant II. At 5π/4 sine is negative."},
+    {"type": "mc", "stem": "What is tan(5π/6)?", "choices": ["√3/3", "−√3/3", "√3", "−√3"], "answer": "B", "explanation": "sin(5π/6) = 1/2 and cos(5π/6) = −√3/2, so tan = (1/2)/(−√3/2) = −1/√3 = −√3/3."},
+    {"type": "short", "stem": "What is the period of the tangent function y = tan x? Give your answer in terms of π.", "answer": ["π", "pi"], "explanation": "The tangent repeats every π radians, while sine and cosine repeat every 2π."},
+    {"type": "match", "stem": "Match each function with its period.", "pairs": [["y = sin x", "2π"], ["y = tan x", "π"], ["y = sin(4x)", "π/2"], ["y = cos(x/2)", "4π"]]},
+    {"type": "order", "stem": "Put the steps for solving 2 sin θ = 1 for 0 ≤ θ < 2π in order.", "items": ["Divide both sides by 2: sin θ = 1/2", "Find the reference angle: π/6", "Sine is positive in Quadrants I and II", "Solutions: θ = π/6 and θ = 5π/6"]},
+    {"type": "essay", "points": 4, "stem": "Explain why the coordinates of a point on the unit circle at angle θ are (cos θ, sin θ). Use the angle π/3 as an example.", "explanation": "Full credit: notes that the point is 1 unit from the origin, so the right triangle formed with the x-axis has hypotenuse 1; explains that cos θ and sin θ are the horizontal and vertical legs; and shows that π/3 gives (1/2, √3/2)."},
+    {"type": "essay", "points": 4, "stem": "The function y = 3 sin(2x) is graphed. Explain how to find its amplitude, period and the length of one cycle, and how each relates to the equation.", "explanation": "Full credit: the amplitude is |A| = 3, the maximum height above the midline; the period is 2π/B = π, which is the length of one full cycle; and A changes the height of the graph while B changes its horizontal stretch."},
+    {"type": "tf", "stem": "The cosine function is even, so cos(−x) = cos x for every x.", "answer": true, "explanation": "The graph of cosine is symmetric about the y-axis."},
+    {"type": "mc", "stem": "What is 300° in radians?", "choices": ["5π/3", "3π/5", "5π/6", "7π/6"], "answer": "A", "explanation": "300 · π/180 = 5π/3."},
+    {"type": "mc", "stem": "If sin θ = 3/5 and θ is in Quadrant II, what is cos θ?", "choices": ["4/5", "−4/5", "3/4", "−3/5"], "answer": "B", "explanation": "sin^2 θ + cos^2 θ = 1 gives cos^2 θ = 16/25, so cos θ = ±4/5. Cosine is negative in Quadrant II, so cos θ = −4/5."},
+    {"type": "mc", "stem": "The graph of y = sin x is shifted up 2 units. Which equation describes the new graph?", "choices": ["y = sin(x + 2)", "y = sin x + 2", "y = sin x − 2", "y = 2 sin x"], "answer": "B", "explanation": "A vertical shift adds the amount to the whole function."}
+  ]
+}

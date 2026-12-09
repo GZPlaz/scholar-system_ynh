@@ -96,6 +96,14 @@ On a course's **Student growth** tab, create a plan: choose the pre-test and pos
 - **Trends** (course tab): every student's score on each test in order, the change per test, and whether they are rising, steady or falling (3 points or more per test). Filter to “falling” to see who needs attention; CSV available.
 - **My progress** (test portal): students see their standards levels and test scores in the course (only from tests whose results they may already see) and set goals (“reach 85% on ALG.2”). Teachers see the goals on the student report and the trends page.
 
+### Sample library
+
+**Administration → Sample library** offers ready-made content for the courses of a typical U.S. public high school: Algebra 1, Geometry, Algebra 2, Precalculus, Calculus, Statistics, Biology, Chemistry, Physics, Earth and Space Science, English 9 to 12, U.S. History, World History, U.S. Government and Civics, Economics, World Geography, Spanish 1 and 2, Computer Science Principles, Personal Finance and Health. Each unit of each course has 25 questions (14 multiple choice, 3 true/false, 2 select-all, 2 short or numeric answer, a matching and an ordering question, and 2 essays) and 3 exams (Quiz A and Quiz B, which share no questions, and a Unit test with all 25).
+
+Tick the courses and click **Load**. For each unit Scholar adds a standard (for example `ALG1.U02`), the questions to the shared question bank and, in a sample course (`SAMPLE-ALG1`), the three exams as drafts. Teachers open an exam, **Duplicate** it into their own course and adjust it, or pick questions from the bank. Loading again never makes copies. From the command line: `flask load-samples` (everything) or `flask load-samples ALG1 BIO`.
+
+The questions were written by an AI model (Claude Haiku) and checked automatically for format and answer-key shape, and spot-checked by hand. Read them before using them in a graded test, and fix any key you disagree with: Scholar re-scores attempts when a key changes.
+
 ### Retakes after the test
 
 Under an assessment's **Settings → Retakes**, choose:

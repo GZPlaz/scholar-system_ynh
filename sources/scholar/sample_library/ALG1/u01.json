@@ -1,0 +1,33 @@
+{
+  "code": "ALG1",
+  "unit": 1,
+  "title": "Foundations of algebra: expressions, order of operations and properties",
+  "summary": "Students evaluate and simplify algebraic expressions using the order of operations, combine like terms, and apply the properties of real numbers.",
+  "questions": [
+    {"type": "mc", "stem": "Evaluate 3 + 4 × 2.", "choices": ["14", "24", "11", "10"], "answer": "C", "explanation": "Multiply first: 4 × 2 = 8, then add 3 to get 11."},
+    {"type": "mc", "stem": "Which expression is equivalent to 2(x + 5)?", "choices": ["2x + 5", "x + 10", "2x + 7", "2x + 10"], "answer": "D", "explanation": "The distributive property gives 2(x + 5) = 2x + 10."},
+    {"type": "mc", "stem": "Simplify 4x + 3x.", "choices": ["12x", "7x", "7x^2", "x^7"], "answer": "B", "explanation": "Like terms have the same variable part, so add the coefficients: 4 + 3 = 7, giving 7x."},
+    {"type": "mc", "stem": "Which term is the constant in 3x^2 + 5x − 9?", "choices": ["3", "5", "x", "−9"], "answer": "D", "explanation": "A constant term has no variable, so −9 is the constant term."},
+    {"type": "tf", "stem": "The expression 3(x + 2) is equivalent to 3x + 6.", "answer": true, "explanation": "Multiply 3 by each term inside the parentheses: 3 × x = 3x and 3 × 2 = 6."},
+    {"type": "tf", "stem": "In the expression 5x + 7, the 7 is a coefficient.", "answer": false, "explanation": "The 7 is a constant term. The coefficient is the number multiplying a variable, which is 5 in this expression."},
+    {"type": "tf", "stem": "The value of 6 ÷ 2 · 3 is 1.", "answer": false, "explanation": "Multiplication and division are done left to right: 6 ÷ 2 = 3, then 3 × 3 = 9."},
+    {"type": "ms", "stem": "Which expressions are equivalent to 2x + 6? Select all that apply.", "choices": ["2(x + 3)", "x + 6 + x", "2x + 3", "6 + 2x"], "answer": ["A", "B", "D"], "explanation": "2(x + 3) and 6 + 2x are equal by the distributive and commutative properties, and x + 6 + x combines to 2x + 6. The expression 2x + 3 is not equal."},
+    {"type": "ms", "stem": "Which of these are terms of 4x + 2y − 7? Select all that apply.", "choices": ["4x", "2y", "−7", "4x + 2y"], "answer": ["A", "B", "C"], "explanation": "Terms are separated by addition or subtraction, so 4x, 2y and −7 are terms. The sum 4x + 2y is not a single term."},
+    {"type": "mc", "stem": "Which property is shown by 3 × (4 × 5) = (3 × 4) × 5?", "choices": ["Associative property of multiplication", "Commutative property of multiplication", "Distributive property", "Identity property of multiplication"], "answer": "A", "explanation": "The grouping changes but the order of the numbers does not, which is the associative property."},
+    {"type": "mc", "stem": "Evaluate 10 − 2^2 × 3 + 6 ÷ 3.", "choices": ["−4", "6", "0", "4"], "answer": "C", "explanation": "Exponent first: 2^2 = 4. Then 4 × 3 = 12 and 6 ÷ 3 = 2, so 10 − 12 + 2 = 0."},
+    {"type": "mc", "stem": "Evaluate 2x^2 − 3x + 1 when x = −2.", "choices": ["15", "3", "−1", "−15"], "answer": "A", "explanation": "2(−2)^2 = 8, −3(−2) = 6, so 8 + 6 + 1 = 15. Squaring first is essential, because (−2)^2 = 4, not −4."},
+    {"type": "mc", "stem": "Simplify 3(2x − 4) − 2x.", "choices": ["4x − 4", "4x − 12", "8x − 12", "4x + 12"], "answer": "B", "explanation": "Distribute to get 6x − 12 − 2x, then combine like terms to get 4x − 12."},
+    {"type": "mc", "stem": "Find the value of 2ab − b^2 when a = 3 and b = 4.", "choices": ["20", "32", "−8", "8"], "answer": "D", "explanation": "2ab = 2(3)(4) = 24 and b^2 = 16, so 24 − 16 = 8."},
+    {"type": "mc", "stem": "Which expression means five less than three times a number n?", "choices": ["5 − 3n", "3(n − 5)", "3n − 5", "3n + 5"], "answer": "C", "explanation": "Three times a number is 3n, and five less than that is 3n − 5."},
+    {"type": "mc", "stem": "Which expression is NOT equivalent to 4(x − 3)?", "choices": ["4x − 12", "−12 + 4x", "4(x) − 4(3)", "4x − 3"], "answer": "D", "explanation": "Distributing gives 4x − 12. Choice D multiplies only the x by 4 and forgets to multiply the 3."},
+    {"type": "mc", "stem": "Evaluate (−3)^2 − (−3)^3.", "choices": ["18", "36", "−18", "−36"], "answer": "B", "explanation": "(−3)^2 = 9 and (−3)^3 = −27, so 9 − (−27) = 36. Writing −3^2 as −9 is a common mistake."},
+    {"type": "mc", "stem": "Evaluate 12 ÷ 2 · 3 using the order of operations.", "choices": ["18", "2", "72", "6"], "answer": "A", "explanation": "Division and multiplication have equal priority and are done left to right: 12 ÷ 2 = 6, then 6 × 3 = 18."},
+    {"type": "mc", "stem": "Simplify −2(3x − y) + 4(x + 2y).", "choices": ["2x + 10y", "−2x − 6y", "−2x + 10y", "−2x + 6y"], "answer": "C", "explanation": "Distribute to get −6x + 2y + 4x + 8y, then combine like terms to get −2x + 10y."},
+    {"type": "numeric", "stem": "Evaluate 4x − 3 when x = 5.", "answer": 17, "tolerance": 0, "explanation": "4(5) − 3 = 20 − 3 = 17."},
+    {"type": "short", "stem": "What property states that a + b = b + a?", "answer": ["commutative property", "commutative"], "explanation": "Changing the order of addition does not change the sum."},
+    {"type": "match", "stem": "Match each property or rule with an example.", "pairs": [["Additive inverse", "x + (−x) = 0"], ["Multiplicative identity", "x · 1 = x"], ["Zero property of multiplication", "x · 0 = 0"], ["Distributive property", "3(x + 2) = 3x + 6"]]},
+    {"type": "order", "stem": "Put these values in order from smallest to largest.", "items": ["(−2)^3 = −8", "−|−2| = −2", "0", "3/4", "2^3 − 1 = 7"]},
+    {"type": "essay", "points": 4, "stem": "Explain why 2 + 3 × 4 equals 14 and not 20. Describe the order of operations you use and why multiplication comes before addition.", "explanation": "Full credit: states that multiplication is performed before addition (3 × 4 = 12, then 2 + 12 = 14), names the order of operations (parentheses, exponents, multiplication and division left to right, then addition and subtraction left to right), and explains that the order is a convention so every reader gets the same value."},
+    {"type": "essay", "points": 4, "stem": "Explain the difference between an expression and an equation, and give one example of each. Then describe how to evaluate the expression 5x − 2 when x = 3.", "explanation": "Full credit: defines an expression as a mathematical phrase without an equals sign and an equation as two expressions set equal, gives a correct example of each, and shows substitution of 3 for x to get 5(3) − 2 = 13."}
+  ]
+}

@@ -271,6 +271,31 @@ def settings():
     return render_template("admin/settings.html", values=values, zones=zones)
 
 
+@bp.route("/samples", methods=["GET", "POST"])
+@admin_required
+def samples_page():
+    """Load sample questions and exams for typical high-school courses."""
+    from .. import samples
+
+    if request.method == "POST":
+        codes = [c for c in request.form.getlist("codes") if c in samples.catalog()]
+        if not codes:
+            flash("Tick at least one course.", "error")
+            return redirect(url_for("admin.samples_page"))
+        total = {"units": 0, "questions": 0, "exams": 0}
+        for code in codes:
+            counts = samples.load_course(code, current_user, exams=not parse_bool(request.form.get("no_exams", "")))
+            for key in total:
+                total[key] += counts[key]
+        log_event("samples.loaded", f"{', '.join(codes)}: {total['questions']} questions, {total['exams']} exams")
+        db.session.commit()
+        flash(f"Loaded {total['questions']} question(s) in {total['units']} unit(s) and {total['exams']} exam(s)."
+              if total["questions"] else "Those courses were already loaded.", "success")
+        return redirect(url_for("admin.samples_page"))
+    rows = samples.status()
+    return render_template("admin/samples.html", rows=rows, totals={k: sum(r[k] for r in rows) for k in ("units", "files", "loaded")})
+
+
 @bp.route("/security", methods=["GET", "POST"])
 @admin_required
 def security():

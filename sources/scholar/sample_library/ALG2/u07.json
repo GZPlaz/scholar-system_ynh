@@ -1,0 +1,33 @@
+{
+  "code": "ALG2",
+  "unit": 7,
+  "title": "Sequences and series",
+  "summary": "Students write explicit and recursive formulas for arithmetic and geometric sequences and find the sums of finite and infinite series.",
+  "questions": [
+    {"type": "mc", "stem": "What is the 4th term of the arithmetic sequence 3, 8, 13, ...?", "choices": ["15", "18", "20", "8"], "answer": "B", "explanation": "The common difference is 5, so the 4th term is 3 + 3(5) = 18."},
+    {"type": "mc", "stem": "Which explicit formula describes the sequence 2, 6, 18, 54, ...?", "choices": ["a_n = 2 + 3(n − 1)", "a_n = 2 · 3^(n − 1)", "a_n = 3 · 2^(n − 1)", "a_n = 6n"], "answer": "B", "explanation": "Each term is 3 times the one before, so the sequence is geometric with a_1 = 2 and r = 3."},
+    {"type": "tf", "stem": "The common ratio of the geometric sequence 81, 27, 9, 3, ... is 1/3.", "answer": true, "explanation": "Each term is one third of the term before it: 27/81 = 1/3."},
+    {"type": "mc", "stem": "What is the sum 1 + 2 + 3 + ... + 100?", "choices": ["4950", "5000", "5050", "10100"], "answer": "C", "explanation": "S = n(a_1 + a_n)/2 = 100(1 + 100)/2 = 5050."},
+    {"type": "mc", "stem": "A sequence is defined by a_1 = 4 and a_n = a_(n − 1) + 7. What is a_5?", "choices": ["25", "32", "28", "39"], "answer": "B", "explanation": "The terms are 4, 11, 18, 25, 32."},
+    {"type": "mc", "stem": "What is the sum of the geometric series 1 + 2 + 4 + ... + 64?", "choices": ["127", "128", "63", "64"], "answer": "A", "explanation": "There are 7 terms with r = 2, so S = 1(1 − 2^7)/(1 − 2) = 127."},
+    {"type": "ms", "stem": "Which of these sequences are arithmetic? Select all that apply.", "choices": ["4, 7, 10, 13", "2, 4, 8, 16", "10, 8, 6, 4", "1, 1, 2, 3"], "answer": ["A", "C"], "explanation": "4, 7, 10, 13 has common difference 3, and 10, 8, 6, 4 has common difference −2. 2, 4, 8, 16 has a constant ratio, and 1, 1, 2, 3 has no constant difference."},
+    {"type": "mc", "stem": "What is the sum of the infinite geometric series 8 + 4 + 2 + ...?", "choices": ["8", "12", "16", "The series diverges"], "answer": "C", "explanation": "r = 1/2, so S = 8/(1 − 1/2) = 16."},
+    {"type": "mc", "stem": "Evaluate the sum from k = 1 to 4 of (2k + 1).", "choices": ["16", "20", "24", "36"], "answer": "C", "explanation": "The terms are 3, 5, 7 and 9, and 3 + 5 + 7 + 9 = 24."},
+    {"type": "mc", "stem": "An arithmetic sequence has a_1 = 10 and common difference −3. Which is its explicit formula?", "choices": ["a_n = 13 − 3n", "a_n = 10 − 3n", "a_n = 7 + 3n", "a_n = −3 + 10n"], "answer": "A", "explanation": "a_n = a_1 + (n − 1)d = 10 − 3(n − 1) = 13 − 3n. Check: a_1 = 10."},
+    {"type": "numeric", "stem": "Find the sum of the arithmetic series 3 + 7 + 11 + ... + 99.", "answer": 1275, "tolerance": 0, "explanation": "There are 25 terms, since 99 = 3 + 4(n − 1) gives n = 25. The sum is 25(3 + 99)/2 = 1275."},
+    {"type": "mc", "stem": "Which term of the sequence 5, 9, 13, 17, ... equals 101?", "choices": ["Term 24", "Term 25", "Term 26", "Term 101"], "answer": "B", "explanation": "Set 5 + 4(n − 1) = 101, so 4(n − 1) = 96 and n = 25."},
+    {"type": "mc", "stem": "A geometric sequence has a_1 = 5 and r = −2. What is a_4?", "choices": ["40", "−40", "−20", "−10"], "answer": "B", "explanation": "a_4 = 5(−2)^3 = 5(−8) = −40."},
+    {"type": "mc", "stem": "Does the infinite geometric series 1 + 3 + 9 + 27 + ... converge or diverge?", "choices": ["Converges to 1/2", "Converges to −1/2", "Diverges", "Converges to 3"], "answer": "C", "explanation": "The common ratio is 3, and |r| = 3 is not less than 1, so the terms grow and the sum does not approach a finite value."},
+    {"type": "tf", "stem": "The sum of the first n terms of an arithmetic series is S_n = n(a_1 + a_n)/2.", "answer": true, "explanation": "The sum equals the average of the first and last terms multiplied by the number of terms."},
+    {"type": "mc", "stem": "For the sequence a_n = n^2 − n, what is the 10th term?", "choices": ["90", "100", "72", "81"], "answer": "A", "explanation": "a_10 = 10^2 − 10 = 90."},
+    {"type": "mc", "stem": "In an arithmetic sequence, a_3 = 11 and a_7 = 27. What is the common difference?", "choices": ["2", "4", "5", "8"], "answer": "B", "explanation": "a_7 − a_3 = 4d = 16, so d = 4."},
+    {"type": "match", "stem": "Match each formula with its description.", "pairs": [["a_n = 3n + 2", "Arithmetic with common difference 3"], ["a_n = 5 · 2^(n − 1)", "Geometric with common ratio 2"], ["a_n = n^2", "Neither arithmetic nor geometric"], ["a_n = 4(1/2)^n", "Geometric with common ratio 1/2"]]},
+    {"type": "order", "stem": "Put the steps for finding 2 + 4 + 6 + ... + 20 in order.", "items": ["Identify a_1 = 2, d = 2 and a_n = 20", "Find the number of terms: 20 = 2 + 2(n − 1), so n = 10", "Use the formula S_n = n(a_1 + a_n)/2", "Substitute: S_10 = 10(2 + 20)/2 = 110"]},
+    {"type": "essay", "points": 4, "stem": "Explain how to derive the formula for the sum of a finite geometric series, S = a_1(1 − r^n)/(1 − r). Use the series 1 + 2 + 4 + 8 in your explanation.", "explanation": "Full credit: multiplies the sum by r and subtracts to cancel the middle terms, leaving S(1 − r) = a_1 − a_1 r^n; solves for S; and checks the example 1 + 2 + 4 + 8 with a_1 = 1, r = 2 and n = 4, getting 15."},
+    {"type": "essay", "points": 4, "stem": "Explain how you can tell whether an infinite geometric series converges, and what its sum is when it does. Use the series 1 + 1/2 + 1/4 + ... in your answer.", "explanation": "Full credit: states that the series converges when |r| < 1 and diverges when |r| ≥ 1; gives the sum formula S = a_1/(1 − r); and applies it to the example, with a_1 = 1 and r = 1/2, to get a sum of 2."},
+    {"type": "ms", "stem": "Which statements about the sum 1 + 2 + 3 + ... + 10 are true? Select all that apply.", "choices": ["It equals 55", "It is a geometric series", "It equals n(n + 1)/2 with n = 10", "It equals 100"], "answer": ["A", "C"], "explanation": "This is an arithmetic series with 10 terms, so the sum is 10(1 + 10)/2 = 55, which is also 10(11)/2. It is not geometric, and it does not equal 100."},
+    {"type": "short", "stem": "What is the name of the constant ratio between consecutive terms of a geometric sequence?", "answer": ["common ratio", "ratio"], "explanation": "Multiplying each term by the common ratio gives the next term."},
+    {"type": "mc", "stem": "The sequence is defined by a_1 = 81 and a_n = (1/3) · a_(n − 1). What is a_4?", "choices": ["3", "9", "1/3", "27"], "answer": "A", "explanation": "The terms are 81, 27, 9, 3."},
+    {"type": "tf", "stem": "The sum of 2^k for k = 0, 1, 2, 3 equals 15.", "answer": true, "explanation": "1 + 2 + 4 + 8 = 15."}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "code": "ALG1",
+  "unit": 7,
+  "title": "Exponents and exponential functions",
+  "summary": "Students apply the rules of exponents, write numbers in scientific notation, and model growth and decay with exponential functions.",
+  "questions": [
+    {"type": "mc", "stem": "Simplify x^3 · x^4.", "choices": ["x^12", "x^7", "x^1", "2x^7"], "answer": "B", "explanation": "When multiplying powers with the same base, add the exponents: 3 + 4 = 7."},
+    {"type": "mc", "stem": "Simplify (2^3)^2.", "choices": ["2^5", "2^9", "2^6", "6^2"], "answer": "C", "explanation": "For a power of a power, multiply the exponents: 3 × 2 = 6, so the result is 2^6 = 64."},
+    {"type": "mc", "stem": "What is the value of 5^0?", "choices": ["0", "1", "5", "undefined"], "answer": "B", "explanation": "Any nonzero base raised to the power 0 equals 1."},
+    {"type": "mc", "stem": "Which expression is equal to 1/x^2?", "choices": ["x^2", "x^−2", "−x^2", "2x"], "answer": "B", "explanation": "A negative exponent means the reciprocal of the positive power: x^−2 = 1/x^2."},
+    {"type": "mc", "stem": "Simplify 6x^5 / 2x^2.", "choices": ["3x^3", "3x^7", "4x^3", "3x^10"], "answer": "A", "explanation": "Divide the coefficients (6 / 2 = 3) and subtract the exponents (5 − 2 = 3)."},
+    {"type": "mc", "stem": "What is the value of 2^−3?", "choices": ["−8", "1/8", "−1/8", "8"], "answer": "B", "explanation": "2^−3 = 1/2^3 = 1/8. A negative exponent does not make the value negative."},
+    {"type": "mc", "stem": "Which is 0.00005 written in scientific notation?", "choices": ["5 × 10^−5", "5 × 10^5", "5 × 10^−4", "0.5 × 10^5"], "answer": "A", "explanation": "Move the decimal point 5 places to the right to get 5, so the exponent is −5."},
+    {"type": "mc", "stem": "A population of 500 doubles every 3 years. Which function gives the population P after t years?", "choices": ["P = 500(3)^t", "P = 500(2)^(t/3)", "P = 500(2)^(3t)", "P = 2(500)^t"], "answer": "B", "explanation": "The population doubles once every 3 years, so the growth factor is 2 for each t/3 periods: P = 500 · 2^(t/3)."},
+    {"type": "mc", "stem": "The value of an investment is V = 1000(1.05)^t, where t is the number of years. What is the annual growth rate?", "choices": ["1.05%", "5%", "105%", "0.05%"], "answer": "B", "explanation": "The growth factor is 1.05, so each year the value increases by 0.05, which is 5%."},
+    {"type": "mc", "stem": "Which statement describes the graph of y = (1/2)^x?", "choices": ["Exponential decay: y decreases as x increases", "Exponential growth: y increases as x increases", "A line with slope 1/2", "A parabola opening downward"], "answer": "A", "explanation": "The base 1/2 is between 0 and 1, so each increase of 1 in x multiplies y by 1/2, and y gets smaller."},
+    {"type": "mc", "stem": "Solve for x: 2^x = 32.", "choices": ["4", "5", "16", "6"], "answer": "B", "explanation": "Since 2^5 = 32, x = 5."},
+    {"type": "mc", "stem": "Simplify (x^2 y^3)^2.", "choices": ["x^2 y^6", "x^4 y^6", "x^4 y^5", "2x^2 y^3"], "answer": "B", "explanation": "Raise each factor to the power 2 by multiplying exponents: x^(2·2) = x^4 and y^(3·2) = y^6."},
+    {"type": "mc", "stem": "Simplify (3x^2)^3 / (9x^4).", "choices": ["3x^6", "3x^2", "27x^2", "x^2/3"], "answer": "B", "explanation": "(3x^2)^3 = 27x^6, and 27x^6 / 9x^4 = 3x^2."},
+    {"type": "mc", "stem": "Which function has a y-intercept of 3 and multiplies by 4 each time x increases by 1?", "choices": ["y = 3(4)^x", "y = 4(3)^x", "y = 3^x + 4", "y = 3x + 4"], "answer": "A", "explanation": "In y = a·b^x, a is the y-intercept (3) and b is the growth factor (4)."},
+    {"type": "tf", "stem": "Any nonzero number raised to the power 0 equals 1.", "answer": true, "explanation": "The zero exponent rule: a^0 = 1 for any nonzero a."},
+    {"type": "tf", "stem": "The expression 2^−3 is equal to −8.", "answer": false, "explanation": "A negative exponent gives a reciprocal, so 2^−3 = 1/8, not −8."},
+    {"type": "tf", "stem": "The function f(x) = 5(0.9)^x represents exponential decay.", "answer": true, "explanation": "The base 0.9 is between 0 and 1, so the value shrinks by 10% each time x increases by 1."},
+    {"type": "ms", "stem": "Which expressions are equal to x^6? Select all that apply.", "choices": ["(x^2)^3", "x^3 · x^3", "x^2 · x^4 · x", "x^8 / x^3"], "answer": ["A", "B"], "explanation": "(x^2)^3 = x^6 and x^3 · x^3 = x^6. x^2 · x^4 · x = x^7, and x^8 / x^3 = x^5."},
+    {"type": "ms", "stem": "Which functions represent exponential growth? Select all that apply.", "choices": ["f(x) = 2^x", "g(x) = 0.5^x", "h(x) = 1.2 · 3^x", "k(x) = x^3"], "answer": ["A", "C"], "explanation": "Exponential growth has a base greater than 1. The base of g is 0.5, which is decay, and k(x) = x^3 is a polynomial, not an exponential function."},
+    {"type": "numeric", "stem": "A car worth $20,000 loses 15% of its value each year. Its value after 2 years is V = 20000(0.85)^2 dollars. What is V?", "answer": 14450, "tolerance": 0, "explanation": "0.85^2 = 0.7225, and 0.7225 × 20000 = 14450."},
+    {"type": "short", "stem": "What is the name for an exponential function whose base is greater than 1?", "answer": ["exponential growth"], "explanation": "When the base is greater than 1, the function increases as x increases."},
+    {"type": "match", "stem": "Match each exponent rule with an example.", "pairs": [["Product rule", "x^2 · x^5 = x^7"], ["Quotient rule", "x^8 / x^3 = x^5"], ["Power rule", "(x^2)^4 = x^8"], ["Zero exponent", "x^0 = 1"]]},
+    {"type": "order", "stem": "Put the steps for solving 2^(x + 1) = 16 in order.", "items": ["Rewrite 16 as 2^4: 2^(x + 1) = 2^4", "Set the exponents equal: x + 1 = 4", "Subtract 1: x = 3", "Check: 2^(3 + 1) = 16"]},
+    {"type": "essay", "points": 4, "stem": "Explain why y = 3(1/2)^x represents exponential decay. Describe what happens to y each time x increases by 1.", "explanation": "Full credit: identifies the base 1/2 as between 0 and 1; explains that each increase of 1 in x multiplies y by 1/2, so y is cut in half; notes that y decreases over time, with a y-intercept of 3 at x = 0."},
+    {"type": "essay", "points": 4, "stem": "Explain why 2^0 = 1 using the quotient rule for exponents.", "explanation": "Full credit: writes 2^3 / 2^3 = 2^(3 − 3) = 2^0 using the quotient rule; notes that 2^3 / 2^3 = 8 / 8 = 1 as well, so 2^0 = 1; states that dividing powers with the same base means subtracting exponents."}
+  ]
+}

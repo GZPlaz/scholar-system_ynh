@@ -1,0 +1,33 @@
+{
+  "code": "ALG1",
+  "unit": 2,
+  "title": "Solving linear equations",
+  "summary": "Students solve one- and multi-step linear equations using inverse operations and the properties of equality, recognize equations with one, no or infinitely many solutions, and rearrange formulas.",
+  "questions": [
+    {"type": "mc", "stem": "Solve x + 7 = 12.", "choices": ["7", "19", "−5", "5"], "answer": "D", "explanation": "Subtract 7 from both sides to get x = 5."},
+    {"type": "mc", "stem": "Solve 3x = 27.", "choices": ["9", "3", "24", "81"], "answer": "A", "explanation": "Divide both sides by 3 to get x = 9."},
+    {"type": "mc", "stem": "Solve x − 4 = −10.", "choices": ["−14", "−6", "6", "−40"], "answer": "B", "explanation": "Add 4 to both sides to get x = −6."},
+    {"type": "mc", "stem": "What is the first step in solving 2x + 5 = 17?", "choices": ["Divide both sides by 2", "Add 5 to both sides", "Subtract 5 from both sides", "Multiply both sides by 5"], "answer": "C", "explanation": "Undo the addition first by subtracting 5 from both sides, giving 2x = 12."},
+    {"type": "mc", "stem": "Solve 4x − 7 = 13.", "choices": ["6", "4.5", "5", "−5"], "answer": "C", "explanation": "Add 7 to get 4x = 20, then divide by 4 to get x = 5."},
+    {"type": "mc", "stem": "Solve 5(x − 2) = 35.", "choices": ["7.4", "9", "7", "11"], "answer": "B", "explanation": "Divide by 5 to get x − 2 = 7, so x = 9. Distributing first also gives 5x − 10 = 35, so x = 9."},
+    {"type": "mc", "stem": "How many solutions does 2(x + 3) = 2x + 6 have?", "choices": ["Exactly one solution, x = 3", "Exactly one solution, x = 0", "No solution", "Infinitely many solutions (all real numbers)"], "answer": "D", "explanation": "Distributing gives 2x + 6 = 2x + 6, which is true for every x, so every real number is a solution."},
+    {"type": "mc", "stem": "Solve 7 − 2x = 15.", "choices": ["−4", "4", "11", "−11"], "answer": "A", "explanation": "Subtract 7 to get −2x = 8, then divide by −2 to get x = −4."},
+    {"type": "mc", "stem": "Which equation has the solution x = 2?", "choices": ["x + 5 = 3", "2x + 3 = 7", "4x = 12", "5x − 1 = 8"], "answer": "B", "explanation": "2(2) + 3 = 7 is true. The other equations give x = −2, x = 3 and x = 9/5."},
+    {"type": "mc", "stem": "Solve 5x − 3(x + 2) = 4.", "choices": ["x = 5", "x = 1", "x = 10", "x = −5"], "answer": "A", "explanation": "Distribute to get 5x − 3x − 6 = 4, so 2x = 10 and x = 5. Forgetting to distribute the −3 to the 2 leads to x = 1."},
+    {"type": "mc", "stem": "Solve (x − 1)/2 + x/3 = 4.", "choices": ["27/5", "24/5", "5", "6"], "answer": "A", "explanation": "Multiply every term by 6 to get 3(x − 1) + 2x = 24, so 5x − 3 = 24, 5x = 27 and x = 27/5."},
+    {"type": "mc", "stem": "Solve 2x + 3 = 5x − 9.", "choices": ["−4", "4", "2", "12"], "answer": "B", "explanation": "Subtract 2x from both sides to get 3 = 3x − 9, add 9 to get 12 = 3x, so x = 4."},
+    {"type": "mc", "stem": "Solve P = 2l + 2w for w.", "choices": ["w = P − 2l", "w = 2P − l", "w = (P − 2l)/2", "w = (P + 2l)/2"], "answer": "C", "explanation": "Subtract 2l from both sides to get P − 2l = 2w, then divide both sides by 2."},
+    {"type": "mc", "stem": "Solve 2(y − 1) + 3y = 4 + y for y.", "choices": ["6", "−3/2", "2", "3/2"], "answer": "D", "explanation": "Distribute to get 2y − 2 + 3y = 4 + y, so 5y − 2 = 4 + y, 4y = 6 and y = 3/2."},
+    {"type": "tf", "stem": "The equation 2x + 4 = 2(x + 2) has exactly one solution.", "answer": false, "explanation": "Distributing gives 2x + 4 = 2x + 4, which is true for all x, so there are infinitely many solutions."},
+    {"type": "tf", "stem": "To solve 6x = 42, divide both sides by 6, which gives x = 7.", "answer": true, "explanation": "Dividing both sides by 6 gives x = 42 ÷ 6 = 7."},
+    {"type": "tf", "stem": "Multiplying both sides of an equation by 0 gives an equation with the same solutions as the original.", "answer": false, "explanation": "Multiplying by 0 turns every equation into 0 = 0, which changes the solutions. Operations used to solve must be reversible."},
+    {"type": "ms", "stem": "Which operations can be applied to both sides of an equation without changing its solutions? Select all that apply.", "choices": ["Add 4", "Divide by 2", "Multiply by 0", "Subtract x"], "answer": ["A", "B", "D"], "explanation": "Adding, dividing by a nonzero number and subtracting the same quantity keep the equation equivalent. Multiplying by 0 does not."},
+    {"type": "ms", "stem": "Which equations have the same solution as 2x + 6 = 14? Select all that apply.", "choices": ["x + 3 = 7", "2x = 8", "x = 8", "4x + 12 = 28"], "answer": ["A", "B", "D"], "explanation": "The solution is x = 4. The equations x + 3 = 7, 2x = 8 and 4x + 12 = 28 all have x = 4, while x = 8 does not."},
+    {"type": "numeric", "stem": "Solve 6x + 11 = 47.", "answer": 6, "tolerance": 0, "explanation": "Subtract 11 to get 6x = 36, then divide by 6 to get x = 6."},
+    {"type": "short", "stem": "What inverse operation undoes addition?", "answer": ["subtraction", "subtract"], "explanation": "Subtraction undoes addition, and the two operations are inverses of each other."},
+    {"type": "match", "stem": "Match each equation with its solution.", "pairs": [["x + 9 = 15", "x = 6"], ["3x = 24", "x = 8"], ["x/5 = 4", "x = 20"], ["2x − 3 = 11", "x = 7"]]},
+    {"type": "order", "stem": "Put the steps for solving 3(x − 2) = 2x + 1 in order.", "items": ["Distribute: 3x − 6 = 2x + 1", "Subtract 2x: x − 6 = 1", "Add 6: x = 7", "Check: 3(7 − 2) = 15 and 2(7) + 1 = 15"]},
+    {"type": "essay", "points": 4, "stem": "Explain why adding the same number to both sides of an equation keeps the equation true. Then use this idea to solve x − 6 = 10, showing each step.", "explanation": "Full credit: explains that equal quantities stay equal when the same amount is added to both, so the solutions do not change; adds 6 to both sides to get x = 16; and checks that 16 − 6 = 10."},
+    {"type": "essay", "points": 4, "stem": "A student solves 3x − 4 = 11 by writing 3x = 7 and then x = 7/3. Identify the error, explain why it happens, and give the correct solution with a check.", "explanation": "Full credit: identifies that the student subtracted 4 instead of adding 4 to both sides; shows the correct step 3x = 15; gives x = 5; and checks that 3(5) − 4 = 11."}
+  ]
+}

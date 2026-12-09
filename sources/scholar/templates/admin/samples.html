@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sample library{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Sample library</h1>
+  <p class="facts"><span>Ready-made questions and exams for the units of typical U.S. public high-school courses: 25 questions and 3 exams per unit.</span></p></div></div>
+{% include "admin/_nav.html" %}
+<p class="muted" style="max-width:80ch">Loading a course adds, for each unit, a standard, its 25 questions to the shared question bank (multiple choice, select-all, true/false, short or numeric answer, matching, ordering and two essays) and a sample course with three draft exams per unit: Quiz A, Quiz B and a Unit test. Teachers duplicate an exam into their own course and adjust it. Loading again never makes copies. The questions were written by an AI model and checked automatically for format; read them before using them in a graded test.</p>
+<form method="post" class="section">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th><span class="sr-only">Choose</span></th><th>Course</th><th>Subject</th><th class="num">Units</th><th class="num">Loaded</th><th>Sample course</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{% if r.files and r.loaded < r.files %}<input type="checkbox" name="codes" value="{{ r.code }}" aria-label="Load {{ r.title }}">{% endif %}</td>
+      <td><strong>{{ r.title }}</strong> <span class="small muted">{{ r.code }}</span></td>
+      <td class="small">{{ r.subject }}</td>
+      <td class="num">{{ r.files }}{% if r.files < r.units %} <span class="small muted">of {{ r.units }}</span>{% endif %}</td>
+      <td class="num">{% if r.loaded == r.files and r.files %}<span class="badge badge-green">All</span>{% else %}{{ r.loaded }}{% endif %}</td>
+      <td class="small">{% if r.course %}<a href="{{ url_for('courses.detail', course_id=r.course.id) }}">{{ r.course.code }}</a>{% else %}–{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><td></td><td colspan="2">{{ rows|length }} courses</td><td class="num">{{ totals.files }}</td><td class="num">{{ totals.loaded }}</td><td></td></tr></tfoot>
+  </table></div>
+  <label class="check"><input type="checkbox" name="no_exams" value="1"> Questions only (no sample courses and exams)</label>
+  <div class="actions mt"><button class="btn btn-primary" type="submit">Load the ticked courses</button></div>
+</form>
+<p class="small muted">From the command line: <code>flask load-samples</code> loads everything, <code>flask load-samples ALG1 BIO</code> only those courses.</p>
+{% endblock %}

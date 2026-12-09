@@ -4,6 +4,7 @@
   <a href="{{ url_for('admin.settings') }}" class="{{ 'active' if request.endpoint == 'admin.settings' }}">Settings</a>
   <a href="{{ url_for('growth.review') }}" class="{{ 'active' if request.endpoint == 'growth.review' }}">Student growth</a>
   <a href="{{ url_for('admin.security') }}" class="{{ 'active' if request.endpoint == 'admin.security' }}">Security</a>
+  <a href="{{ url_for('admin.samples_page') }}" class="{{ 'active' if request.endpoint == 'admin.samples_page' }}">Sample library</a>
   <a href="{{ url_for('admin.integrations') }}" class="{{ 'active' if request.endpoint == 'admin.integrations' }}">Integrations</a>
   <a href="{{ url_for('admin.audit') }}" class="{{ 'active' if request.endpoint == 'admin.audit' }}">Audit log</a>
 </nav>

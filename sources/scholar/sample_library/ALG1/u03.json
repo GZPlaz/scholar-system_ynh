@@ -1,0 +1,33 @@
+{
+  "code": "ALG1",
+  "unit": 3,
+  "title": "Linear inequalities and absolute value",
+  "summary": "Students solve linear inequalities and compound inequalities, reverse the inequality sign when multiplying or dividing by a negative number, and solve absolute value equations and inequalities using distance on the number line.",
+  "questions": [
+    {"type": "mc", "stem": "Solve x + 3 > 7.", "choices": ["x > 10", "x < 4", "x > 4", "x > 3"], "answer": "C", "explanation": "Subtract 3 from both sides to get x > 4."},
+    {"type": "mc", "stem": "Which value is a solution of x > −2?", "choices": ["0", "−3", "−2", "−5"], "answer": "A", "explanation": "0 is greater than −2. The value −2 is not a solution because the inequality is strict."},
+    {"type": "mc", "stem": "Evaluate |−8|.", "choices": ["−8", "0", "1/8", "8"], "answer": "D", "explanation": "Absolute value is the distance from zero, and −8 is 8 units from zero."},
+    {"type": "mc", "stem": "Which set contains all the solutions of |x| = 6?", "choices": ["{6}", "{−6}", "{0, 6}", "{6, −6}"], "answer": "D", "explanation": "Both 6 and −6 are 6 units from zero, so both are solutions."},
+    {"type": "mc", "stem": "Solve 3x − 5 < 10.", "choices": ["x > 5", "x < 5", "x < 15", "x < 1/5"], "answer": "B", "explanation": "Add 5 to both sides to get 3x < 15, then divide by 3 to get x < 5."},
+    {"type": "mc", "stem": "Solve −2x ≥ 8.", "choices": ["x ≥ −4", "x ≤ −4", "x ≥ 4", "x ≤ 4"], "answer": "B", "explanation": "Divide both sides by −2 and reverse the sign to get x ≤ −4."},
+    {"type": "mc", "stem": "Solve |x − 3| = 5.", "choices": ["x = 8 only", "x = −8 or x = 2", "x = 8 or x = −2", "x = 2 or x = 8"], "answer": "C", "explanation": "Set x − 3 = 5 to get x = 8, or x − 3 = −5 to get x = −2."},
+    {"type": "mc", "stem": "Solve |2x + 1| < 7.", "choices": ["−4 < x < 3", "−3 < x < 4", "x < −4 or x > 3", "−8 < x < 6"], "answer": "A", "explanation": "Write −7 < 2x + 1 < 7, subtract 1 to get −8 < 2x < 6, then divide by 2 to get −4 < x < 3. The 'or' form applies to absolute value greater than a number."},
+    {"type": "mc", "stem": "Solve 5 − x ≥ 2.", "choices": ["x ≤ −3", "x ≥ −3", "x ≥ 3", "x ≤ 3"], "answer": "D", "explanation": "Subtract 5 to get −x ≥ −3, then multiply by −1 and reverse the sign to get x ≤ 3."},
+    {"type": "mc", "stem": "Solve |x| + 4 = 1.", "choices": ["x = −3", "x = 3 or x = −3", "x = 5 or x = −5", "No solution"], "answer": "D", "explanation": "Subtracting 4 gives |x| = −3. An absolute value cannot be negative, so there is no solution."},
+    {"type": "mc", "stem": "Solve −3(x − 2) > 9.", "choices": ["x > −1", "x < −1", "x < 5", "x > 5"], "answer": "B", "explanation": "Distribute to get −3x + 6 > 9, so −3x > 3. Dividing by −3 reverses the sign: x < −1."},
+    {"type": "mc", "stem": "Which is the solution set of |3x − 6| ≤ 0?", "choices": ["x ≤ 2", "All real numbers", "{2}", "No solution"], "answer": "C", "explanation": "An absolute value is never negative, so it is ≤ 0 only when it equals 0. That happens only at 3x − 6 = 0, so x = 2."},
+    {"type": "mc", "stem": "Solve 2 ≤ 3x − 1 < 11.", "choices": ["1 ≤ x < 4", "3 ≤ x < 12", "1 < x ≤ 4", "2 ≤ x < 11"], "answer": "A", "explanation": "Add 1 to every part to get 3 ≤ 3x < 12, then divide every part by 3 to get 1 ≤ x < 4."},
+    {"type": "mc", "stem": "Solve |x + 2| − 3 = 4.", "choices": ["x = −5 or x = 9", "x = 5 only", "x = 5 or x = −9", "x = 7 or x = −7"], "answer": "C", "explanation": "First isolate the absolute value to get |x + 2| = 7. Then x + 2 = 7 gives x = 5, and x + 2 = −7 gives x = −9."},
+    {"type": "tf", "stem": "The solution of x + 2 < 5 includes x = 2.", "answer": true, "explanation": "The solution is x < 3, and 2 is less than 3, so x = 2 is a solution."},
+    {"type": "tf", "stem": "When both sides of an inequality are multiplied by a negative number, the inequality sign stays the same.", "answer": false, "explanation": "Multiplying or dividing by a negative number reverses the inequality sign. For example, 2 < 5 becomes −2 > −5."},
+    {"type": "tf", "stem": "The equation |x| = −4 has no solution.", "answer": true, "explanation": "The absolute value of any number is zero or positive, so it can never equal −4."},
+    {"type": "ms", "stem": "Which numbers are solutions of |x − 2| < 3? Select all that apply.", "choices": ["−2", "0", "4", "6"], "answer": ["B", "C"], "explanation": "The solution set is −1 < x < 5. Only 0 and 4 lie in that interval."},
+    {"type": "ms", "stem": "Which inequalities have the solution x ≤ −2? Select all that apply.", "choices": ["−x ≥ 2", "2x ≤ −4", "x + 5 ≤ 3", "x/2 ≥ −1"], "answer": ["A", "B", "C"], "explanation": "−x ≥ 2, 2x ≤ −4 and x + 5 ≤ 3 each simplify to x ≤ −2. The inequality x/2 ≥ −1 gives x ≥ −2."},
+    {"type": "numeric", "stem": "What is the smallest integer solution of 3x − 2 > 10?", "answer": 5, "tolerance": 0, "explanation": "Add 2 and divide by 3 to get x > 4. The smallest integer greater than 4 is 5."},
+    {"type": "short", "stem": "What is the name of an inequality with two inequality signs, such as −2 < x ≤ 5?", "answer": ["compound inequality", "compound"], "explanation": "A compound inequality combines two inequalities into one statement."},
+    {"type": "match", "stem": "Match each inequality or equation with its solution set.", "pairs": [["x > 3", "all numbers greater than 3"], ["x ≤ −1", "all numbers less than or equal to −1"], ["|x| < 2", "all numbers between −2 and 2"], ["|x| > 4", "x < −4 or x > 4"]]},
+    {"type": "order", "stem": "Put the steps for solving |2x − 4| = 6 in order.", "items": ["Write two cases: 2x − 4 = 6 or 2x − 4 = −6", "Add 4 to each: 2x = 10 or 2x = −2", "Divide by 2: x = 5 or x = −1", "Check: |2(5) − 4| = 6 and |2(−1) − 4| = 6"]},
+    {"type": "essay", "points": 4, "stem": "Explain why the equation |x − 4| = 2 has two solutions but the equation |x| = −3 has none. Use the idea of distance on a number line.", "explanation": "Full credit: explains that |x − 4| is the distance from x to 4, so there are two points exactly 2 units from 4 (x = 2 and x = 6); explains that an absolute value measures distance, which cannot be negative, so |x| = −3 has no solution."},
+    {"type": "essay", "points": 4, "stem": "Solve −2x + 5 ≥ 9 and identify the step where the inequality sign reverses. Explain why it reverses, using a numeric example, and check one solution.", "explanation": "Full credit: subtracts 5 and gets −2x ≥ 4, then divides by −2 and reverses the sign to get x ≤ −2; explains with an example such as 3 > 1 becoming −3 < −1 that multiplying or dividing by a negative reverses the order on the number line; checks a value such as x = −3 in the original inequality."}
+  ]
+}

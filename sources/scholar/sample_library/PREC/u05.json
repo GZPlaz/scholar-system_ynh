@@ -1,0 +1,33 @@
+{
+  "code": "PREC",
+  "unit": 5,
+  "title": "Analytic trigonometry and identities",
+  "summary": "Students verify and apply trigonometric identities, use sum, difference and double-angle formulas, and solve trigonometric equations analytically.",
+  "questions": [
+    {"type": "mc", "stem": "Which is the Pythagorean identity?", "choices": ["sin^2(θ) + cos^2(θ) = 1", "sin(θ) + cos(θ) = 1", "sin^2(θ) − cos^2(θ) = 1", "tan^2(θ) + 1 = sin^2(θ)"], "answer": "A", "explanation": "The unit circle gives x^2 + y^2 = 1, which is cos^2(θ) + sin^2(θ) = 1."},
+    {"type": "mc", "stem": "Simplify tan(θ) · cos(θ).", "choices": ["sin(θ)", "cos(θ)", "tan(θ)", "1"], "answer": "A", "explanation": "tan(θ) cos(θ) = (sin θ / cos θ) cos θ = sin θ, for cos θ ≠ 0."},
+    {"type": "tf", "stem": "sin(2θ) = 2 sin(θ) cos(θ) for all real θ.", "answer": true, "explanation": "This is the double-angle identity for sine."},
+    {"type": "mc", "stem": "Which expression is equivalent to 1 − sin^2(θ)?", "choices": ["cos^2(θ)", "−cos^2(θ)", "sin^2(θ)", "1 + cos^2(θ)"], "answer": "A", "explanation": "From the Pythagorean identity, 1 − sin^2(θ) = cos^2(θ)."},
+    {"type": "mc", "stem": "Simplify (1 − cos^2(x)) / sin(x) for sin(x) ≠ 0.", "choices": ["sin(x)", "cos(x)", "tan(x)", "sin(x)cos(x)"], "answer": "A", "explanation": "The numerator is sin^2(x), so the expression is sin^2(x) / sin(x) = sin(x)."},
+    {"type": "tf", "stem": "cos(2x) = 1 − 2 sin^2(x) for all real x.", "answer": true, "explanation": "This is one of the three equivalent forms of the double-angle identity for cosine."},
+    {"type": "mc", "stem": "Solve sin(x) = 1/2 on the interval [0, 2π).", "choices": ["π/6 only", "π/6 and 5π/6", "π/3 and 2π/3", "π/6 and 7π/6"], "answer": "B", "explanation": "Sine is 1/2 in quadrant I at π/6 and in quadrant II at 5π/6. The angle 7π/6 has sine −1/2."},
+    {"type": "mc", "stem": "Solve cos(x) = 0 on the interval [0, 2π).", "choices": ["π/2 only", "π/2 and 3π/2", "0 and π", "π and 2π"], "answer": "B", "explanation": "Cosine is 0 at the points (0, ±1) on the unit circle, which are π/2 and 3π/2."},
+    {"type": "mc", "stem": "What is the exact value of sin(15°)?", "choices": ["(√6 − √2)/4", "(√6 + √2)/4", "√2/2", "(√3 − 1)/2"], "answer": "A", "explanation": "sin(45° − 30°) = sin45°cos30° − cos45°sin30° = (√2/2)(√3/2) − (√2/2)(1/2) = (√6 − √2)/4."},
+    {"type": "mc", "stem": "If sin(θ) = 3/5 and θ is in quadrant I, what is cos(θ)?", "choices": ["4/5", "3/4", "−4/5", "5/3"], "answer": "A", "explanation": "cos^2(θ) = 1 − 9/25 = 16/25, and cosine is positive in quadrant I, so cos(θ) = 4/5."},
+    {"type": "mc", "stem": "Which identity completes 1 + tan^2(θ) = ?", "choices": ["csc^2(θ)", "sec^2(θ)", "cot^2(θ)", "cos^2(θ)"], "answer": "B", "explanation": "Dividing sin^2 + cos^2 = 1 by cos^2 gives 1 + tan^2 = sec^2."},
+    {"type": "mc", "stem": "Which expression equals cos(A + B)?", "choices": ["cos A cos B + sin A sin B", "cos A cos B − sin A sin B", "sin A cos B − cos A sin B", "cos A + cos B"], "answer": "B", "explanation": "The cosine sum formula is cos(A + B) = cos A cos B − sin A sin B."},
+    {"type": "mc", "stem": "If cos(θ) = 1/3, what is cos(2θ)?", "choices": ["−7/9", "−1/3", "2/3", "7/9"], "answer": "A", "explanation": "cos(2θ) = 2cos^2(θ) − 1 = 2(1/9) − 1 = −7/9."},
+    {"type": "mc", "stem": "Solve 2sin^2(x) − sin(x) − 1 = 0 on [0, 2π).", "choices": ["π/2 only", "π/2, 7π/6 and 11π/6", "7π/6 and 11π/6 only", "π/6, 5π/6 and 3π/2"], "answer": "B", "explanation": "Factor: (2 sin x + 1)(sin x − 1) = 0. Then sin x = 1 gives π/2, and sin x = −1/2 gives 7π/6 and 11π/6."},
+    {"type": "mc", "stem": "Which is a simplified form of (sec(x) − 1)(sec(x) + 1)?", "choices": ["tan^2(x)", "sec^2(x) + 1", "1", "cos^2(x)"], "answer": "A", "explanation": "The product is sec^2(x) − 1, and sec^2(x) − 1 = tan^2(x)."},
+    {"type": "match", "stem": "Match each identity with its statement.", "pairs": [["Pythagorean identity", "sin^2(θ) + cos^2(θ) = 1"], ["Sum formula for sine", "sin(A + B) = sin A cos B + cos A sin B"], ["Double-angle formula for sine", "sin(2θ) = 2 sin θ cos θ"], ["Reciprocal identity", "csc(θ) = 1 / sin(θ)"]]},
+    {"type": "order", "stem": "Put the steps for solving 2cos(x) + 1 = 0 on [0, 2π) in order.", "items": ["Subtract 1: 2cos(x) = −1", "Divide by 2: cos(x) = −1/2", "Find the reference angle: π/3", "Use quadrants II and III: x = 2π/3 and x = 4π/3"]},
+    {"type": "essay", "points": 4, "stem": "Explain how the Pythagorean identity sin^2(θ) + cos^2(θ) = 1 follows from the unit circle. Then find cos(θ) if sin(θ) = 5/13 and θ is in quadrant II.", "explanation": "Full credit: notes that a point on the unit circle is (cos θ, sin θ) and satisfies x^2 + y^2 = 1; computes cos^2(θ) = 1 − 25/169 = 144/169; takes the negative root because θ is in quadrant II; gives cos(θ) = −12/13."},
+    {"type": "essay", "points": 4, "stem": "Solve sin(x) = cos(x) for 0 ≤ x < 2π. Explain the method you use, including why dividing by cos(x) is allowed.", "explanation": "Full credit: divides both sides by cos(x) after noting cos(x) = 0 is impossible here (it would force sin(x) = 0 too, which is contradictory); obtains tan(x) = 1; uses the reference angle π/4 in quadrants I and III; gives x = π/4 and x = 5π/4."},
+    {"type": "tf", "stem": "tan(−θ) = tan(θ) for every θ where tan(θ) is defined.", "answer": false, "explanation": "Tangent is an odd function, so tan(−θ) = −tan(θ)."},
+    {"type": "mc", "stem": "Using a double-angle identity with θ = 30°, what is sin(2θ)?", "choices": ["1/2", "√2/2", "1", "√3/2"], "answer": "D", "explanation": "sin(2 · 30°) = sin(60°) = √3/2."},
+    {"type": "ms", "stem": "Which equations are identities (true for all x where both sides are defined)? Select all that apply.", "choices": ["sec^2(x) − tan^2(x) = 1", "sin(x) = cos(x)", "cot(x) = cos(x) / sin(x)", "cos(x) = 1 − sin(x)"], "answer": ["A", "C"], "explanation": "sec^2 − tan^2 = 1 and cot = cos/sin are identities. The other two equations are true only for some values of x."},
+    {"type": "ms", "stem": "Which values of x in [0, 4π) satisfy cos(x) = −1? Select all that apply.", "choices": ["π", "2π", "3π", "4π"], "answer": ["A", "C"], "explanation": "Cosine equals −1 at odd multiples of π, so x = π and x = 3π. The value 4π is excluded from [0, 4π), and cos(2π) = 1."},
+    {"type": "numeric", "stem": "Evaluate 2cos^2(π/8) − 1 to four decimal places.", "answer": 0.7071, "tolerance": 0.001, "explanation": "2cos^2(θ) − 1 = cos(2θ), so the expression equals cos(π/4) = √2/2 ≈ 0.7071."},
+    {"type": "numeric", "stem": "How many solutions does cos(x) = 1/2 have on [0, 2π)?", "answer": 2, "tolerance": 0, "explanation": "The solutions are x = π/3 and x = 5π/3."}
+  ]
+}

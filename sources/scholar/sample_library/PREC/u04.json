@@ -1,0 +1,33 @@
+{
+  "code": "PREC",
+  "unit": 4,
+  "title": "Trigonometric functions",
+  "summary": "Students convert between degrees and radians, evaluate trig functions on the unit circle, and model periodic behavior with amplitude, period, midline and phase shift.",
+  "questions": [
+    {"type": "mc", "stem": "Convert 135° to radians.", "choices": ["3π/4", "3π/2", "π/4", "5π/4"], "answer": "A", "explanation": "135 × π/180 = 3π/4."},
+    {"type": "mc", "stem": "Convert π/6 radians to degrees.", "choices": ["60°", "45°", "30°", "90°"], "answer": "C", "explanation": "(π/6) × 180/π = 30°."},
+    {"type": "tf", "stem": "sin(π/2) = 1.", "answer": true, "explanation": "The point at angle π/2 on the unit circle is (0, 1), so its sine is 1."},
+    {"type": "mc", "stem": "What is the exact value of cos(π/3)?", "choices": ["√3/2", "1/2", "1", "0"], "answer": "B", "explanation": "At 60° on the unit circle the x-coordinate is 1/2."},
+    {"type": "mc", "stem": "What is the period of y = sin(2x)?", "choices": ["2π", "π", "π/2", "4π"], "answer": "B", "explanation": "The period of sin(bx) is 2π/b = 2π/2 = π."},
+    {"type": "tf", "stem": "The amplitude of y = 3cos(x) + 1 is 3.", "answer": true, "explanation": "Amplitude is the absolute value of the coefficient of the trig function, here |3| = 3."},
+    {"type": "mc", "stem": "What is the midline of y = 2sin(x) − 5?", "choices": ["y = 2", "y = −5", "y = 5", "y = 0"], "answer": "B", "explanation": "The midline is the constant term, so y = −5."},
+    {"type": "mc", "stem": "What is the phase shift of y = sin(x − π/4)?", "choices": ["π/4 to the left", "π/4 to the right", "π to the right", "4 units up"], "answer": "B", "explanation": "Subtracting π/4 inside the argument shifts the graph right by π/4."},
+    {"type": "mc", "stem": "What is the exact value of sin(5π/6)?", "choices": ["1/2", "−1/2", "√3/2", "−√3/2"], "answer": "A", "explanation": "5π/6 is in quadrant II with reference angle π/6, and sine is positive there: sin(5π/6) = 1/2."},
+    {"type": "mc", "stem": "What is the exact value of tan(7π/4)?", "choices": ["1", "−1", "√3", "0"], "answer": "B", "explanation": "tan(7π/4) = sin(7π/4)/cos(7π/4) = (−√2/2)/(√2/2) = −1."},
+    {"type": "mc", "stem": "In which quadrant does θ lie if sin θ < 0 and cos θ > 0?", "choices": ["I", "II", "III", "IV"], "answer": "D", "explanation": "Sine is negative in quadrants III and IV, and cosine is positive in I and IV. Only quadrant IV fits both."},
+    {"type": "mc", "stem": "What is the period of y = cos(πx/3)?", "choices": ["2π/3", "3", "6", "π/3"], "answer": "C", "explanation": "The period is 2π/(π/3) = 6."},
+    {"type": "mc", "stem": "A sinusoid has amplitude 4, period π, midline y = 1, and no horizontal shift. Which equation models it?", "choices": ["y = 4 sin(x) + 1", "y = 4 sin(2x) + 1", "y = 4 sin(πx) + 1", "y = sin(4x) + 1"], "answer": "B", "explanation": "Amplitude 4 gives the coefficient 4, midline 1 gives +1, and period π requires b = 2π/π = 2."},
+    {"type": "mc", "stem": "What is the maximum value of y = −3cos(2x) + 5?", "choices": ["2", "5", "8", "3"], "answer": "C", "explanation": "Since cos(2x) ranges from −1 to 1, −3cos(2x) ranges from −3 to 3, so y ranges from 2 to 8."},
+    {"type": "mc", "stem": "What is the exact value of sec(π/4)?", "choices": ["√2", "√2/2", "1", "2"], "answer": "A", "explanation": "sec(π/4) = 1/cos(π/4) = 1/(√2/2) = √2."},
+    {"type": "match", "stem": "Match each trig function with its unit-circle meaning.", "pairs": [["sin(θ)", "y-coordinate of the point on the unit circle"], ["cos(θ)", "x-coordinate of the point on the unit circle"], ["tan(θ)", "sin(θ) / cos(θ)"], ["csc(θ)", "1 / sin(θ)"]]},
+    {"type": "order", "stem": "Put these values of sin θ in order from smallest to largest.", "items": ["sin(7π/6) = −1/2", "sin(0) = 0", "sin(π/3) = √3/2", "sin(π/2) = 1"]},
+    {"type": "essay", "points": 4, "stem": "Explain why sine is an odd function and cosine is an even function, using the unit circle. Give one example of each property.", "explanation": "Full credit: explains that the angles θ and −θ have the same x-coordinate (reflection across the x-axis) so cos(−θ) = cos θ, and the y-coordinate changes sign so sin(−θ) = −sin θ; gives examples such as sin(−π/6) = −1/2 and cos(−π/3) = 1/2."},
+    {"type": "essay", "points": 4, "stem": "A Ferris wheel has radius 20 m, its center is 25 m above the ground, and it makes one revolution every 60 seconds. Write a sinusoidal model for the height h(t) if the rider starts at the lowest point at t = 0, then find h(15).", "explanation": "Full credit: midline 25 and amplitude 20; period 60 gives b = π/30; starting at the minimum requires a negative cosine, so h(t) = 25 − 20cos(πt/30); h(15) = 25 m because cos(π/2) = 0."},
+    {"type": "tf", "stem": "tan(θ) = sin(θ)/cos(θ) is defined for every real θ.", "answer": false, "explanation": "tan(θ) is undefined wherever cos(θ) = 0, such as θ = π/2."},
+    {"type": "mc", "stem": "What is the exact value of cos(5π/4)?", "choices": ["√2/2", "−√2/2", "−1/2", "1/2"], "answer": "B", "explanation": "5π/4 is in quadrant III with reference angle π/4, where cosine is negative: −√2/2."},
+    {"type": "ms", "stem": "Which angles θ in [0, 2π) have sin θ = −1/2? Select all that apply.", "choices": ["7π/6", "π/6", "11π/6", "5π/6"], "answer": ["A", "C"], "explanation": "Sine is −1/2 in quadrants III and IV at angles 7π/6 and 11π/6. The angles π/6 and 5π/6 have sine +1/2."},
+    {"type": "ms", "stem": "Which statements about y = cos(x) are true? Select all that apply.", "choices": ["Its maximum value is 1", "Its period is 2π", "It is an odd function", "Its y-intercept is 1"], "answer": ["A", "B", "D"], "explanation": "The maximum is 1, the period is 2π, and cos(0) = 1 gives the y-intercept. Cosine is even, not odd."},
+    {"type": "numeric", "stem": "Using a calculator in radian mode, find sin(1) to the nearest hundredth.", "answer": 0.84, "tolerance": 0.01, "explanation": "sin(1) ≈ 0.8415, which rounds to 0.84."},
+    {"type": "numeric", "stem": "A sinusoid has a maximum value of 9 and a minimum value of −3. What is its midline value?", "answer": 3, "tolerance": 0, "explanation": "The midline is the average of the maximum and minimum: (9 + (−3)) / 2 = 3."}
+  ]
+}

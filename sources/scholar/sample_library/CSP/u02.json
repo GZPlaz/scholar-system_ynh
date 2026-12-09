@@ -1,0 +1,33 @@
+{
+  "code": "CSP",
+  "unit": 2,
+  "title": "Binary and data representation",
+  "summary": "Students convert between binary, decimal and hexadecimal, explain how text, images and sound are stored as bits, and compare lossy and lossless compression.",
+  "questions": [
+    {"type": "mc", "stem": "What is the decimal value of the binary number 1011?", "choices": ["9", "13", "11", "10"], "answer": "C", "explanation": "1011 = 8 + 0 + 2 + 1 = 11."},
+    {"type": "mc", "stem": "Which binary number represents decimal 13?", "choices": ["1101", "1011", "1110", "1001"], "answer": "A", "explanation": "13 = 8 + 4 + 1, so the bits in the 8, 4 and 1 places are 1 and the 2 place is 0: 1101."},
+    {"type": "mc", "stem": "How many different values can 3 bits represent?", "choices": ["3", "6", "8", "9"], "answer": "C", "explanation": "Each bit doubles the count: 2 x 2 x 2 = 8 patterns, from 000 to 111."},
+    {"type": "mc", "stem": "Which hexadecimal digit represents decimal 11?", "choices": ["A", "C", "F", "B"], "answer": "D", "explanation": "Hexadecimal digits A to F stand for 10 to 15, so 11 is B."},
+    {"type": "mc", "stem": "Which hexadecimal value equals decimal 255?", "choices": ["FF", "F0", "EF", "FE"], "answer": "A", "explanation": "F is 15, so FF = 15 x 16 + 15 = 255."},
+    {"type": "mc", "stem": "In ASCII, what decimal code represents the uppercase letter A?", "choices": ["97", "48", "33", "65"], "answer": "D", "explanation": "Uppercase A is 65 in ASCII. Lowercase a is 97."},
+    {"type": "mc", "stem": "Why do computers use binary to store data?", "choices": ["Binary numbers are shorter than decimal numbers in every case", "Electronic circuits can reliably represent two states, such as on and off", "Binary is the only number system that programs can use", "Binary stores exact decimal fractions automatically"], "answer": "B", "explanation": "Two states are easy for electronic circuits to tell apart reliably, so binary is a natural fit for hardware."},
+    {"type": "mc", "stem": "What is the sum of the binary numbers 0101 and 0011?", "choices": ["0110", "1001", "1000", "0111"], "answer": "C", "explanation": "5 + 3 = 8, which is 1000 in binary."},
+    {"type": "mc", "stem": "Which is the binary representation of decimal 16?", "choices": ["10000", "1000", "10100", "10010"], "answer": "A", "explanation": "16 is a single 1 in the 16 place with zeros elsewhere: 10000."},
+    {"type": "mc", "stem": "What is the largest unsigned value that 4 bits can represent?", "choices": ["16", "8", "31", "15"], "answer": "D", "explanation": "Four bits give 16 patterns, from 0 to 15. The all-ones pattern 1111 is 15."},
+    {"type": "mc", "stem": "Which type of compression lets the original file be restored exactly?", "choices": ["Lossy compression", "Lossless compression", "Encryption", "Rounding"], "answer": "B", "explanation": "Lossless compression keeps all the original data, so decompressing gives back the exact file."},
+    {"type": "mc", "stem": "Which best describes lossy compression?", "choices": ["It stores every pixel at a higher resolution", "It changes a file into plain text", "It discards some data judged less important to make the file smaller", "It encrypts a file so it takes less space"], "answer": "C", "explanation": "Lossy compression removes detail that is hard to notice, such as fine image detail or quiet sound, to save space."},
+    {"type": "mc", "stem": "Which describes digital data?", "choices": ["Data that varies continuously, like the height of a sound wave", "Data that exists only on paper", "Data that cannot be copied", "Data represented by discrete values such as 0s and 1s"], "answer": "D", "explanation": "Digital data is stored as discrete values. Analog data varies continuously."},
+    {"type": "mc", "stem": "Which symbols does the hexadecimal number system use?", "choices": ["0 through 7 only", "0 through 9 and A through F", "A through Z only", "0 and 1 only"], "answer": "B", "explanation": "Hexadecimal uses 16 symbols: 0 to 9 and then A to F."},
+    {"type": "tf", "stem": "The binary number 1010 equals decimal 10.", "answer": true, "explanation": "1010 = 8 + 2 = 10."},
+    {"type": "tf", "stem": "Lossy compression can make a file smaller, but the original data cannot be restored exactly.", "answer": true, "explanation": "Data removed by lossy compression is gone, so the file cannot be rebuilt exactly."},
+    {"type": "tf", "stem": "The binary number 111 equals decimal 6.", "answer": false, "explanation": "111 = 4 + 2 + 1 = 7."},
+    {"type": "ms", "stem": "Which of the following are valid binary numbers? Select all that apply.", "choices": ["1001", "1210", "0000", "2"], "answer": ["A", "C"], "explanation": "Binary numbers use only the digits 0 and 1. 1210 and 2 contain other digits."},
+    {"type": "ms", "stem": "Which of the following are true about character codes? Select all that apply.", "choices": ["ASCII uses 7 bits per character in its standard form", "Unicode can represent characters from many languages", "ASCII can represent every emoji", "Unicode is only used for English letters", "Both ASCII and Unicode assign numeric codes to characters"], "answer": ["A", "B", "E"], "explanation": "Standard ASCII uses 7 bits and covers basic English characters. Unicode covers many scripts and symbols, and both assign numbers to characters."},
+    {"type": "short", "stem": "What number system uses only the digits 0 and 1?", "answer": ["binary", "base 2", "base-2"]},
+    {"type": "numeric", "stem": "Convert the binary number 11010010 to decimal.", "answer": 210, "tolerance": 0, "explanation": "128 + 64 + 16 + 2 = 210."},
+    {"type": "match", "stem": "Match each number system with its base.", "pairs": [["Binary", "Base 2"], ["Octal", "Base 8"], ["Decimal", "Base 10"], ["Hexadecimal", "Base 16"]]},
+    {"type": "order", "stem": "Put these units of data storage in order from smallest to largest.", "items": ["Bit", "Byte", "Kilobyte", "Megabyte"]},
+    {"type": "essay", "points": 4, "stem": "Explain how the binary number 1101 represents the decimal number 13. Show the place values.", "explanation": "Full credit: lists the place values 8, 4, 2 and 1; identifies the 1s in the 8, 4 and 1 places and the 0 in the 2 place; adds 8 + 4 + 1 to get 13."},
+    {"type": "essay", "points": 4, "stem": "Explain the difference between lossy and lossless compression. Give one example file type for each.", "explanation": "Full credit: says lossless compression keeps all original data so the file can be restored exactly, with an example such as PNG or ZIP; says lossy compression discards some data to make the file smaller, with an example such as JPEG or MP3; notes the trade-off between file size and quality."}
+  ]
+}
