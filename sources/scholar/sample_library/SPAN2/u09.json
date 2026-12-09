@@ -23,7 +23,7 @@
     {"type": "tf", "stem": "The noun nariz (nose) is masculine.", "answer": false, "explanation": "Nariz is feminine: la nariz."},
     {"type": "ms", "stem": "Which sentences are correct? Select all that apply.", "choices": ["Me duele el brazo.", "Me duelen los brazos.", "Me duelen el brazo.", "Me duele los brazos."], "answer": ["A", "B"], "explanation": "Brazo is singular and brazos is plural, so the verb must match: Me duele el brazo and Me duelen los brazos. The other two mismatch the verb and the noun."},
     {"type": "ms", "stem": "Which body parts come in pairs? Select all that apply.", "choices": ["los ojos", "la nariz", "las manos", "el corazón"], "answer": ["A", "C"], "explanation": "Eyes and hands come in pairs. The nose and the heart are single body parts."},
-    {"type": "short", "stem": "Write the Spanish word for 'heart'.", "answer": ["corazón", "corazon"], "explanation": "Corazón is the Spanish word for heart. The accent mark is on the o."},
+    {"type": "short", "stem": "Write the Spanish word for 'heart'. Include any accent marks.", "answer": ["corazón"], "explanation": "Corazón is the Spanish word for heart. The accent mark is on the o."},
     {"type": "short", "stem": "Write the Spanish word for 'back' (the part of the body).", "answer": ["espalda"], "explanation": "La espalda is the back of the body."},
     {"type": "match", "stem": "Match each Spanish body part with its English name.", "pairs": [["la mano", "hand"], ["el pie", "foot"], ["la boca", "mouth"], ["el brazo", "arm"]]},
     {"type": "order", "stem": "Put these body parts in order from the top of the body to the bottom.", "items": ["la cabeza", "los ojos", "la boca", "el estómago", "los pies"]},

@@ -17,6 +17,26 @@ checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
 
+def assert_key_grades(q):
+    """The question's own key gets full marks."""
+    item = AssessmentItem(question=q)
+    if q.qtype in ("mc", "tf"):
+        right = next(c.id for c in q.choices if c.is_correct)
+    elif q.qtype == "ms":
+        right = [c.id for c in q.choices if c.is_correct]
+    elif q.qtype == "short":
+        right = q.choices[0].text
+    elif q.qtype == "numeric":
+        right = str(q.numeric_answer)
+    elif q.qtype == "match":
+        right = {str(c.id): c.id for c in q.choices}
+    elif q.qtype == "order":
+        right = {str(c.id): n for n, c in enumerate(sorted(q.choices, key=lambda c: c.position), start=1)}
+    else:
+        return
+    assert grade_answer(item, right)[1] is True, q.stem
+
+
 def some_course():
     for code in samples.catalog():
         if samples.available_units(code):
@@ -62,24 +82,8 @@ def test_loading_a_course(app):
         a_ids = {i.question_id for i in unit1[0].items}
         b_ids = {i.question_id for i in unit1[1].items}
         assert not a_ids & b_ids  # the two quizzes don't share questions
-        # every question's key gives full marks to the right answer
         for q in std.questions:
-            item = AssessmentItem(question=q)
-            if q.qtype == "mc" or q.qtype == "tf":
-                right = next(c.id for c in q.choices if c.is_correct)
-            elif q.qtype == "ms":
-                right = [c.id for c in q.choices if c.is_correct]
-            elif q.qtype == "short":
-                right = q.choices[0].text
-            elif q.qtype == "numeric":
-                right = str(q.numeric_answer)
-            elif q.qtype == "match":
-                right = {str(c.id): c.id for c in q.choices}
-            elif q.qtype == "order":
-                right = {str(c.id): n for n, c in enumerate(sorted(q.choices, key=lambda c: c.position), start=1)}
-            else:
-                continue
-            assert grade_answer(item, right)[1] is True, q.stem
+            assert_key_grades(q)
         # loading again adds nothing
         assert samples.load_course(code, admin) == {"units": 0, "questions": 0, "exams": 0}
         db.session.commit()
@@ -103,3 +107,20 @@ def test_admin_page_and_cli(app):
     assert teacher.get("/staff/admin/samples").status_code == 403
     result = app.test_cli_runner().invoke(args=["load-samples", "NOPE"])
     assert result.exit_code != 0 and "Unknown course code" in result.output
+
+
+def test_whole_library_loads_and_every_key_grades(app):
+    catalog = samples.catalog()
+    with app.app_context():
+        admin = User.query.filter_by(username="admin").one()
+        total = {"units": 0, "questions": 0, "exams": 0}
+        for code in catalog:
+            for k, v in samples.load_course(code, admin).items():
+                total[k] += v
+        db.session.commit()
+        units = sum(len(samples.available_units(code)) for code in catalog)
+        assert total == {"units": units, "questions": 25 * units, "exams": 3 * units}
+        questions = Question.query.filter(Question.topic.like("%, unit %")).all()
+        assert len(questions) == 25 * units
+        for q in questions:
+            assert_key_grades(q)

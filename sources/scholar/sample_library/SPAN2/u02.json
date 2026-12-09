@@ -84,7 +84,7 @@
         "C",
         "D"
       ],
-      "explanation": "Ellos needs se levantan. The other three sentences use the correct pronoun and verb form."
+      "explanation": "The ellos form is se levantan. The other three sentences use the correct pronoun and verb form."
     },
     {
       "type": "ms",
@@ -234,18 +234,16 @@
     },
     {
       "type": "short",
-      "stem": "Write the vosotros reflexive form of 'levantarse' in the present tense (two words).",
+      "stem": "Write the vosotros reflexive form of 'levantarse' in the present tense (two words). Include any accent marks.",
       "answer": [
-        "os levantáis",
-        "os levantais"
+        "os levantáis"
       ]
     },
     {
       "type": "short",
-      "stem": "Write the vosotros form of 'vestirse' in the present tense (two words).",
+      "stem": "Write the vosotros form of 'vestirse' in the present tense (two words). Include any accent marks.",
       "answer": [
-        "os vestís",
-        "os vestis"
+        "os vestís"
       ]
     },
     {

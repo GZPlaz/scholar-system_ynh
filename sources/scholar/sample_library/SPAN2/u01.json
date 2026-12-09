@@ -175,7 +175,7 @@
         "B",
         "D"
       ],
-      "explanation": "Ellos needs tienen. Tener is irregular in yo (tengo) but regular in the other forms except tienes, tiene and tienen."
+      "explanation": "The ellos form is tienen. Tener is irregular in the yo form (tengo), tienes, tiene and tienen also change e→ie, and tenemos and tenéis are regular."
     },
     {
       "type": "mc",
@@ -239,18 +239,16 @@
     },
     {
       "type": "short",
-      "stem": "Write the vosotros form of 'hacer' in the present tense.",
+      "stem": "Write the vosotros form of 'hacer' in the present tense. Include any accent marks.",
       "answer": [
-        "hacéis",
-        "haceis"
+        "hacéis"
       ]
     },
     {
       "type": "short",
-      "stem": "Write the vosotros form of 'estar' in the present tense.",
+      "stem": "Write the vosotros form of 'estar' in the present tense. Include any accent marks.",
       "answer": [
-        "estáis",
-        "estais"
+        "estáis"
       ]
     },
     {

@@ -102,7 +102,7 @@ On a course's **Student growth** tab, create a plan: choose the pre-test and pos
 
 Tick the courses and click **Load**. For each unit Scholar adds a standard (for example `ALG1.U02`), the questions to the shared question bank and, in a sample course (`SAMPLE-ALG1`), the three exams as drafts. Teachers open an exam, **Duplicate** it into their own course and adjust it, or pick questions from the bank. Loading again never makes copies. From the command line: `flask load-samples` (everything) or `flask load-samples ALG1 BIO`.
 
-The questions were written by an AI model (Claude Haiku) and checked automatically for format and answer-key shape, and spot-checked by hand. Read them before using them in a graded test, and fix any key you disagree with: Scholar re-scores attempts when a key changes.
+The questions were written by an AI model (Claude Haiku), checked automatically for format and answer-key shape, then reviewed a second time by the same model working every question out before comparing it with its key. That review fixed 6 wrong keys and about a dozen ambiguous choices or wrong explanations. Spanish short answers require accent marks, and their stems say so. Read them before using them in a graded test, and fix any key you disagree with: Scholar re-scores attempts when a key changes.
 
 ### Retakes after the test
 

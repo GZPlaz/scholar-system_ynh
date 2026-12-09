@@ -53,14 +53,14 @@ def check_question(q, where):
             problems.append(f"{where}: essay needs an 'explanation' (what a full-credit answer includes)")
     elif kind == "match":
         pairs = q.get("pairs")
-        if not (isinstance(pairs, list) and 3 <= len(pairs) <= 6 and all(isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) and x.strip() for x in p) for p in pairs)):
-            problems.append(f"{where}: match 'pairs' must be 3 to 6 [left, right] string pairs")
+        if not (isinstance(pairs, list) and 4 <= len(pairs) <= 5 and all(isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) and x.strip() for x in p) for p in pairs)):
+            problems.append(f"{where}: match 'pairs' must be 4 or 5 [left, right] string pairs")
         elif len({p[1].strip().lower() for p in pairs}) != len(pairs) or len({p[0].strip().lower() for p in pairs}) != len(pairs):
             problems.append(f"{where}: match pairs must all be different on each side")
     elif kind == "order":
         items = q.get("items")
-        if not (isinstance(items, list) and 3 <= len(items) <= 6 and all(isinstance(x, str) and x.strip() for x in items)):
-            problems.append(f"{where}: order 'items' must be 3 to 6 strings in the correct order")
+        if not (isinstance(items, list) and 4 <= len(items) <= 5 and all(isinstance(x, str) and x.strip() for x in items)):
+            problems.append(f"{where}: order 'items' must be 4 or 5 strings in the correct order")
         elif len({x.strip().lower() for x in items}) != len(items):
             problems.append(f"{where}: order items must all be different")
     else:

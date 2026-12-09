@@ -23,7 +23,7 @@
     {"type": "tf", "stem": "The number 'veintiuno' means 21.", "answer": true, "explanation": "Veintiuno is 21. Numbers from 21 to 29 are often written as one word."},
     {"type": "ms", "stem": "Which of these are months of the year? Select all that apply.", "choices": ["marzo", "martes", "abril", "domingo"], "answer": ["A", "C"], "explanation": "Marzo and abril are months. Martes and domingo are days of the week."},
     {"type": "ms", "stem": "Which numbers are written correctly in Spanish? Select all that apply.", "choices": ["veinte", "treinta y cinco", "diez y ocho", "cuarenta y uno"], "answer": ["A", "B", "D"], "explanation": "Dieciocho is 18 and is written as one word. Diez y ocho is incorrect."},
-    {"type": "short", "stem": "What is the Spanish word for 'Saturday'? Include the accent mark.", "answer": ["sábado", "sabado"], "explanation": "Sábado is Saturday, with an accent on the á."},
+    {"type": "short", "stem": "What is the Spanish word for 'Saturday'? Include the accent mark.", "answer": ["sábado"], "explanation": "Sábado is Saturday, with an accent on the á."},
     {"type": "short", "stem": "Write the Spanish word for the number 90.", "answer": ["noventa"]},
     {"type": "match", "stem": "Match each time with the Spanish phrase that says it.", "pairs": [["1:00", "Es la una."], ["3:30", "Son las tres y media."], ["3:45", "Son las cuatro menos cuarto."], ["12:00", "Es mediodía."], ["6:15", "Son las seis y cuarto."]]},
     {"type": "order", "stem": "Put these times of day in order, from earliest to latest.", "items": ["Son las seis de la mañana.", "Es mediodía.", "Son las tres y media de la tarde.", "Son las nueve de la noche."]},

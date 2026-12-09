@@ -228,7 +228,10 @@
       "type": "short",
       "stem": "Which two cousins both love Emily in the Knight's Tale? Give both names.",
       "answer": [
-        "Palamon and Arcite"
+        "Palamon and Arcite",
+        "Arcite and Palamon",
+        "Palamon, Arcite",
+        "Arcite, Palamon"
       ],
       "explanation": "Palamon and Arcite are rival cousins who both fall in love with Emily."
     },

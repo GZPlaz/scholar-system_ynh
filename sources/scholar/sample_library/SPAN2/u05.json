@@ -158,7 +158,7 @@
         "empezaré"
       ],
       "answer": "C",
-      "explanation": "A specific start date is a completed event, so the preterite is used: empecé. Empezar adds a c in the yo preterite to keep the z sound."
+      "explanation": "A specific start date is a completed event, so the preterite is used: empecé. Empezar changes z to c in the yo preterite to keep the z sound."
     },
     {
       "type": "mc",
@@ -245,18 +245,16 @@
     },
     {
       "type": "short",
-      "stem": "Write the él form of 'leer' in the preterite.",
+      "stem": "Write the él form of 'leer' in the preterite. Include any accent marks.",
       "answer": [
-        "leyó",
-        "leyo"
+        "leyó"
       ]
     },
     {
       "type": "short",
-      "stem": "Write the nosotros imperfect form of 'ser'.",
+      "stem": "Write the nosotros imperfect form of 'ser'. Include any accent marks.",
       "answer": [
-        "éramos",
-        "eramos"
+        "éramos"
       ]
     },
     {
