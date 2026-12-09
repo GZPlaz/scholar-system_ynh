@@ -124,3 +124,20 @@ def test_whole_library_loads_and_every_key_grades(app):
         assert len(questions) == 25 * units
         for q in questions:
             assert_key_grades(q)
+
+
+def test_sample_courses_open_to_every_teacher(app):
+    code = some_course()
+    with app.app_context():
+        admin = User.query.filter_by(username="admin").one()
+        samples.load_course(code, admin)
+        db.session.commit()
+        course = Course.query.filter_by(code=f"SAMPLE-{code}").one()
+        teacher = User.query.filter_by(username="demo.instructor").one()
+        assert teacher not in course.instructors and course.has_instructor(teacher)
+        cid, exam_id = course.id, course.assessments[0].id
+    c = app.test_client()
+    login(c, "demo.instructor", "instructor123")
+    assert f"SAMPLE-{code}" in c.get("/staff/courses/").data.decode()
+    assert c.get(f"/staff/courses/{cid}").status_code == 200
+    assert c.get(f"/staff/assessments/{exam_id}").status_code == 200

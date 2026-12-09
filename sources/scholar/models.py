@@ -159,7 +159,14 @@ class Course(db.Model):
     def has_student(self, user):
         return any(e.user_id == user.id for e in self.enrollments)
 
+    @property
+    def is_sample(self):
+        """Sample-library courses (SAMPLE-...) are open to every teacher."""
+        return (self.code or "").startswith("SAMPLE-")
+
     def has_instructor(self, user):
+        if self.is_sample and getattr(user, "is_staff", False):
+            return True
         return any(i.id == user.id for i in self.instructors)
 
 

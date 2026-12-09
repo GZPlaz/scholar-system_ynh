@@ -13,7 +13,8 @@ def visible_courses(user, include_archived=False):
     if user.is_admin:
         query = Course.query
     elif user.is_staff:
-        query = Course.query.join(course_instructors).filter(course_instructors.c.user_id == user.id)
+        mine = db.session.query(course_instructors.c.course_id).filter(course_instructors.c.user_id == user.id)
+        query = Course.query.filter(db.or_(Course.id.in_(mine), Course.code.like("SAMPLE-%")))
     else:
         query = Course.query.join(Enrollment).filter(Enrollment.user_id == user.id)
     if not include_archived:

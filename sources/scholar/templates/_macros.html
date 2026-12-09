@@ -47,7 +47,7 @@
 {% if p.pages > 1 %}
 <div class="actions mt">
   {% if p.has_prev %}<a class="btn btn-sm" href="{{ url_for(endpoint, page=p.prev_num, **kwargs) }}">Previous page</a>{% endif %}
-  <span class="muted small">Page {{ p.page }} of {{ p.pages }}, {{ p.total }} in total</span>
+  <span class="muted small">Page {{ p.page }} of {{ p.pages }} ({{ "{:,}".format(p.total) }} items)</span>
   {% if p.has_next %}<a class="btn btn-sm" href="{{ url_for(endpoint, page=p.next_num, **kwargs) }}">Next page</a>{% endif %}
 </div>
 {% endif %}
