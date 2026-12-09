@@ -4,30 +4,285 @@
   "title": "The Middle Ages: The Canterbury Tales",
   "summary": "Students read selections from Chaucer's The Canterbury Tales and learn how its pilgrims, frame story and satire reveal medieval society.",
   "questions": [
-    {"type": "mc", "stem": "Who wrote The Canterbury Tales?", "choices": ["Edmund Spenser", "Geoffrey Chaucer", "John Milton", "William Shakespeare"], "answer": "B", "explanation": "Geoffrey Chaucer wrote The Canterbury Tales in Middle English in the late 1300s."},
-    {"type": "mc", "stem": "The pilgrims in the poem travel to the shrine of which saint?", "choices": ["Saint Patrick", "Saint Augustine", "Thomas Becket", "Saint Christopher"], "answer": "C", "explanation": "The pilgrims are headed to Canterbury Cathedral, where the murdered archbishop Thomas Becket is buried."},
-    {"type": "mc", "stem": "Where do the pilgrims gather before setting out for Canterbury?", "choices": ["The Tower of London", "The Tabard Inn in Southwark", "Westminster Abbey", "A monastery in Dover"], "answer": "B", "explanation": "The narrator meets the pilgrims at the Tabard Inn in Southwark, just outside London."},
-    {"type": "mc", "stem": "Which character, the innkeeper, proposes the storytelling contest for the pilgrims?", "choices": ["The Miller", "The Knight", "The Pardoner", "Harry Bailly, the innkeeper"], "answer": "D", "explanation": "Harry Bailly, the Host, proposes that each pilgrim tell two tales on the way out and two on the way back."},
-    {"type": "mc", "stem": "Which pilgrim tells the first tale, a chivalric romance about love and honor?", "choices": ["The Miller", "The Knight", "The Wife of Bath", "The Nun's Priest"], "answer": "B", "explanation": "The Knight, the most respected pilgrim, begins the storytelling with a romance about Palamon and Arcite."},
-    {"type": "mc", "stem": "Most of The Canterbury Tales is written in which verse form?", "choices": ["Blank verse", "Free verse", "Rhyming iambic pentameter couplets", "Sonnet"], "answer": "C", "explanation": "Chaucer uses pairs of rhyming lines in iambic pentameter, often called heroic couplets."},
-    {"type": "mc", "stem": "The Miller's Tale is best described as which kind of story?", "choices": ["A saint's legend", "A tragedy about a king", "A pastoral elegy", "A bawdy fabliau"], "answer": "D", "explanation": "A fabliau is a short, comic, often bawdy tale about tricks and sexual humor, and the Miller's Tale is a classic example."},
-    {"type": "mc", "stem": "Which pilgrim boasts about her five husbands and her knowledge of love?", "choices": ["The Prioress", "The Reeve", "The Wife of Bath", "The Pardoner"], "answer": "C", "explanation": "The Wife of Bath uses her prologue to argue for her own experience and her control over her husbands."},
-    {"type": "mc", "stem": "In what language is The Canterbury Tales written?", "choices": ["Latin", "Middle English", "Old English", "Modern English"], "answer": "B", "explanation": "Chaucer wrote in Middle English, which is readable with effort by modern students."},
-    {"type": "mc", "stem": "The Pardoner's Tale is most often read as a warning against which vice?", "choices": ["Gluttony", "Sloth", "Pride", "Greed"], "answer": "D", "explanation": "The tale of three rioters who seek Death and find gold shows how greed leads to destruction, which is ironic because the Pardoner himself is greedy."},
-    {"type": "mc", "stem": "Which pilgrim is a nun who speaks French and is delicate about her manners?", "choices": ["The Prioress", "The Wife of Bath", "The Summoner", "The Franklin"], "answer": "A", "explanation": "Chaucer's Prioress is a nun whose refined manners and courtly French contrast with the religious life she is meant to lead."},
-    {"type": "mc", "stem": "The 'frame narrative' of The Canterbury Tales refers to which element?", "choices": ["A rhyme scheme", "The pilgrimage story that links the tales", "A footnote system", "A preface written by the printer"], "answer": "B", "explanation": "The journey to Canterbury and the Host's contest form the frame that surrounds and connects the individual tales."},
-    {"type": "mc", "stem": "What is the job of the Summoner in the poem?", "choices": ["A monk who copies manuscripts", "An official who summons sinners to church court", "A knight's squire", "A farmer who sells grain"], "answer": "B", "explanation": "The Summoner calls people to ecclesiastical courts, and Chaucer portrays him as corrupt and willing to take bribes."},
-    {"type": "mc", "stem": "Which pilgrim is the Knight's son, a young squire who loves song and dance?", "choices": ["The Squire", "The Plowman", "The Clerk", "The Yeoman"], "answer": "A", "explanation": "The Squire is the Knight's son, and Chaucer describes him as a lively young man who serves in battle."},
-    {"type": "tf", "stem": "The Canterbury Tales was finished by Chaucer before his death.", "answer": false, "explanation": "The collection is unfinished. Several pilgrims' tales are never told, and the work breaks off."},
-    {"type": "tf", "stem": "The Host, Harry Bailly, joins the pilgrimage as a traveling companion.", "answer": true, "explanation": "The Host travels with the pilgrims, rides with them, and judges the storytelling contest."},
-    {"type": "tf", "stem": "The Canterbury Tales is written in Old English.", "answer": false, "explanation": "The poem is written in Middle English, the language that developed after the Norman Conquest."},
-    {"type": "ms", "stem": "Which of these are tales told by pilgrims in The Canterbury Tales? Select all that apply.", "choices": ["The Knight's Tale", "The Miller's Tale", "Sir Gawain and the Green Knight", "The Pardoner's Tale", "The Wife of Bath's Tale"], "answer": ["A", "B", "D", "E"], "explanation": "Sir Gawain and the Green Knight is a separate Middle English poem, not one of Chaucer's tales."},
-    {"type": "ms", "stem": "Which features are typical of Chaucer's General Prologue? Select all that apply.", "choices": ["Vivid character sketches", "Ironic praise of corrupt characters", "Free verse with no rhyme", "Satire of church officials"], "answer": ["A", "B", "D"], "explanation": "Chaucer uses detailed portraits, ironic praise and satire, but the poem is written in rhyming couplets, not free verse."},
-    {"type": "short", "stem": "Which two cousins both love Emily in the Knight's Tale? Give both names.", "answer": ["Palamon and Arcite"], "explanation": "Palamon and Arcite are rival cousins who both fall in love with Emily."},
-    {"type": "short", "stem": "What is the English city that is the pilgrims' destination?", "answer": ["Canterbury"], "explanation": "The pilgrims travel to Canterbury to visit the shrine of Thomas Becket."},
-    {"type": "match", "stem": "Match each pilgrim with the kind of tale he or she tells.", "pairs": [["The Knight", "A chivalric romance about love and honor"], ["The Miller", "A bawdy fabliau about a foolish carpenter"], ["The Pardoner", "A sermon warning against greed"], ["The Wife of Bath", "A tale about what women most desire"]]},
-    {"type": "order", "stem": "Put the events of The Pardoner's Tale in the order they happen.", "items": ["Three rioters swear to find and kill Death", "They find a hoard of gold beneath an oak tree", "One of them goes to town and buys poison", "All three drink the poisoned wine and die"]},
-    {"type": "essay", "points": 4, "stem": "Explain how Chaucer uses irony in the General Prologue to reveal the hypocrisy of one pilgrim. Use a specific portrait as your example.", "explanation": "Full credit: names a specific pilgrim (such as the Monk, who loves hunting and fine things despite his vows, or the Prioress), explains that the narrator's praise or description exposes a contradiction, and states the satirical effect on the reader."},
-    {"type": "essay", "points": 4, "stem": "Explain how the frame story of the pilgrimage gives unity to the collection of tales. Use one example of a tale that reveals its teller's character.", "explanation": "Full credit: explains that the journey to Canterbury and the Host's storytelling contest link the tales, notes that each tale reveals something about its teller, and gives one accurate example such as the Pardoner or the Wife of Bath."}
+    {
+      "type": "mc",
+      "stem": "Who wrote The Canterbury Tales?",
+      "choices": [
+        "Geoffrey Chaucer",
+        "John Milton",
+        "William Shakespeare",
+        "Edmund Spenser"
+      ],
+      "answer": "A",
+      "explanation": "Geoffrey Chaucer wrote The Canterbury Tales in Middle English in the late 1300s."
+    },
+    {
+      "type": "mc",
+      "stem": "The pilgrims in the poem travel to the shrine of which saint?",
+      "choices": [
+        "Saint Patrick",
+        "Saint Augustine",
+        "Thomas Becket",
+        "Saint Christopher"
+      ],
+      "answer": "C",
+      "explanation": "The pilgrims are headed to Canterbury Cathedral, where the murdered archbishop Thomas Becket is buried."
+    },
+    {
+      "type": "mc",
+      "stem": "Where do the pilgrims gather before setting out for Canterbury?",
+      "choices": [
+        "A monastery in Dover",
+        "The Tower of London",
+        "The Tabard Inn in Southwark",
+        "Westminster Abbey"
+      ],
+      "answer": "C",
+      "explanation": "The narrator meets the pilgrims at the Tabard Inn in Southwark, just outside London."
+    },
+    {
+      "type": "mc",
+      "stem": "Which character, the innkeeper, proposes the storytelling contest for the pilgrims?",
+      "choices": [
+        "The Pardoner",
+        "Harry Bailly, the innkeeper",
+        "The Miller",
+        "The Knight"
+      ],
+      "answer": "B",
+      "explanation": "Harry Bailly, the Host, proposes that each pilgrim tell two tales on the way out and two on the way back."
+    },
+    {
+      "type": "mc",
+      "stem": "Which pilgrim tells the first tale, a chivalric romance about love and honor?",
+      "choices": [
+        "The Knight",
+        "The Wife of Bath",
+        "The Nun's Priest",
+        "The Miller"
+      ],
+      "answer": "A",
+      "explanation": "The Knight, the most respected pilgrim, begins the storytelling with a romance about Palamon and Arcite."
+    },
+    {
+      "type": "mc",
+      "stem": "Most of The Canterbury Tales is written in which verse form?",
+      "choices": [
+        "Blank verse",
+        "Free verse",
+        "Rhyming iambic pentameter couplets",
+        "Sonnet"
+      ],
+      "answer": "C",
+      "explanation": "Chaucer uses pairs of rhyming lines in iambic pentameter, often called heroic couplets."
+    },
+    {
+      "type": "mc",
+      "stem": "The Miller's Tale is best described as which kind of story?",
+      "choices": [
+        "A bawdy fabliau",
+        "A saint's legend",
+        "A tragedy about a king",
+        "A pastoral elegy"
+      ],
+      "answer": "A",
+      "explanation": "A fabliau is a short, comic, often bawdy tale about tricks and sexual humor, and the Miller's Tale is a classic example."
+    },
+    {
+      "type": "mc",
+      "stem": "Which pilgrim boasts about her five husbands and her knowledge of love?",
+      "choices": [
+        "The Wife of Bath",
+        "The Pardoner",
+        "The Prioress",
+        "The Reeve"
+      ],
+      "answer": "A",
+      "explanation": "The Wife of Bath uses her prologue to argue for her own experience and her control over her husbands."
+    },
+    {
+      "type": "mc",
+      "stem": "In what language is The Canterbury Tales written?",
+      "choices": [
+        "Middle English",
+        "Old English",
+        "Modern English",
+        "Latin"
+      ],
+      "answer": "A",
+      "explanation": "Chaucer wrote in Middle English, which is readable with effort by modern students."
+    },
+    {
+      "type": "mc",
+      "stem": "The Pardoner's Tale is most often read as a warning against which vice?",
+      "choices": [
+        "Gluttony",
+        "Sloth",
+        "Pride",
+        "Greed"
+      ],
+      "answer": "D",
+      "explanation": "The tale of three rioters who seek Death and find gold shows how greed leads to destruction, which is ironic because the Pardoner himself is greedy."
+    },
+    {
+      "type": "mc",
+      "stem": "Which pilgrim is a nun who speaks French and is delicate about her manners?",
+      "choices": [
+        "The Franklin",
+        "The Prioress",
+        "The Wife of Bath",
+        "The Summoner"
+      ],
+      "answer": "B",
+      "explanation": "Chaucer's Prioress is a nun whose refined manners and courtly French contrast with the religious life she is meant to lead."
+    },
+    {
+      "type": "mc",
+      "stem": "The 'frame narrative' of The Canterbury Tales refers to which element?",
+      "choices": [
+        "A footnote system",
+        "A preface written by the printer",
+        "A rhyme scheme",
+        "The pilgrimage story that links the tales"
+      ],
+      "answer": "D",
+      "explanation": "The journey to Canterbury and the Host's contest form the frame that surrounds and connects the individual tales."
+    },
+    {
+      "type": "mc",
+      "stem": "What is the job of the Summoner in the poem?",
+      "choices": [
+        "An official who summons sinners to church court",
+        "A knight's squire",
+        "A farmer who sells grain",
+        "A monk who copies manuscripts"
+      ],
+      "answer": "A",
+      "explanation": "The Summoner calls people to ecclesiastical courts, and Chaucer portrays him as corrupt and willing to take bribes."
+    },
+    {
+      "type": "mc",
+      "stem": "Which pilgrim is the Knight's son, a young squire who loves song and dance?",
+      "choices": [
+        "The Squire",
+        "The Plowman",
+        "The Clerk",
+        "The Yeoman"
+      ],
+      "answer": "A",
+      "explanation": "The Squire is the Knight's son, and Chaucer describes him as a lively young man who serves in battle."
+    },
+    {
+      "type": "tf",
+      "stem": "The Canterbury Tales was finished by Chaucer before his death.",
+      "answer": false,
+      "explanation": "The collection is unfinished. Several pilgrims' tales are never told, and the work breaks off."
+    },
+    {
+      "type": "tf",
+      "stem": "The Host, Harry Bailly, joins the pilgrimage as a traveling companion.",
+      "answer": true,
+      "explanation": "The Host travels with the pilgrims, rides with them, and judges the storytelling contest."
+    },
+    {
+      "type": "tf",
+      "stem": "The Canterbury Tales is written in Old English.",
+      "answer": false,
+      "explanation": "The poem is written in Middle English, the language that developed after the Norman Conquest."
+    },
+    {
+      "type": "ms",
+      "stem": "Which of these are tales told by pilgrims in The Canterbury Tales? Select all that apply.",
+      "choices": [
+        "The Knight's Tale",
+        "The Miller's Tale",
+        "Sir Gawain and the Green Knight",
+        "The Pardoner's Tale",
+        "The Wife of Bath's Tale"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "explanation": "Sir Gawain and the Green Knight is a separate Middle English poem, not one of Chaucer's tales."
+    },
+    {
+      "type": "ms",
+      "stem": "Which features are typical of Chaucer's General Prologue? Select all that apply.",
+      "choices": [
+        "Vivid character sketches",
+        "Ironic praise of corrupt characters",
+        "Free verse with no rhyme",
+        "Satire of church officials"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "Chaucer uses detailed portraits, ironic praise and satire, but the poem is written in rhyming couplets, not free verse."
+    },
+    {
+      "type": "short",
+      "stem": "Which two cousins both love Emily in the Knight's Tale? Give both names.",
+      "answer": [
+        "Palamon and Arcite"
+      ],
+      "explanation": "Palamon and Arcite are rival cousins who both fall in love with Emily."
+    },
+    {
+      "type": "short",
+      "stem": "What is the English city that is the pilgrims' destination?",
+      "answer": [
+        "Canterbury"
+      ],
+      "explanation": "The pilgrims travel to Canterbury to visit the shrine of Thomas Becket."
+    },
+    {
+      "type": "match",
+      "stem": "Match each pilgrim with the kind of tale he or she tells.",
+      "pairs": [
+        [
+          "The Knight",
+          "A chivalric romance about love and honor"
+        ],
+        [
+          "The Miller",
+          "A bawdy fabliau about a foolish carpenter"
+        ],
+        [
+          "The Pardoner",
+          "A sermon warning against greed"
+        ],
+        [
+          "The Wife of Bath",
+          "A tale about what women most desire"
+        ]
+      ]
+    },
+    {
+      "type": "order",
+      "stem": "Put the events of The Pardoner's Tale in the order they happen.",
+      "items": [
+        "Three rioters swear to find and kill Death",
+        "They find a hoard of gold beneath an oak tree",
+        "One of them goes to town and buys poison",
+        "All three drink the poisoned wine and die"
+      ]
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "Explain how Chaucer uses irony in the General Prologue to reveal the hypocrisy of one pilgrim. Use a specific portrait as your example.",
+      "explanation": "Full credit: names a specific pilgrim (such as the Monk, who loves hunting and fine things despite his vows, or the Prioress), explains that the narrator's praise or description exposes a contradiction, and states the satirical effect on the reader."
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "Explain how the frame story of the pilgrimage gives unity to the collection of tales. Use one example of a tale that reveals its teller's character.",
+      "explanation": "Full credit: explains that the journey to Canterbury and the Host's storytelling contest link the tales, notes that each tale reveals something about its teller, and gives one accurate example such as the Pardoner or the Wife of Bath."
+    }
   ]
 }

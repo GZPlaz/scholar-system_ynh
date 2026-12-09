@@ -1,0 +1,33 @@
+{
+  "code": "SPAN1",
+  "unit": 2,
+  "title": "Numbers, dates and time",
+  "summary": "Students learn Spanish numbers, the days of the week and months, and how to tell time, give dates and say their age.",
+  "questions": [
+    {"type": "mc", "stem": "How do you say the number 15 in Spanish?", "choices": ["catorce", "cincuenta", "quince", "dieciséis"], "answer": "C", "explanation": "Quince is 15. Catorce is 14, dieciséis is 16 and cincuenta is 50."},
+    {"type": "mc", "stem": "What is the Spanish word for 'thirty'?", "choices": ["trece", "tres", "tercero", "treinta"], "answer": "D", "explanation": "Treinta is 30. Trece is 13, tres is 3 and tercero means third."},
+    {"type": "mc", "stem": "Which number is 'ochenta'?", "choices": ["8", "80", "18", "800"], "answer": "B", "explanation": "Ochenta is 80. Ochocientos is 800."},
+    {"type": "mc", "stem": "What is 'cuarenta y dos' written in digits?", "choices": ["24", "40", "400", "42"], "answer": "D", "explanation": "Cuarenta y dos is 42. Cuatrocientos is 400."},
+    {"type": "mc", "stem": "What day of the week is 'lunes'?", "choices": ["Monday", "Tuesday", "Saturday", "Friday"], "answer": "A", "explanation": "Lunes is Monday. Martes is Tuesday and sábado is Saturday."},
+    {"type": "mc", "stem": "Which month is 'marzo' in English?", "choices": ["January", "March", "May", "August"], "answer": "B", "explanation": "Marzo is March. Mayo is May."},
+    {"type": "mc", "stem": "Which day comes right after 'miércoles' in the week?", "choices": ["viernes", "martes", "jueves", "domingo"], "answer": "C", "explanation": "The week runs lunes, martes, miércoles, jueves, viernes, sábado, domingo."},
+    {"type": "mc", "stem": "How do you ask 'What time is it?' in Spanish?", "choices": ["¿Qué hora es?", "¿Cuál es la fecha?", "¿Cuántos años tienes?", "¿Qué día es?"], "answer": "A", "explanation": "¿Qué hora es? asks the time. ¿Qué día es? asks the day, and ¿Cuál es la fecha? asks the date."},
+    {"type": "mc", "stem": "A clock shows 1:00. Which sentence is correct?", "choices": ["Son la una.", "Es la una.", "Son las una.", "Es las una."], "answer": "B", "explanation": "Use es la una for one o'clock only. All other hours use son las, for example son las dos."},
+    {"type": "mc", "stem": "How do you say '3:30' in Spanish?", "choices": ["Son las tres y media.", "Son las tres menos cuarto.", "Son las tres y cuarto.", "Es la tres y media."], "answer": "A", "explanation": "Y media means half past. Y cuarto means quarter past and menos cuarto means quarter to."},
+    {"type": "mc", "stem": "Which sentence says 'It is quarter to four'?", "choices": ["Son las tres y cuarto.", "Son las cuatro y media.", "Son las cuatro menos cuarto.", "Son las tres y media."], "answer": "C", "explanation": "Menos cuarto means a quarter to the next hour, so 3:45 is son las cuatro menos cuarto."},
+    {"type": "mc", "stem": "What does 'mediodía' mean?", "choices": ["midnight", "noon", "dawn", "sunset"], "answer": "B", "explanation": "Mediodía is noon. Medianoche is midnight."},
+    {"type": "mc", "stem": "Which question asks someone when their birthday is?", "choices": ["¿Cuántos años tienes?", "¿Qué hora es?", "¿Cómo te llamas?", "¿Cuándo es tu cumpleaños?"], "answer": "D", "explanation": "¿Cuándo es tu cumpleaños? means When is your birthday? Cuántos años tienes asks age."},
+    {"type": "mc", "stem": "Which sentence means 'I am fifteen years old'?", "choices": ["Soy quince años.", "Tengo quince años.", "Estoy quince años.", "Hay quince años."], "answer": "B", "explanation": "Age is expressed with tener: tengo quince años. Do not use ser or estar for age."},
+    {"type": "tf", "stem": "In Spanish, the names of days and months are normally written with a lowercase first letter.", "answer": true, "explanation": "Unlike English, Spanish days and months are not capitalized, for example lunes and marzo."},
+    {"type": "tf", "stem": "The phrase 'Es la dos' is the correct way to say it is 2:00.", "answer": false, "explanation": "Only one o'clock uses es la. The correct phrase is Son las dos."},
+    {"type": "tf", "stem": "The number 'veintiuno' means 21.", "answer": true, "explanation": "Veintiuno is 21. Numbers from 21 to 29 are often written as one word."},
+    {"type": "ms", "stem": "Which of these are months of the year? Select all that apply.", "choices": ["marzo", "martes", "abril", "domingo"], "answer": ["A", "C"], "explanation": "Marzo and abril are months. Martes and domingo are days of the week."},
+    {"type": "ms", "stem": "Which numbers are written correctly in Spanish? Select all that apply.", "choices": ["veinte", "treinta y cinco", "diez y ocho", "cuarenta y uno"], "answer": ["A", "B", "D"], "explanation": "Dieciocho is 18 and is written as one word. Diez y ocho is incorrect."},
+    {"type": "short", "stem": "What is the Spanish word for 'Saturday'? Include the accent mark.", "answer": ["sábado", "sabado"], "explanation": "Sábado is Saturday, with an accent on the á."},
+    {"type": "short", "stem": "Write the Spanish word for the number 90.", "answer": ["noventa"]},
+    {"type": "match", "stem": "Match each time with the Spanish phrase that says it.", "pairs": [["1:00", "Es la una."], ["3:30", "Son las tres y media."], ["3:45", "Son las cuatro menos cuarto."], ["12:00", "Es mediodía."], ["6:15", "Son las seis y cuarto."]]},
+    {"type": "order", "stem": "Put these times of day in order, from earliest to latest.", "items": ["Son las seis de la mañana.", "Es mediodía.", "Son las tres y media de la tarde.", "Son las nueve de la noche."]},
+    {"type": "essay", "points": 4, "stem": "Write 3 to 4 sentences in Spanish about your birthday. Include the month, the date and your age.", "explanation": "Full credit: names a month in Spanish in lowercase, gives the date with el and de (for example el cinco de mayo), states age with tengo and años, and uses correct accents."},
+    {"type": "essay", "points": 4, "stem": "Explain in English how to say 'quarter to four' and 'half past three' in Spanish. Also explain when to use 'es la una' and when to use 'son las', and give one example of each.", "explanation": "Full credit: explains that menos cuarto means quarter to and y media means half past, with son las cuatro menos cuarto and son las tres y media. States that es la una is used only for one o'clock and son las is used for all other hours, with a correct example."}
+  ]
+}

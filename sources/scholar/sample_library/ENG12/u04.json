@@ -1,0 +1,286 @@
+{
+  "code": "ENG12",
+  "unit": 4,
+  "title": "The 17th and 18th centuries: metaphysical poets and satire",
+  "summary": "Students read metaphysical poetry with its surprising conceits and the satire of Pope and Swift, and see how these writers used wit to examine love, faith and society.",
+  "questions": [
+    {
+      "type": "mc",
+      "stem": "Which poet wrote 'A Valediction: Forbidding Mourning', which compares two lovers to a pair of compasses?",
+      "choices": [
+        "John Milton",
+        "Andrew Marvell",
+        "John Donne",
+        "Alexander Pope"
+      ],
+      "answer": "C",
+      "explanation": "John Donne uses the compass image to show that two lovers stay connected even when they are apart."
+    },
+    {
+      "type": "mc",
+      "stem": "The metaphysical poets are known for an extended, surprising comparison called a:",
+      "choices": [
+        "Refrain",
+        "Conceit",
+        "Sestina",
+        "Elegy"
+      ],
+      "answer": "B",
+      "explanation": "A conceit is an elaborate, witty comparison between two very unlike things, a hallmark of metaphysical poetry."
+    },
+    {
+      "type": "mc",
+      "stem": "Which satirical mock-epic by Alexander Pope is about a stolen lock of hair?",
+      "choices": [
+        "Robinson Crusoe",
+        "Paradise Lost",
+        "Gulliver's Travels",
+        "The Rape of the Lock"
+      ],
+      "answer": "D",
+      "explanation": "Pope treats a trivial quarrel over a lock of hair with the grand style of an epic, which makes the poem satire."
+    },
+    {
+      "type": "mc",
+      "stem": "Which Jonathan Swift essay proposes that the poor sell their children as food for the rich?",
+      "choices": [
+        "A Modest Proposal",
+        "Gulliver's Travels",
+        "An Essay on Criticism",
+        "Areopagitica"
+      ],
+      "answer": "A",
+      "explanation": "Swift's ironic proposal exposes English cruelty and economic neglect of Ireland."
+    },
+    {
+      "type": "mc",
+      "stem": "Which term refers to writing that ridicules human vices or follies in order to provoke change?",
+      "choices": [
+        "Elegy",
+        "Satire",
+        "Ode",
+        "Sonnet"
+      ],
+      "answer": "B",
+      "explanation": "Satire uses humor, irony and exaggeration to criticize people or institutions."
+    },
+    {
+      "type": "mc",
+      "stem": "What is a heroic couplet?",
+      "choices": [
+        "Two rhyming lines in iambic pentameter",
+        "A four-line stanza with an ABAB rhyme",
+        "A line of fourteen syllables with no rhyme",
+        "A ballad refrain"
+      ],
+      "answer": "A",
+      "explanation": "Pope wrote most of his poems in heroic couplets, which give his satire its sharp, balanced wit."
+    },
+    {
+      "type": "mc",
+      "stem": "Which 17th-century poet wrote 'To His Coy Mistress'?",
+      "choices": [
+        "Samuel Johnson",
+        "Andrew Marvell",
+        "Alexander Pope",
+        "John Milton"
+      ],
+      "answer": "B",
+      "explanation": "Andrew Marvell's poem urges a reluctant lover to seize the time before death and decay."
+    },
+    {
+      "type": "mc",
+      "stem": "George Herbert's religious poem 'The Altar' is famous because it is:",
+      "choices": [
+        "Printed in the shape of an altar",
+        "Written as a sonnet cycle",
+        "Written entirely in Latin",
+        "Told by a single speaker in prose"
+      ],
+      "answer": "A",
+      "explanation": "Herbert arranges the lines on the page in the shape of an altar, so the form matches the subject."
+    },
+    {
+      "type": "mc",
+      "stem": "Which Pope line is often quoted: 'To err is human, to forgive divine'?",
+      "choices": [
+        "The Rape of the Lock",
+        "A Modest Proposal",
+        "Paradise Lost",
+        "An Essay on Criticism"
+      ],
+      "answer": "D",
+      "explanation": "The line comes from Pope's An Essay on Criticism, a poem about judgment and taste."
+    },
+    {
+      "type": "mc",
+      "stem": "What is the name of the narrator who travels to Lilliput in Swift's satire?",
+      "choices": [
+        "Lemuel Gulliver",
+        "Robinson Crusoe",
+        "Tom Jones",
+        "Samuel Pepys"
+      ],
+      "answer": "A",
+      "explanation": "Lemuel Gulliver's voyages let Swift satirize English politics, science and human nature."
+    },
+    {
+      "type": "mc",
+      "stem": "Which movement valued reason, order and clear form in 18th-century English literature?",
+      "choices": [
+        "Surrealism",
+        "Neoclassicism",
+        "Romanticism",
+        "Modernism"
+      ],
+      "answer": "B",
+      "explanation": "Neoclassical writers such as Pope and Swift admired balance, wit and the models of classical Rome."
+    },
+    {
+      "type": "mc",
+      "stem": "Marvell's 'To His Coy Mistress' urges the lovers to seize the day before time runs out. What is the Latin name for this idea?",
+      "choices": [
+        "Ubi sunt",
+        "Deus ex machina",
+        "Carpe diem",
+        "In medias res"
+      ],
+      "answer": "C",
+      "explanation": "Carpe diem means 'seize the day,' a common theme in poems about the brevity of life."
+    },
+    {
+      "type": "mc",
+      "stem": "John Donne was dean of which London cathedral?",
+      "choices": [
+        "Canterbury Cathedral",
+        "St. Paul's Cathedral",
+        "York Minster",
+        "Westminster Abbey"
+      ],
+      "answer": "B",
+      "explanation": "Donne became dean of St. Paul's Cathedral in 1621, after his years as a poet of love and wit."
+    },
+    {
+      "type": "mc",
+      "stem": "Which writer's Dictionary of the English Language set standards for the language in 1755?",
+      "choices": [
+        "Jonathan Swift",
+        "Samuel Johnson",
+        "Alexander Pope",
+        "Daniel Defoe"
+      ],
+      "answer": "B",
+      "explanation": "Samuel Johnson's dictionary was the most influential English dictionary of the 18th century."
+    },
+    {
+      "type": "tf",
+      "stem": "John Donne's poetry is part of the Romantic movement.",
+      "answer": false,
+      "explanation": "Donne is a metaphysical poet of the early 17th century, before the Romantic movement of the late 18th and early 19th centuries."
+    },
+    {
+      "type": "tf",
+      "stem": "Jonathan Swift's A Modest Proposal is written as a satire.",
+      "answer": true,
+      "explanation": "Swift's speaker sounds calm and reasonable, but the ironic proposal is a satire of English cruelty."
+    },
+    {
+      "type": "tf",
+      "stem": "Alexander Pope wrote the epic Paradise Lost.",
+      "answer": false,
+      "explanation": "Paradise Lost was written by John Milton, not by Pope."
+    },
+    {
+      "type": "ms",
+      "stem": "Which features are characteristic of metaphysical poetry? Select all that apply.",
+      "choices": [
+        "Witty, surprising conceits",
+        "Intellectual argument within a love or religious poem",
+        "Strict Elizabethan sonnet cycles about courtly love only",
+        "Unexpected imagery and metaphor"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "Metaphysical poets combine argument, wit and striking images, but they do not limit themselves to courtly love sonnets."
+    },
+    {
+      "type": "ms",
+      "stem": "Which of these works are satires? Select all that apply.",
+      "choices": [
+        "A Modest Proposal",
+        "The Rape of the Lock",
+        "Paradise Lost",
+        "Gulliver's Travels",
+        "Robinson Crusoe"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "Paradise Lost is an epic about the Fall of Man and Robinson Crusoe is an adventure novel, so neither is a satire."
+    },
+    {
+      "type": "numeric",
+      "stem": "In what year did Samuel Johnson's Dictionary of the English Language appear?",
+      "answer": 1755,
+      "tolerance": 0,
+      "explanation": "Johnson's dictionary was published in 1755."
+    },
+    {
+      "type": "short",
+      "stem": "Give the last name of the poet who wrote Paradise Lost.",
+      "answer": [
+        "Milton"
+      ],
+      "explanation": "John Milton published Paradise Lost in 1667."
+    },
+    {
+      "type": "match",
+      "stem": "Match each writer with his best-known work or style.",
+      "pairs": [
+        [
+          "John Donne",
+          "Metaphysical love poetry full of conceits"
+        ],
+        [
+          "Alexander Pope",
+          "The Rape of the Lock"
+        ],
+        [
+          "Jonathan Swift",
+          "A Modest Proposal"
+        ],
+        [
+          "Samuel Johnson",
+          "A Dictionary of the English Language"
+        ]
+      ]
+    },
+    {
+      "type": "order",
+      "stem": "Put these works in order of publication, earliest to latest.",
+      "items": [
+        "Paradise Lost (1667)",
+        "The Rape of the Lock (1712)",
+        "Gulliver's Travels (1726)",
+        "Johnson's Dictionary (1755)"
+      ]
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "Explain how Swift uses irony in A Modest Proposal to criticize English policy toward Ireland. Use a specific example from the essay.",
+      "explanation": "Full credit: identifies the speaker's calm proposal to sell Irish children as food, explains that the reasonable tone makes the cruelty of the plan shocking, and names a target of the satire such as English landlords or economic policy."
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "Explain how John Donne's compass image in 'A Valediction: Forbidding Mourning' works as a metaphysical conceit. Show how it supports the poem's argument.",
+      "explanation": "Full credit: identifies the comparison of two lovers to the two feet of a compass, explains that the fixed foot keeps the roaming foot connected and returning, and states that the image supports the argument that the lovers' bond does not break when they are apart."
+    }
+  ]
+}

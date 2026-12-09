@@ -4,30 +4,283 @@
   "title": "The Anglo-Saxon period: Beowulf",
   "summary": "Students read the Old English epic Beowulf and learn its heroic code, its poetic devices and the values of Anglo-Saxon society.",
   "questions": [
-    {"type": "mc", "stem": "Which term names a compound descriptive phrase used in place of a simple noun, such as 'whale-road' for the sea?", "choices": ["Caesura", "Wergild", "Kenning", "Alliteration"], "answer": "C", "explanation": "A kenning is a figurative compound phrase, common in Old English poetry, that replaces a simple noun."},
-    {"type": "mc", "stem": "Whose great hall, Heorot, is attacked by the monster Grendel?", "choices": ["Hygelac", "Unferth", "Scyld", "Hrothgar"], "answer": "D", "explanation": "Hrothgar is the Danish king who owns Heorot, the hall where his warriors feast."},
-    {"type": "mc", "stem": "Which hero comes from the land of the Geats to help the Danes?", "choices": ["Beowulf", "Sigemund", "Hrothulf", "Wiglaf"], "answer": "A", "explanation": "Beowulf, a Geatish warrior, sails to Denmark to fight Grendel."},
-    {"type": "mc", "stem": "Beowulf fights Grendel without a weapon. What does he use instead?", "choices": ["A sword forged by giants", "His bare hands", "A poisoned arrow", "A spear thrown from the hall"], "answer": "B", "explanation": "Beowulf tears off Grendel's arm with his bare hands, showing his great strength."},
-    {"type": "mc", "stem": "Which monster does Beowulf follow into an underwater cave to fight after Grendel dies?", "choices": ["Fafnir", "Unferth", "The dragon", "Grendel's mother"], "answer": "D", "explanation": "Grendel's mother attacks Heorot in revenge, and Beowulf follows her into a dark mere to finish her."},
-    {"type": "mc", "stem": "What is the Anglo-Saxon payment made to a victim's family or lord to settle a killing?", "choices": ["Tithe", "Wergild", "Scop", "Mead-hall"], "answer": "B", "explanation": "Wergild, or 'man-price,' was a fine set by rank to compensate for a killing and avoid a blood feud."},
-    {"type": "mc", "stem": "Which two features are central to Old English poetic line structure?", "choices": ["Iambs and couplets", "Refrain and stanza", "Alliteration and a caesura", "Rhyme and meter"], "answer": "C", "explanation": "Old English verse uses alliteration across a line, divided by a strong pause called the caesura, instead of end rhyme."},
-    {"type": "mc", "stem": "What is a scop in Anglo-Saxon society?", "choices": ["A hall guard who checks visitors", "A pagan priest of the Geats", "A warrior who fights a dragon", "A poet or singer in the mead-hall"], "answer": "D", "explanation": "The scop performed heroic poems and stories for the lord and his warriors at feasts."},
-    {"type": "mc", "stem": "The only surviving manuscript of Beowulf was copied during which period?", "choices": ["Around the 6th century", "Around the 14th century", "Around the 16th century", "Around the 10th to 11th centuries"], "answer": "D", "explanation": "The Beowulf manuscript dates from roughly the 10th to 11th centuries, long after the poem's events were said to take place."},
-    {"type": "mc", "stem": "Unferth challenges Beowulf by reminding him of which earlier contest?", "choices": ["A swimming contest with Breca", "A riddle contest with Hrothgar", "A boat race with Hygelac", "A wrestling match with Grendel's mother"], "answer": "A", "explanation": "Unferth says Beowulf lost a swimming contest with Breca, which Beowulf answers by describing a longer and harder swim."},
-    {"type": "mc", "stem": "Which weapon does Beowulf use to kill Grendel's mother?", "choices": ["Hrunting, Unferth's sword", "Naegling, his own sword", "A spear from the hall", "A giant-made sword found in the mere"], "answer": "D", "explanation": "Hrunting fails him, so Beowulf takes an ancient giant-made sword from the mere and kills her with it."},
-    {"type": "mc", "stem": "Why is Beowulf's final battle with the dragon significant?", "choices": ["It takes place inside Heorot", "It proves he is immortal", "It is his last fight, and he dies from it", "It is fought with Grendel's mother's help"], "answer": "C", "explanation": "Beowulf kills the dragon but is mortally wounded, and the poem ends with his death and funeral."},
-    {"type": "mc", "stem": "According to the poem, Grendel is a descendant of which biblical figure?", "choices": ["Noah", "Cain", "Abel", "Adam"], "answer": "B", "explanation": "The poet links Grendel to Cain, the first murderer, which casts the monster as an outcast of God."},
-    {"type": "mc", "stem": "Which character is Beowulf's young kinsman who stays with him and helps kill the dragon?", "choices": ["Unferth", "Hygelac", "Wiglaf", "Breca"], "answer": "C", "explanation": "Wiglaf is the only one of Beowulf's men who stays to fight the dragon, and he later becomes a leader."},
-    {"type": "tf", "stem": "Beowulf is written in Middle English.", "answer": false, "explanation": "Beowulf is an Old English poem, written in a language much older than Chaucer's Middle English."},
-    {"type": "tf", "stem": "Beowulf dies after fighting the dragon.", "answer": true, "explanation": "The hero is mortally wounded in the dragon fight and is buried in a barrow."},
-    {"type": "tf", "stem": "The author of Beowulf is known by name.", "answer": false, "explanation": "The poet is anonymous, and the poem survives in a single manuscript."},
-    {"type": "ms", "stem": "Which features of Beowulf connect it to the oral tradition of storytelling? Select all that apply.", "choices": ["Repeated formulas and epithets", "Alliterative verse", "Footnotes and an index", "Kennings"], "answer": ["A", "B", "D"], "explanation": "Formulas, alliteration and kennings helped poets memorize and perform long works; footnotes and indexes belong to printed books."},
-    {"type": "ms", "stem": "Which statements about Beowulf are true? Select all that apply.", "choices": ["Beowulf is an Old English poem", "Beowulf is written in rhyming iambic pentameter", "The hall in the poem is called Heorot", "The story is set in Scandinavia"], "answer": ["A", "C", "D"], "explanation": "The poem is in Old English alliterative verse, not rhyming iambic pentameter, which is Chaucer's and Shakespeare's form."},
-    {"type": "numeric", "stem": "How many monsters does Beowulf fight in the poem?", "answer": 3, "tolerance": 0, "explanation": "Beowulf fights Grendel, Grendel's mother and the dragon."},
-    {"type": "short", "stem": "What is the name of Beowulf's uncle, the king of the Geats?", "answer": ["Hygelac", "Higelac"], "explanation": "Hygelac is the Geatish king whom Beowulf serves and who is later killed in a raid."},
-    {"type": "match", "stem": "Match each character with his role in Beowulf.", "pairs": [["Beowulf", "Geatish hero who kills Grendel"], ["Grendel", "Monster who attacks Heorot"], ["Hrothgar", "Danish king who owns Heorot"], ["Wiglaf", "Young kinsman who helps slay the dragon"]]},
-    {"type": "order", "stem": "Put the major events of Beowulf in the order they happen.", "items": ["Beowulf kills Grendel in Heorot", "Beowulf kills Grendel's mother in the mere", "Beowulf fights the dragon", "Beowulf dies and is mourned at his funeral"]},
-    {"type": "essay", "points": 4, "stem": "Explain how the poem's three monster fights show Beowulf's heroic code. Use specific examples from at least two of the fights.", "explanation": "Full credit: identifies the three fights (Grendel, Grendel's mother, the dragon), explains how each raises the danger or the stakes, and links Beowulf's courage and willingness to face death to the Anglo-Saxon ideal of fame and loyalty."},
-    {"type": "essay", "points": 4, "stem": "Explain how Beowulf presents fame and reputation as the highest goals of a warrior. Support your answer with one example from the poem.", "explanation": "Full credit: states that fame (lof or dom) is central to the warrior ethic, uses an example such as Beowulf's choice to fight Grendel without weapons or his dying wish for a memorial, and explains why reputation outlasts a warrior's life."}
+    {
+      "type": "mc",
+      "stem": "Which term names a compound descriptive phrase used in place of a simple noun, such as 'whale-road' for the sea?",
+      "choices": [
+        "Wergild",
+        "Kenning",
+        "Alliteration",
+        "Caesura"
+      ],
+      "answer": "B",
+      "explanation": "A kenning is a figurative compound phrase, common in Old English poetry, that replaces a simple noun."
+    },
+    {
+      "type": "mc",
+      "stem": "Whose great hall, Heorot, is attacked by the monster Grendel?",
+      "choices": [
+        "Hygelac",
+        "Unferth",
+        "Scyld",
+        "Hrothgar"
+      ],
+      "answer": "D",
+      "explanation": "Hrothgar is the Danish king who owns Heorot, the hall where his warriors feast."
+    },
+    {
+      "type": "mc",
+      "stem": "Which hero comes from the land of the Geats to help the Danes?",
+      "choices": [
+        "Wiglaf",
+        "Beowulf",
+        "Sigemund",
+        "Hrothulf"
+      ],
+      "answer": "B",
+      "explanation": "Beowulf, a Geatish warrior, sails to Denmark to fight Grendel."
+    },
+    {
+      "type": "mc",
+      "stem": "Beowulf fights Grendel without a weapon. What does he use instead?",
+      "choices": [
+        "A poisoned arrow",
+        "A spear thrown from the hall",
+        "A sword forged by giants",
+        "His bare hands"
+      ],
+      "answer": "D",
+      "explanation": "Beowulf tears off Grendel's arm with his bare hands, showing his great strength."
+    },
+    {
+      "type": "mc",
+      "stem": "Which monster does Beowulf follow into an underwater cave to fight after Grendel dies?",
+      "choices": [
+        "Unferth",
+        "The dragon",
+        "Grendel's mother",
+        "Fafnir"
+      ],
+      "answer": "C",
+      "explanation": "Grendel's mother attacks Heorot in revenge, and Beowulf follows her into a dark mere to finish her."
+    },
+    {
+      "type": "mc",
+      "stem": "What is the Anglo-Saxon payment made to a victim's family or lord to settle a killing?",
+      "choices": [
+        "Tithe",
+        "Wergild",
+        "Scop",
+        "Mead-hall"
+      ],
+      "answer": "B",
+      "explanation": "Wergild, or 'man-price,' was a fine set by rank to compensate for a killing and avoid a blood feud."
+    },
+    {
+      "type": "mc",
+      "stem": "Which two features are central to Old English poetic line structure?",
+      "choices": [
+        "Rhyme and meter",
+        "Iambs and couplets",
+        "Refrain and stanza",
+        "Alliteration and a caesura"
+      ],
+      "answer": "D",
+      "explanation": "Old English verse uses alliteration across a line, divided by a strong pause called the caesura, instead of end rhyme."
+    },
+    {
+      "type": "mc",
+      "stem": "What is a scop in Anglo-Saxon society?",
+      "choices": [
+        "A warrior who fights a dragon",
+        "A poet or singer in the mead-hall",
+        "A hall guard who checks visitors",
+        "A pagan priest of the Geats"
+      ],
+      "answer": "B",
+      "explanation": "The scop performed heroic poems and stories for the lord and his warriors at feasts."
+    },
+    {
+      "type": "mc",
+      "stem": "The only surviving manuscript of Beowulf was copied during which period?",
+      "choices": [
+        "Around the 14th century",
+        "Around the 16th century",
+        "Around the 10th to 11th centuries",
+        "Around the 6th century"
+      ],
+      "answer": "C",
+      "explanation": "The Beowulf manuscript dates from roughly the 10th to 11th centuries, long after the poem's events were said to take place."
+    },
+    {
+      "type": "mc",
+      "stem": "Unferth challenges Beowulf by reminding him of which earlier contest?",
+      "choices": [
+        "A swimming contest with Breca",
+        "A riddle contest with Hrothgar",
+        "A boat race with Hygelac",
+        "A wrestling match with Grendel's mother"
+      ],
+      "answer": "A",
+      "explanation": "Unferth says Beowulf lost a swimming contest with Breca, which Beowulf answers by describing a longer and harder swim."
+    },
+    {
+      "type": "mc",
+      "stem": "Which weapon does Beowulf use to kill Grendel's mother?",
+      "choices": [
+        "A giant-made sword found in the mere",
+        "Hrunting, Unferth's sword",
+        "Naegling, his own sword",
+        "A spear from the hall"
+      ],
+      "answer": "A",
+      "explanation": "Hrunting fails him, so Beowulf takes an ancient giant-made sword from the mere and kills her with it."
+    },
+    {
+      "type": "mc",
+      "stem": "Why is Beowulf's final battle with the dragon significant?",
+      "choices": [
+        "It is his last fight, and he dies from it",
+        "It is fought with Grendel's mother's help",
+        "It takes place inside Heorot",
+        "It proves he is immortal"
+      ],
+      "answer": "A",
+      "explanation": "Beowulf kills the dragon but is mortally wounded, and the poem ends with his death and funeral."
+    },
+    {
+      "type": "mc",
+      "stem": "According to the poem, Grendel is a descendant of which biblical figure?",
+      "choices": [
+        "Cain",
+        "Abel",
+        "Adam",
+        "Noah"
+      ],
+      "answer": "A",
+      "explanation": "The poet links Grendel to Cain, the first murderer, which casts the monster as an outcast of God."
+    },
+    {
+      "type": "mc",
+      "stem": "Which character is Beowulf's young kinsman who stays with him and helps kill the dragon?",
+      "choices": [
+        "Unferth",
+        "Hygelac",
+        "Wiglaf",
+        "Breca"
+      ],
+      "answer": "C",
+      "explanation": "Wiglaf is the only one of Beowulf's men who stays to fight the dragon, and he later becomes a leader."
+    },
+    {
+      "type": "tf",
+      "stem": "Beowulf is written in Middle English.",
+      "answer": false,
+      "explanation": "Beowulf is an Old English poem, written in a language much older than Chaucer's Middle English."
+    },
+    {
+      "type": "tf",
+      "stem": "Beowulf dies after fighting the dragon.",
+      "answer": true,
+      "explanation": "The hero is mortally wounded in the dragon fight and is buried in a barrow."
+    },
+    {
+      "type": "tf",
+      "stem": "The author of Beowulf is known by name.",
+      "answer": false,
+      "explanation": "The poet is anonymous, and the poem survives in a single manuscript."
+    },
+    {
+      "type": "ms",
+      "stem": "Which features of Beowulf connect it to the oral tradition of storytelling? Select all that apply.",
+      "choices": [
+        "Repeated formulas and epithets",
+        "Alliterative verse",
+        "Footnotes and an index",
+        "Kennings"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "Formulas, alliteration and kennings helped poets memorize and perform long works; footnotes and indexes belong to printed books."
+    },
+    {
+      "type": "ms",
+      "stem": "Which statements about Beowulf are true? Select all that apply.",
+      "choices": [
+        "Beowulf is an Old English poem",
+        "Beowulf is written in rhyming iambic pentameter",
+        "The hall in the poem is called Heorot",
+        "The story is set in Scandinavia"
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "The poem is in Old English alliterative verse, not rhyming iambic pentameter, which is Chaucer's and Shakespeare's form."
+    },
+    {
+      "type": "numeric",
+      "stem": "How many monsters does Beowulf fight in the poem?",
+      "answer": 3,
+      "tolerance": 0,
+      "explanation": "Beowulf fights Grendel, Grendel's mother and the dragon."
+    },
+    {
+      "type": "short",
+      "stem": "What is the name of Beowulf's uncle, the king of the Geats?",
+      "answer": [
+        "Hygelac",
+        "Higelac"
+      ],
+      "explanation": "Hygelac is the Geatish king whom Beowulf serves and who is later killed in a raid."
+    },
+    {
+      "type": "match",
+      "stem": "Match each character with his role in Beowulf.",
+      "pairs": [
+        [
+          "Beowulf",
+          "Geatish hero who kills Grendel"
+        ],
+        [
+          "Grendel",
+          "Monster who attacks Heorot"
+        ],
+        [
+          "Hrothgar",
+          "Danish king who owns Heorot"
+        ],
+        [
+          "Wiglaf",
+          "Young kinsman who helps slay the dragon"
+        ]
+      ]
+    },
+    {
+      "type": "order",
+      "stem": "Put the major events of Beowulf in the order they happen.",
+      "items": [
+        "Beowulf kills Grendel in Heorot",
+        "Beowulf kills Grendel's mother in the mere",
+        "Beowulf fights the dragon",
+        "Beowulf dies and is mourned at his funeral"
+      ]
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "Explain how the poem's three monster fights show Beowulf's heroic code. Use specific examples from at least two of the fights.",
+      "explanation": "Full credit: identifies the three fights (Grendel, Grendel's mother, the dragon), explains how each raises the danger or the stakes, and links Beowulf's courage and willingness to face death to the Anglo-Saxon ideal of fame and loyalty."
+    },
+    {
+      "type": "essay",
+      "points": 4,
+      "stem": "Explain how Beowulf presents fame and reputation as the highest goals of a warrior. Support your answer with one example from the poem.",
+      "explanation": "Full credit: states that fame (lof or dom) is central to the warrior ethic, uses an example such as Beowulf's choice to fight Grendel without weapons or his dying wish for a memorial, and explains why reputation outlasts a warrior's life."
+    }
   ]
 }
